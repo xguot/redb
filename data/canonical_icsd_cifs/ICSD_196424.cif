@@ -1,0 +1,82 @@
+
+#(C) 2026 by FIZ Karlsruhe - Leibniz Institute for Information Infrastructure.  All rights reserved.
+data_196424-ICSD
+_database_code_ICSD 196424
+_audit_creation_date 2016-08-01
+_chemical_name_common 'Iron tetraboride'
+_chemical_formula_structural 'Fe B4'
+_chemical_formula_sum 'B4 Fe1'
+_chemical_name_structure_type CrB4
+_exptl_crystal_density_diffrn 4.52
+_diffrn_ambient_temperature 293.
+_citation_title
+
+;
+Single-crystal X-ray diffraction at extreme conditions in mineral physics and
+material sciences
+;
+loop_
+_citation_id
+_citation_journal_full
+_citation_year
+_citation_journal_volume
+_citation_page_first
+_citation_page_last
+_citation_journal_id_ASTM
+primary 'Dissertation Universitaet Bayreuth' 2015 2016 1 283 DMY001
+loop_
+_citation_author_citation_id
+_citation_author_name
+primary 'Bykova, Elena'
+_cell_length_a 4.5786(3)
+_cell_length_b 5.2981(3)
+_cell_length_c 2.9991(2)
+_cell_angle_alpha 90.
+_cell_angle_beta 90.
+_cell_angle_gamma 90.
+_cell_volume 72.75
+_cell_formula_units_Z 2
+_space_group_name_H-M_alt 'P n n m'
+_space_group_IT_number 58
+loop_
+_space_group_symop_id
+_space_group_symop_operation_xyz
+1 'x+1/2, -y+1/2, z+1/2'
+2 '-x+1/2, y+1/2, z+1/2'
+3 'x, y, -z'
+4 '-x, -y, -z'
+5 '-x+1/2, y+1/2, -z+1/2'
+6 'x+1/2, -y+1/2, -z+1/2'
+7 '-x, -y, z'
+8 'x, y, z'
+loop_
+_atom_type_symbol
+_atom_type_oxidation_number
+Fe0+ 0
+B0+ 0
+loop_
+_atom_site_label
+_atom_site_type_symbol
+_atom_site_symmetry_multiplicity
+_atom_site_Wyckoff_symbol
+_atom_site_fract_x
+_atom_site_fract_y
+_atom_site_fract_z
+_atom_site_U_iso_or_equiv
+_atom_site_occupancy
+Fe1 Fe0+ 2 a 0 0 0 0.00596(19) 1.
+B1 B0+ 4 g 0.2487(9) 0.3123(7) 0 0.0076(6) 1.
+B2 B0+ 4 g 0.3411(8) 0.1263(7) 0.5 0.0064(6) 1.
+loop_
+_atom_site_aniso_label
+_atom_site_aniso_type_symbol
+_atom_site_aniso_U_11
+_atom_site_aniso_U_22
+_atom_site_aniso_U_33
+_atom_site_aniso_U_12
+_atom_site_aniso_U_13
+_atom_site_aniso_U_23
+Fe1 Fe0+ 0.004(1) 0.004(1) 0.004(1) 0.000(1) 0.000(1) 0.000(1)
+B1 B0+ 0.006(1) 0.015(1) 0.015(1) 0. 0. 0.005(1)
+B2 B0+ 0.005(1) 0.006(1) 0.006(1) 0. 0. 0.
+#End of TTdata_196424-ICSD

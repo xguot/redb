@@ -1,0 +1,91 @@
+
+#(C) 2026 by FIZ Karlsruhe - Leibniz Institute for Information Infrastructure.  All rights reserved.
+data_216730-ICSD
+_database_code_ICSD 216730
+_audit_creation_date 2026-02-01
+_chemical_name_common 'Dilithium manganese trioxide'
+_chemical_formula_structural 'Li2 Mn O3'
+_chemical_formula_sum 'Li2 Mn1 O3'
+_chemical_name_structure_type Li2MnO3
+_exptl_crystal_density_diffrn 3.85
+_citation_title
+
+;
+Boosting initial coulombic efficiency in Li-rich Mn-based cathodes by tuning
+orbital hybridization
+;
+loop_
+_citation_id
+_citation_journal_full
+_citation_year
+_citation_journal_volume
+_citation_page_first
+_citation_page_last
+_citation_journal_id_ASTM
+primary 'Angewandte Chemie, International Edition' 2025 64 '' '13 p.' ACIEF5
+loop_
+_citation_author_citation_id
+_citation_author_name
+primary 'Zeng, Tao'
+primary 'Jiao, Ziqin'
+primary 'Gao, Xiaoyu'
+primary 'Yang, Maolin'
+primary 'Wang, Xiaohu'
+primary 'Zhao, Wenguang'
+primary 'Tang, Wei'
+primary 'Chu, Mihai'
+primary 'He, Ze'
+primary 'Li, Jinqi'
+primary 'Huang, Zhongyuan'
+primary 'Chen, Guojie'
+primary 'Chen, Ziwei'
+primary 'Wang, Rui'
+primary 'Wang, Liming'
+primary 'Zhang, Junrong'
+primary 'He, Lunhua'
+primary 'Pu, Yuguang'
+primary 'Xiao, Yinguo'
+_cell_length_a 4.95298(6)
+_cell_length_b 8.55354(6)
+_cell_length_c 5.03485(3)
+_cell_angle_alpha 90.
+_cell_angle_beta 109.3
+_cell_angle_gamma 90.
+_cell_volume 201.32
+_cell_formula_units_Z 4
+_space_group_name_H-M_alt 'C 1 2/m 1'
+_space_group_IT_number 12
+loop_
+_space_group_symop_id
+_space_group_symop_operation_xyz
+1 '-x, y, -z'
+2 '-x, -y, -z'
+3 'x, -y, z'
+4 'x, y, z'
+5 '-x+1/2, y+1/2, -z'
+6 '-x+1/2, -y+1/2, -z'
+7 'x+1/2, -y+1/2, z'
+8 'x+1/2, y+1/2, z'
+loop_
+_atom_type_symbol
+_atom_type_oxidation_number
+Li1+ 1
+Mn4+ 4
+O2- -2
+loop_
+_atom_site_label
+_atom_site_type_symbol
+_atom_site_symmetry_multiplicity
+_atom_site_Wyckoff_symbol
+_atom_site_fract_x
+_atom_site_fract_y
+_atom_site_fract_z
+_atom_site_B_iso_or_equiv
+_atom_site_occupancy
+Li3 Li1+ 4 h 0 0.2719(5) 0.5 1.551 1
+Li4 Li1+ 2 c 0 0 0.5 2.452 1
+Li5 Li1+ 2 b 0 0.5 0 2.445 1
+Mn1 Mn4+ 4 g 0 0.1777(2) 0 0.898 1
+O1 O2- 4 i 0.3103(8) 0 0.1692(3) 1.845 1
+O2 O2- 8 j 0.2444(4) 0.2088(2) 0.7356(3) 0.577 1
+#End of TTdata_216730-ICSD

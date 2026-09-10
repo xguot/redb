@@ -1,0 +1,85 @@
+
+#(C) 2026 by FIZ Karlsruhe - Leibniz Institute for Information Infrastructure.  All rights reserved.
+data_14705-ICSD
+_database_code_ICSD 14705
+_audit_creation_date 2021-02-01
+_chemical_name_common
+'Manganese nickel silicon iron germanide (0.65/0.65/0.65/0.7/0.35)'
+_chemical_formula_structural '(Mn Ni Si)0.65 (Fe2 Ge)0.35'
+_chemical_formula_sum 'Fe0.7 Ge0.35 Mn0.65 Ni0.65 Si0.65'
+_chemical_name_structure_type MgSrSi
+_exptl_crystal_density_diffrn 6.92
+_diffrn_ambient_temperature 160.
+_citation_title
+
+;
+Tuning martensitic transitions in (MnNiSi)$_{0.65}$(Fe$_2$Ge)$_{0.35}$ through
+heat treatment and hydrostatic pressure
+;
+loop_
+_citation_id
+_citation_journal_full
+_citation_year
+_citation_journal_volume
+_citation_page_first
+_citation_page_last
+_citation_journal_id_ASTM
+primary 'Journal of Applied Physics (Melville, NY, United States)' 2018 124 1 7
+JAPIAU
+loop_
+_citation_author_citation_id
+_citation_author_name
+primary 'Chen, Jing-Han'
+primary 'Us Saleheen, Ahmad'
+primary 'Karna, Sunil K.'
+primary 'Young, David P.'
+primary 'Dubenko, Igor'
+primary 'Ali, Naushad'
+primary 'Stadler, Shane'
+_cell_length_a 5.81494(2)
+_cell_length_b 3.68199(2)
+_cell_length_c 7.02440(1)
+_cell_angle_alpha 90.
+_cell_angle_beta 90.
+_cell_angle_gamma 90.
+_cell_volume 150.4
+_cell_formula_units_Z 4
+_space_group_name_H-M_alt 'P n m a'
+_space_group_IT_number 62
+loop_
+_space_group_symop_id
+_space_group_symop_operation_xyz
+1 'x+1/2, y, -z+1/2'
+2 'x, -y+1/2, z'
+3 '-x+1/2, y+1/2, z+1/2'
+4 '-x, -y, -z'
+5 '-x+1/2, -y, z+1/2'
+6 '-x, y+1/2, -z'
+7 'x+1/2, -y+1/2, -z+1/2'
+8 'x, y, z'
+loop_
+_atom_type_symbol
+_atom_type_oxidation_number
+Mn0+ 0
+Fe0+ 0
+Ni0+ 0
+Fe0+ 0
+Si0+ 0
+Ge0+ 0
+loop_
+_atom_site_label
+_atom_site_type_symbol
+_atom_site_symmetry_multiplicity
+_atom_site_Wyckoff_symbol
+_atom_site_fract_x
+_atom_site_fract_y
+_atom_site_fract_z
+_atom_site_B_iso_or_equiv
+_atom_site_occupancy
+Mn1 Mn0+ 4 c 0.0347 0.25 0.1813 . 0.65
+Fe1 Fe0+ 4 c 0.0347 0.25 0.1813 . 0.35
+Ni1 Ni0+ 4 c 0.1517 0.25 0.5566 . 0.65
+Fe2 Fe0+ 4 c 0.1517 0.25 0.5566 . 0.35
+Si1 Si0+ 4 c 0.7538 0.25 0.6255 . 0.65
+Ge1 Ge0+ 4 c 0.7538 0.25 0.6255 . 0.35
+#End of TTdata_14705-ICSD

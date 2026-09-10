@@ -1,0 +1,92 @@
+
+#(C) 2026 by FIZ Karlsruhe - Leibniz Institute for Information Infrastructure.  All rights reserved.
+data_6204-ICSD
+_database_code_ICSD 6204
+_audit_creation_date 1980-01-01
+_audit_update_record 2015-08-01
+_chemical_name_common 'Manganese iron hydroxide phosphate hydrate *'
+_chemical_formula_structural 'Mn Fe2 (O H)2 (H2 O)6 (P O4)2 (H2 O)2'
+_chemical_formula_sum 'H18 Fe2 Mn1 O18 P2'
+_chemical_name_structure_type MnFe2(PO4)2(OH)2(H2O)6-[i22da]
+_chemical_name_mineral Stewartite
+_exptl_crystal_density_diffrn 2.48
+_citation_title
+
+;
+Stewartite, Mn(II) Fe(III)2 (O H)2 (H2 O)6 (P O4)2 (H2 O)2. Its atomic
+arrangement
+;
+loop_
+_citation_id
+_citation_journal_full
+_citation_year
+_citation_journal_volume
+_citation_page_first
+_citation_page_last
+_citation_journal_id_ASTM
+primary 'American Mineralogist' 1974 59 1272 1276 AMMIAY
+loop_
+_citation_author_citation_id
+_citation_author_name
+primary 'Moore, P.B.'
+primary 'Araki, T.'
+_cell_length_a 10.398(2)
+_cell_length_b 10.672(3)
+_cell_length_c 7.223(3)
+_cell_angle_alpha 90.10(3)
+_cell_angle_beta 109.10(2)
+_cell_angle_gamma 71.83(2)
+_cell_volume 715.12
+_cell_formula_units_Z 2
+_space_group_name_H-M_alt 'P -1'
+_space_group_IT_number 2
+loop_
+_space_group_symop_id
+_space_group_symop_operation_xyz
+1 '-x, -y, -z'
+2 'x, y, z'
+loop_
+_atom_type_symbol
+_atom_type_oxidation_number
+Mn2+ 2
+Fe3+ 3
+P5+ 5
+O2- -2
+P5+ 5
+O2- -2
+H1+ 1
+loop_
+_atom_site_label
+_atom_site_type_symbol
+_atom_site_symmetry_multiplicity
+_atom_site_Wyckoff_symbol
+_atom_site_fract_x
+_atom_site_fract_y
+_atom_site_fract_z
+_atom_site_B_iso_or_equiv
+_atom_site_occupancy
+Mn1 Mn2+ 2 i 0.27273(6) 0.48931(5) 0.64620(8) 1.22(1) 1.
+Fe1 Fe3+ 1 a 0 0 0 0.73(1) 1.
+Fe2 Fe3+ 1 d 0.5 0 0 0.78(1) 1.
+Fe3 Fe3+ 2 i 0.24996(4) 0.99745(4) 0.50902(6) 0.62(1) 1.
+P1 P5+ 2 i 0.90510(8) 0.18642(7) 0.3397(1) 0.60(1) 1.
+O1 O2- 2 i 0.0588(3) 0.1258(2) 0.4888(3) 0.92(3) 1.
+O2 O2- 2 i 0.8870(3) 0.1210(2) 0.1445(3) 0.86(3) 1.
+O3 O2- 2 i 0.8698(3) 0.3356(2) 0.2941(3) 1.05(3) 1.
+O4 O2- 2 i 0.8002(3) 0.1617(2) 0.4336(3) 0.91(3) 1.
+P2 P5+ 2 i 0.45901(8) 0.17736(7) 0.5960(1) 0.60(1) 1.
+O5 O2- 2 i 0.3118(3) 0.1579(2) 0.4947(3) 0.80(3) 1.
+O6 O2- 2 i 0.4372(3) 0.3260(2) 0.6072(3) 1.14(3) 1.
+O7 O2- 2 i 0.5545(3) 0.1265(2) 0.4695(3) 0.82(3) 1.
+O8 O2- 2 i 0.5366(3) 0.1008(2) 0.8042(3) 1.04(3) 1.
+O9 O2- 2 i 0.1798(3) 0.9910(2) 0.2156(3) 1.01(3) 1.
+O10 O2- 2 i 0.3179(3) 0.0006(2) 0.8040(3) 0.99(3) 1.
+O11 O2- 2 i 0.0176(3) 0.1606(3) 0.8587(4) 1.41(4) 1.
+O12 O2- 2 i 0.3893(3) 0.1750(3) 0.0894(4) 1.66(4) 1.
+O13 O2- 2 i 0.1427(3) 0.3641(3) 0.6592(5) 2.12(5) 1.
+O14 O2- 2 i 0.1516(3) 0.5428(3) 0.3282(4) 1.81(4) 1.
+O15 O2- 2 i 0.4115(3) 0.6099(3) 0.6346(4) 1.60(4) 1.
+O16 O2- 2 i 0.3732(4) 0.4408(3) 0.9668(5) 2.22(5) 1.
+O17 O2- 2 i 0.0969(3) 0.3258(3) 0.1534(5) 2.09(5) 1.
+O18 O2- 2 i 0.2954(3) 0.6554(3) 0.1527(4) 1.97(5) 1.
+#End of TTdata_6204-ICSD

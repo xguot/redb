@@ -1,0 +1,105 @@
+
+#(C) 2026 by FIZ Karlsruhe - Leibniz Institute for Information Infrastructure.  All rights reserved.
+data_20369-ICSD
+_database_code_ICSD 20369
+_audit_creation_date 1980-01-01
+_audit_update_record 2011-02-01
+_chemical_name_common 'Barium diiron oxotitanium disilicate hydroxide'
+_chemical_formula_structural 'Ba Fe2 (Ti O) (Si2 O7) (O H)2'
+_chemical_formula_sum 'H2 Ba1 Fe2 O10 Si2 Ti1'
+_chemical_name_structure_type BaFe2TiO2S2O7-[mS144]
+_chemical_name_mineral Bafertisite
+_exptl_crystal_density_diffrn 4.36
+_citation_title
+'The crystal structure of bafertisite Ba Fe2 Ti O (Si2 O7) (O H)2'
+loop_
+_citation_id
+_citation_journal_full
+_citation_year
+_citation_journal_volume
+_citation_page_first
+_citation_page_last
+_citation_journal_id_ASTM
+primary 'Doklady Akademii Nauk SSSR' 1963 149 1416 1419 DANKAS
+loop_
+_citation_author_citation_id
+_citation_author_name
+primary 'Kuan, Y.H.'
+primary 'Simonov, V.I.'
+primary 'Belov, N.V.'
+_cell_length_a 10.6
+_cell_length_b 13.64
+_cell_length_c 12.47
+_cell_angle_alpha 90.
+_cell_angle_beta 119.5
+_cell_angle_gamma 90.
+_cell_volume 1569.22
+_cell_formula_units_Z 8
+_space_group_name_H-M_alt 'C 1 m 1'
+_space_group_IT_number 8
+loop_
+_space_group_symop_id
+_space_group_symop_operation_xyz
+1 'x, -y, z'
+2 'x, y, z'
+3 'x+1/2, -y+1/2, z'
+4 'x+1/2, y+1/2, z'
+loop_
+_atom_type_symbol
+_atom_type_oxidation_number
+Ba2+ 2
+Fe2+ 2
+Ti4+ 4
+Si4+ 4
+O2- -2
+H1+ 1
+loop_
+_atom_site_label
+_atom_site_type_symbol
+_atom_site_symmetry_multiplicity
+_atom_site_Wyckoff_symbol
+_atom_site_fract_x
+_atom_site_fract_y
+_atom_site_fract_z
+_atom_site_B_iso_or_equiv
+_atom_site_occupancy
+Ba1 Ba2+ 2 a 0.116 0 0.462 0.8 1.
+Ba2 Ba2+ 2 a 0.616 0 0.462 0.8 1.
+Ba3 Ba2+ 4 b 0.404 0.244 0.525 0.8 1.
+Fe1 Fe2+ 2 a 0.005 0 0.983 0.8 1.
+Fe2 Fe2+ 2 a 0.505 0 0.983 0.8 1.
+Fe3 Fe2+ 4 b 0.255 0.125 0.996 0.8 1.
+Fe4 Fe2+ 4 b 0.755 0.125 0.996 0.8 1.
+Fe5 Fe2+ 4 b 0.005 0.246 0.988 0.8 1.
+Ti1 Ti4+ 2 a 0.008 0 0.707 0.8 1.
+Ti2 Ti4+ 2 a 0.508 0 0.707 0.8 1.
+Ti3 Ti4+ 4 b 0.006 0.224 0.274 0.8 1.
+Si1 Si4+ 4 b 0.232 0.11 0.242 0.8 1.
+Si2 Si4+ 4 b 0.732 0.11 0.242 0.8 1.
+Si3 Si4+ 4 b 0.284 0.139 0.748 0.8 1.
+Si4 Si4+ 4 b 0.784 0.139 0.748 0.8 1.
+O1 O2- 2 a 0.272 0 0.277 0.8 1.
+O2 O2- 2 a 0.772 0 0.277 0.8 1.
+O3 O2- 4 b 0.156 0.124 0.093 0.8 1.
+O4 O2- 4 b 0.393 0.174 0.31 0.8 1.
+O5 O2- 4 b 0.157 0.132 0.308 0.8 1.
+O6 O2- 4 b 0.656 0.124 0.093 0.8 1.
+O7 O2- 4 b 0.893 0.174 0.31 0.8 1.
+O8 O2- 4 b 0.657 0.132 0.308 0.8 1.
+O9 O2- 4 b 0.208 0.25 0.715 0.8 1.
+O10 O2- 4 b 0.123 0.095 0.677 0.8 1.
+O11 O2- 4 b 0.371 0.124 0.683 0.8 1.
+O12 O2- 4 b 0.364 0.132 0.895 0.8 1.
+O13 O2- 4 b 0.623 0.095 0.677 0.8 1.
+O14 O2- 4 b 0.871 0.124 0.683 0.8 1.
+O15 O2- 4 b 0.864 0.132 0.895 0.8 1.
+O16 O2- 2 a 0.104 0 0.875 0.8 1.
+O17 O2- 2 a 0.604 0 0.875 0.8 1.
+O18 O2- 4 b 0.392 0.25 0.113 0.8 1.
+O19 O2- 2 a 0.901 0 0.517 0.8 1.
+O20 O2- 2 a 0.401 0 0.517 0.8 1.
+O21 O2- 4 b 0.147 0.224 0.472 0.8 1.
+O22 O2- 2 a 0.392 0 0.072 0.8 1.
+O23 O2- 2 a 0.892 0 0.072 0.8 1.
+O24 O2- 4 b 0.115 0.25 0.913 0.8 1.
+#End of TTdata_20369-ICSD

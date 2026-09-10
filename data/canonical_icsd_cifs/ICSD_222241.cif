@@ -1,0 +1,80 @@
+
+#(C) 2026 by FIZ Karlsruhe - Leibniz Institute for Information Infrastructure.  All rights reserved.
+data_222241-ICSD
+_database_code_ICSD 222241
+_audit_creation_date 2026-02-01
+_chemical_name_common 'Bismuth manganese oxide (1/1/3)'
+_chemical_formula_structural 'Bi Mn O3'
+_chemical_formula_sum 'Bi1 Mn1 O3'
+_chemical_name_structure_type BiMnO3
+_exptl_crystal_density_diffrn 5.58
+_citation_title
+
+;
+High-temperature synergistic enhancement of structural, dielectric, and
+electrochemical properties in BiMnO\(_3\) and Ti-substituted
+Bi\(_{0.50}\)Nd\(_{0.50}\)Mn\(_{1-x}\)Ti\(_x\)O\(_3\) (x = 0.00, 0.05, and
+0.10) ceramics
+;
+loop_
+_citation_id
+_citation_journal_full
+_citation_year
+_citation_journal_volume
+_citation_page_first
+_citation_page_last
+_citation_journal_id_ASTM
+primary 'Ceramics International' 2025 51 41680 41693 CINNDH
+loop_
+_citation_author_citation_id
+_citation_author_name
+primary 'Sen, Aman'
+primary 'Paul, Surinder'
+primary Diksha
+primary Malavika
+primary 'Kumar, Ritesh'
+primary 'Mujawar, Almas Munaf'
+primary 'Sharma, Vimal'
+primary 'Bhargava, Gaurav'
+_cell_length_a 7.5571
+_cell_length_b 8.5348
+_cell_length_c 5.7604
+_cell_angle_alpha 90.
+_cell_angle_beta 90.
+_cell_angle_gamma 90.
+_cell_volume 371.54
+_cell_formula_units_Z 4
+_space_group_name_H-M_alt 'P b a m'
+_space_group_IT_number 55
+loop_
+_space_group_symop_id
+_space_group_symop_operation_xyz
+1 'x+1/2, -y+1/2, z'
+2 '-x+1/2, y+1/2, z'
+3 'x, y, -z'
+4 '-x, -y, -z'
+5 '-x+1/2, y+1/2, -z'
+6 'x+1/2, -y+1/2, -z'
+7 '-x, -y, z'
+8 'x, y, z'
+loop_
+_atom_type_symbol
+_atom_type_oxidation_number
+Bi3+ 3
+Mn3+ 3
+O2- -2
+loop_
+_atom_site_label
+_atom_site_type_symbol
+_atom_site_symmetry_multiplicity
+_atom_site_Wyckoff_symbol
+_atom_site_fract_x
+_atom_site_fract_y
+_atom_site_fract_z
+_atom_site_B_iso_or_equiv
+_atom_site_occupancy
+Bi1 Bi3+ 4 g 0.1591 0.16489 0 . 1.
+Mn1 Mn3+ 4 h 0.40615 0.34899 0.5 . 1.
+O1 O2- 4 e 0 0 0.29508 . 1.
+O2 O2- 8 i 0.39118 0.20208 0.2506 . 1.
+#End of TTdata_222241-ICSD

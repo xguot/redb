@@ -1,0 +1,86 @@
+
+#(C) 2026 by FIZ Karlsruhe - Leibniz Institute for Information Infrastructure.  All rights reserved.
+data_238291-ICSD
+_database_code_ICSD 238291
+_audit_creation_date 2015-08-01
+_chemical_name_common 'Bismuth manganate(III)'
+_chemical_formula_structural 'Bi Mn O3'
+_chemical_formula_sum 'Bi1 Mn1 O3'
+_chemical_name_structure_type ScBiO3
+_exptl_crystal_density_diffrn 8.44
+_diffrn_ambient_temperature 293.
+_citation_title 'Structural evolution under pressure of Bi Mn O3'
+loop_
+_citation_id
+_citation_journal_full
+_citation_year
+_citation_journal_volume
+_citation_page_first
+_citation_page_last
+_citation_journal_id_ASTM
+primary 'Inorganic Chemistry' 2014 53 8749 8754 INOCAJ
+loop_
+_citation_author_citation_id
+_citation_author_name
+primary 'Calestani, Gianluca'
+primary 'Orlandi, Fabio'
+primary 'Mezzadri, Francesco'
+primary 'Righi, Lara'
+primary 'Merlini, Marco'
+primary 'Gilioli, Edmondo'
+_cell_length_a 9.513(3)
+_cell_length_b 5.5941(5)
+_cell_length_c 9.836(11)
+_cell_angle_alpha 90
+_cell_angle_beta 110.37(8)
+_cell_angle_gamma 90
+_cell_volume 490.7
+_cell_formula_units_Z 8
+_space_group_name_H-M_alt 'C 1 2/c 1'
+_space_group_IT_number 15
+loop_
+_space_group_symop_id
+_space_group_symop_operation_xyz
+1 'x, -y, z+1/2'
+2 '-x, -y, -z'
+3 '-x, y, -z+1/2'
+4 'x, y, z'
+5 'x+1/2, -y+1/2, z+1/2'
+6 '-x+1/2, -y+1/2, -z'
+7 '-x+1/2, y+1/2, -z+1/2'
+8 'x+1/2, y+1/2, z'
+loop_
+_atom_type_symbol
+_atom_type_oxidation_number
+Bi3+ 3
+Mn3+ 3
+O2- -2
+loop_
+_atom_site_label
+_atom_site_type_symbol
+_atom_site_symmetry_multiplicity
+_atom_site_Wyckoff_symbol
+_atom_site_fract_x
+_atom_site_fract_y
+_atom_site_fract_z
+_atom_site_U_iso_or_equiv
+_atom_site_occupancy
+Bi1 Bi3+ 8 f 0.36420(8) 0.71923(9) 0.37326(15) 0.0174(10) 1
+Mn1 Mn3+ 4 e 0.5 0.2856(5) 0.25 0.012(5) 1
+Mn2 Mn3+ 4 d 0.25 0.25 0.5 0.016(6) 1
+O1 O2- 8 f 0.0982(15) 0.1755(18) 0.581(3) 0.012(2) 1
+O2 O2- 8 f 0.6440(16) 0.544(2) 0.332(3) 0.024(3) 1
+O3 O2- 8 f 0.6475(15) 0.0676(19) 0.369(3) 0.015(2) 1
+loop_
+_atom_site_aniso_label
+_atom_site_aniso_type_symbol
+_atom_site_aniso_U_11
+_atom_site_aniso_U_22
+_atom_site_aniso_U_33
+_atom_site_aniso_U_12
+_atom_site_aniso_U_13
+_atom_site_aniso_U_23
+Bi1 Bi3+ 0.0126(5) 0.0139(3) 0.026(2) 0.0003(2) 0.0070(10) 0.0007(4)
+Mn1 Mn3+ 0.009(2) 0.0120(14) 0.014(13) 0 0.004(5) 0
+Mn2 Mn3+ 0.010(2) 0.0114(14) 0.029(14) -0.0008(13) 0.009(6) -0.001(2)
+#End of TTdata_238291-ICSD

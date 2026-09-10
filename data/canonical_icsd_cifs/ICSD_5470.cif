@@ -1,0 +1,95 @@
+
+#(C) 2026 by FIZ Karlsruhe - Leibniz Institute for Information Infrastructure.  All rights reserved.
+data_5470-ICSD
+_database_code_ICSD 5470
+_audit_creation_date 2016-08-01
+_chemical_name_common 'Dicalcium diiron(III) oxide'
+_chemical_formula_structural 'Ca2 Fe2 O5'
+_chemical_formula_sum 'Ca2 Fe2 O5'
+_chemical_name_structure_type Ca2AlFeO5
+_chemical_name_mineral Srebrodolskite
+_exptl_crystal_density_diffrn 4.05
+_diffrn_ambient_temperature 10.
+_citation_title
+
+;
+Neutron Laue diffraction study of the complex low-temperature magnetic
+behaviour of brownmillerite-type Ca2Fe2O5
+;
+loop_
+_citation_id
+_citation_journal_full
+_citation_year
+_citation_journal_volume
+_citation_page_first
+_citation_page_last
+_citation_journal_id_ASTM
+primary 'Journal of Applied Crystallography' 2015 48 273 279 JACGAR
+loop_
+_citation_author_citation_id
+_citation_author_name
+primary 'Auckett, Josie E.'
+primary 'McIntyre, Garry J.'
+primary 'Avdeev, Maxim'
+primary 'De Bruyn, Hank'
+primary 'Tan, Thiam Teck'
+primary 'Li, Sean'
+primary 'Ling, Chris D.'
+_cell_length_a 5.42194(13)
+_cell_length_b 14.7317(3)
+_cell_length_c 5.58759(13)
+_cell_angle_alpha 90.
+_cell_angle_beta 90.
+_cell_angle_gamma 90.
+_cell_volume 446.3
+_cell_formula_units_Z 4
+_space_group_name_H-M_alt 'P c m n'
+_space_group_IT_number 62
+loop_
+_space_group_symop_id
+_space_group_symop_operation_xyz
+1 '-x+1/2, y, z+1/2'
+2 'x, -y+1/2, z'
+3 'x+1/2, y+1/2, -z+1/2'
+4 '-x, -y, -z'
+5 'x+1/2, -y, -z+1/2'
+6 '-x, y+1/2, -z'
+7 '-x+1/2, -y+1/2, z+1/2'
+8 'x, y, z'
+loop_
+_atom_type_symbol
+_atom_type_oxidation_number
+Ca2+ 2
+Fe3+ 3
+O2- -2
+loop_
+_atom_site_label
+_atom_site_type_symbol
+_atom_site_symmetry_multiplicity
+_atom_site_Wyckoff_symbol
+_atom_site_fract_x
+_atom_site_fract_y
+_atom_site_fract_z
+_atom_site_U_iso_or_equiv
+_atom_site_occupancy
+Ca1 Ca2+ 8 d 0.97751(8) 0.10797(5) 0.47761(8) 0.00320(13) 1.
+Fe1 Fe3+ 4 a 0 0 0 0.00212(10) 1.
+Fe2 Fe3+ 4 c 0.06644(5) 0.25 0.94651(6) 0.00189(8) 1.
+O1 O2- 8 d 0.76566(11) 0.98325(12) 0.26561(11) 0.00342(17) 0.985(8)
+O2 O2- 8 d 0.92619(7) 0.14074(3) 0.02668(7) 0.00437(11) 0.999(3)
+O3 O2- 4 c 0.12609(8) 0.25 0.59880(10) 0.00377(15) 0.998(4)
+loop_
+_atom_site_aniso_label
+_atom_site_aniso_type_symbol
+_atom_site_aniso_U_11
+_atom_site_aniso_U_22
+_atom_site_aniso_U_33
+_atom_site_aniso_U_12
+_atom_site_aniso_U_13
+_atom_site_aniso_U_23
+Ca1 Ca2+ 0.00280(16) 0.0039(3) 0.00293(19) 0.00045(15) -0.00034(12) -0.00023(14)
+Fe1 Fe3+ 0.00192(12) 0.0032(2) 0.00121(14) 0.00035(9) 0.00018(7) -0.00023(9)
+Fe2 Fe3+ 0.00171(11) 0.00246(18) 0.00150(13) 0 0.00003(9) 0
+O1 O2- 0.00306(18) 0.0045(4) 0.0026(2) 0.0002(2) 0.00064(10) 0.0002(2)
+O2 O2- 0.00407(17) 0.0040(2) 0.00508(17) 0.00042(12) -0.00006(10) 0.00063(11)
+#End of TTdata_5470-ICSD

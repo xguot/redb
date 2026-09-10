@@ -1,0 +1,74 @@
+
+#(C) 2026 by FIZ Karlsruhe - Leibniz Institute for Information Infrastructure.  All rights reserved.
+data_247326-ICSD
+_database_code_ICSD 247326
+_audit_creation_date 2011-02-01
+_chemical_name_common 'Bismuth manganate(III)'
+_chemical_formula_structural 'Bi (Mn O3.03)'
+_chemical_formula_sum 'Bi1 Mn1 O3.03'
+_chemical_name_structure_type ScBiO3
+_exptl_crystal_density_diffrn 8.48
+_diffrn_ambient_temperature 293.
+_citation_title 'Crystal and magnetic structures and properties of Bi Mn O(3+d)'
+loop_
+_citation_id
+_citation_journal_full
+_citation_year
+_citation_journal_volume
+_citation_page_first
+_citation_page_last
+_citation_journal_id_ASTM
+primary 'Journal of the American Chemical Society' 2010 132 8137 8144 JACSAT
+loop_
+_citation_author_citation_id
+_citation_author_name
+primary 'Belik, A.A.'
+primary 'Kodama, K.'
+primary 'Igawa, N.'
+primary 'Shamoto, S.'
+primary 'Kosuda, K.'
+primary 'Takayama Muromachi, E.'
+_cell_length_a 9.53128(25)
+_cell_length_b 5.57802(12)
+_cell_length_c 9.73783(26)
+_cell_angle_alpha 90.
+_cell_angle_beta 108.9511(19)
+_cell_angle_gamma 90.
+_cell_volume 489.66
+_cell_formula_units_Z 8
+_space_group_name_H-M_alt 'C 1 c 1'
+_space_group_IT_number 9
+loop_
+_space_group_symop_id
+_space_group_symop_operation_xyz
+1 'x, -y, z+1/2'
+2 'x, y, z'
+3 'x+1/2, -y+1/2, z+1/2'
+4 'x+1/2, y+1/2, z'
+loop_
+_atom_type_symbol
+_atom_type_oxidation_number
+Bi3+ 3
+Mn3+ 3
+O2- -2
+loop_
+_atom_site_label
+_atom_site_type_symbol
+_atom_site_symmetry_multiplicity
+_atom_site_Wyckoff_symbol
+_atom_site_fract_x
+_atom_site_fract_y
+_atom_site_fract_z
+_atom_site_U_iso_or_equiv
+_atom_site_occupancy
+Bi1 Bi3+ 4 a 0.13615(241) 0.21487(134) 0.12432(193) 0.02072(199) 1.
+Bi2 Bi3+ 4 a 0.86925(216) 0.21540(124) 0.36816(189) 0.00717(160) 1.
+Mn1 Mn3+ 4 a 0.00008(263) 0.22632(69) 0.74996(256) 0.00136(151) 1.
+Mn2 Mn3+ 4 a 0.25 0.25 0.5 0.00556(168) 1.
+O1 O2- 4 a 0.09563(247) 0.18619(229) 0.57978(206) 0.01702(271) 1.
+O2 O2- 4 a 0.91541(240) 0.18165(212) 0.90482(211) 0.01054(258) 1.
+O3 O2- 4 a 0.15840(228) 0.55682(175) 0.35454(200) 0.01914(278) 1.
+O4 O2- 4 a 0.85111(232) 0.55116(183) 0.11287(200) 0.01853(266) 1.
+O5 O2- 4 a 0.36679(224) 0.55437(146) 0.15206(208) 0.01603(220) 1.
+O6 O2- 4 a 0.65787(221) 0.54055(150) 0.33421(204) 0.01461(233) 1.
+#End of TTdata_247326-ICSD

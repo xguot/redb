@@ -1,0 +1,80 @@
+
+#(C) 2026 by FIZ Karlsruhe - Leibniz Institute for Information Infrastructure.  All rights reserved.
+data_185918-ICSD
+_database_code_ICSD 185918
+_audit_creation_date 2013-02-01
+_audit_update_record 2024-08-01
+_chemical_name_common 'Manganese silicide (5/3)'
+_chemical_formula_structural 'Mn5 Si3'
+_chemical_formula_sum 'Mn5 Si3'
+_chemical_name_structure_type Mn5Si3(C21/m)
+_exptl_crystal_density_diffrn 6.04
+_diffrn_ambient_temperature 50.
+_citation_title
+
+;
+Study of the antiferromagnetism of Mn5 Si3: an inverse magnetocaloric effect
+material
+;
+loop_
+_citation_id
+_citation_journal_full
+_citation_year
+_citation_journal_volume
+_citation_page_first
+_citation_page_last
+_citation_journal_id_ASTM
+primary 'Journal of Materials Chemistry' 2012 22 15275 15284 JMACEP
+loop_
+_citation_author_citation_id
+_citation_author_name
+primary 'Gottschlich, M.'
+primary 'Gourdon, O.'
+primary 'Persson, J.'
+primary 'de la Cruz, C.'
+primary 'Petricek, V.'
+primary 'Brueckel, T.'
+_cell_length_a 6.8929(3)
+_cell_length_b 11.9152(5)
+_cell_length_c 4.80610(4)
+_cell_angle_alpha 90.
+_cell_angle_beta 90.
+_cell_angle_gamma 90.222(3)
+_cell_volume 394.72
+_cell_formula_units_Z 4
+_space_group_name_H-M_alt 'C 1 1 21/m'
+_space_group_IT_number 11
+loop_
+_space_group_symop_id
+_space_group_symop_operation_xyz
+1 '-x, -y, z+1/2'
+2 'x, y, -z+1/2'
+3 '-x, -y, -z'
+4 'x, y, z'
+5 '-x+1/2, -y+1/2, z+1/2'
+6 'x+1/2, y+1/2, -z+1/2'
+7 '-x+1/2, -y+1/2, -z'
+8 'x+1/2, y+1/2, z'
+loop_
+_atom_type_symbol
+_atom_type_oxidation_number
+Mn0+ 0
+Si0+ 0
+loop_
+_atom_site_label
+_atom_site_type_symbol
+_atom_site_symmetry_multiplicity
+_atom_site_Wyckoff_symbol
+_atom_site_fract_x
+_atom_site_fract_y
+_atom_site_fract_z
+_atom_site_U_iso_or_equiv
+_atom_site_occupancy
+Mn1 Mn0+ 8 f -0.0008(4) 0.3314(3) -0.0054(7) 0.00125(15) 1
+Mn2 Mn0+ 4 e 0.2639(13) 0.5000(7) 0.25 0.0026(11) 1
+Mn3 Mn0+ 4 e 0.6173(15) 0.6170(5) 0.25 0.0020(3) 1
+Mn4 Mn0+ 4 e 0.6184(12) -0.6187(7) 0.25 0.0016(10) 1
+Si1 Si0+ 4 e 0.0987(14) 0.5001(7) -0.25 0.0025(10) 1
+Si2 Si0+ 4 e -0.3001(14) 0.3006(7) -0.25 0.0028(10) 1
+Si3 Si0+ 4 e -0.2999(17) -0.3000(6) 0.75 0.0024(3) 1
+#End of TTdata_185918-ICSD

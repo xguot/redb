@@ -1,0 +1,73 @@
+
+#(C) 2026 by FIZ Karlsruhe - Leibniz Institute for Information Infrastructure.  All rights reserved.
+data_43740-ICSD
+_database_code_ICSD 43740
+_audit_creation_date 2000-07-15
+_audit_update_record 2007-04-01
+_chemical_name_common 'Nickel oxide'
+_chemical_formula_structural 'Ni O'
+_chemical_formula_sum 'Ni1 O1'
+_chemical_name_structure_type GeTe(supercell)
+_exptl_crystal_density_diffrn 6.81
+_diffrn_ambient_temperature 297.
+_citation_title
+'Crystallography and domain walls in antiferromagnetic Ni O crystals'
+loop_
+_citation_id
+_citation_journal_full
+_citation_year
+_citation_journal_volume
+_citation_page_first
+_citation_page_last
+_citation_journal_id_ASTM
+primary 'Journal of Applied Physics (Melville, NY, United States)' 1960 31 1571
+1582 JAPIAU
+loop_
+_citation_author_citation_id
+_citation_author_name
+primary 'Slack, G.A.'
+_cell_length_a 4.177
+_cell_length_b 4.177
+_cell_length_c 4.177
+_cell_angle_alpha 90.07
+_cell_angle_beta 90.07
+_cell_angle_gamma 90.07
+_cell_volume 72.88
+_cell_formula_units_Z 4
+_space_group_name_H-M_alt 'R -3 m R'
+_space_group_IT_number 166
+loop_
+_space_group_symop_id
+_space_group_symop_operation_xyz
+1 '-z, -y, -x'
+2 '-z, -x, -y'
+3 '-x, -z, -y'
+4 '-y, -z, -x'
+5 '-y, -x, -z'
+6 '-x, -y, -z'
+7 'z, y, x'
+8 'z, x, y'
+9 'x, z, y'
+10 'y, z, x'
+11 'y, x, z'
+12 'x, y, z'
+loop_
+_atom_type_symbol
+_atom_type_oxidation_number
+Ni2+ 2
+O2- -2
+loop_
+_atom_site_label
+_atom_site_type_symbol
+_atom_site_symmetry_multiplicity
+_atom_site_Wyckoff_symbol
+_atom_site_fract_x
+_atom_site_fract_y
+_atom_site_fract_z
+_atom_site_B_iso_or_equiv
+_atom_site_occupancy
+Ni1 Ni2+ 1 a 0 0 0 . 1.
+Ni2 Ni2+ 3 e 0 0.5 0.5 . 1.
+O1 O2- 1 b 0.5 0.5 0.5 . 1.
+O2 O2- 3 d 0.5 0 0 . 1.
+#End of TTdata_43740-ICSD

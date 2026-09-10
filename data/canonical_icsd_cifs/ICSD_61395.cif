@@ -1,0 +1,91 @@
+
+#(C) 2026 by FIZ Karlsruhe - Leibniz Institute for Information Infrastructure.  All rights reserved.
+data_61395-ICSD
+_database_code_ICSD 61395
+_audit_creation_date 1988-02-22
+_audit_update_record 1999-11-30
+_chemical_name_common 'Nickel phosphorus sulfide (.5/.5/3)'
+_chemical_formula_structural 'Ni P S3'
+_chemical_formula_sum 'Ni1 P1 S3'
+_chemical_name_structure_type FePS3
+_exptl_crystal_density_diffrn 3.33
+_citation_title
+
+;
+Structural determination of some M P S3 layered phases (M=Mn, Fe, Co, Ni and
+Cd)
+;
+loop_
+_citation_id
+_citation_journal_full
+_citation_year
+_citation_journal_volume
+_citation_page_first
+_citation_page_last
+_citation_journal_id_ASTM
+primary 'Materials Research Bulletin' 1985 20 1181 1189 MRBUAC
+loop_
+_citation_author_citation_id
+_citation_author_name
+primary 'Ouvrard, G.'
+primary 'Brec, R.'
+primary 'Rouxel, J.'
+_cell_length_a 5.812(2)
+_cell_length_b 10.070(3)
+_cell_length_c 6.632(1)
+_cell_angle_alpha 90.
+_cell_angle_beta 106.98(3)
+_cell_angle_gamma 90.
+_cell_volume 371.23
+_cell_formula_units_Z 4
+_space_group_name_H-M_alt 'C 1 2/m 1'
+_space_group_IT_number 12
+loop_
+_space_group_symop_id
+_space_group_symop_operation_xyz
+1 '-x, y, -z'
+2 '-x, -y, -z'
+3 'x, -y, z'
+4 'x, y, z'
+5 '-x+1/2, y+1/2, -z'
+6 '-x+1/2, -y+1/2, -z'
+7 'x+1/2, -y+1/2, z'
+8 'x+1/2, y+1/2, z'
+loop_
+_atom_type_symbol
+_atom_type_oxidation_number
+Ni2+ 2
+P4+ 4
+S2- -2
+Ni2+ 2
+P4+ 4
+loop_
+_atom_site_label
+_atom_site_type_symbol
+_atom_site_symmetry_multiplicity
+_atom_site_Wyckoff_symbol
+_atom_site_fract_x
+_atom_site_fract_y
+_atom_site_fract_z
+_atom_site_B_iso_or_equiv
+_atom_site_occupancy
+Ni1 Ni2+ 4 g 0 0.3330(2) 0 . 0.984(4)
+P1 P4+ 4 i 0.0584(6) 0 0.1693(5) . 0.962(8)
+S1 S2- 4 i 0.7418(5) 0 0.2432(5) . 1.
+S2 S2- 8 j 0.2514(3) 0.1698(2) 0.2434(3) . 1.
+Ni2 Ni2+ 2 a 0 0 0 0.7 0.06
+P2 P4+ 8 j 0.059 0.333 0.17 0.7 0.015
+loop_
+_atom_site_aniso_label
+_atom_site_aniso_type_symbol
+_atom_site_aniso_beta_11
+_atom_site_aniso_beta_22
+_atom_site_aniso_beta_33
+_atom_site_aniso_beta_12
+_atom_site_aniso_beta_13
+_atom_site_aniso_beta_23
+Ni1 Ni2+ 0.0059(3) 0.0017(1) 0.0054(3) 0 0.0021(3) 0
+P1 P4+ 0.0050(7) 0.0017(2) 0.0042(5) 0 0.0010(5) 0
+S1 S2- 0.0059(6) 0.0017(2) 0.0050(5) 0 0.0028(4) 0
+S2 S2- 0.0062(4) 0.0014(1) 0.0052(3) -0.0004(3) 0.0017(3) -0.0003(2)
+#End of TTdata_61395-ICSD

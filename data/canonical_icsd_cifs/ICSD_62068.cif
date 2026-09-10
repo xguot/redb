@@ -1,0 +1,91 @@
+
+#(C) 2026 by FIZ Karlsruhe - Leibniz Institute for Information Infrastructure.  All rights reserved.
+data_62068-ICSD
+_database_code_ICSD 62068
+_audit_creation_date 1988-02-22
+_audit_update_record 2010-08-01
+_chemical_name_common 'Manganese(IV) fluoride - alpha'
+_chemical_formula_structural 'Mn F4'
+_chemical_formula_sum 'F4 Mn1'
+_chemical_name_structure_type MnF4
+_exptl_crystal_density_diffrn 3.61
+_citation_title 'Die Kristallstruktur von Mangantetrafluorid'
+loop_
+_citation_id
+_citation_journal_full
+_citation_year
+_citation_journal_volume
+_citation_page_first
+_citation_page_last
+_citation_journal_id_ASTM
+primary 'Zeitschrift fuer Naturforschung, B: A Journal of Chemical Sciences'
+1987 42 1102 1106 ZNBSEN
+loop_
+_citation_author_citation_id
+_citation_author_name
+primary 'Mueller, B.G.'
+primary 'Serafin, M.'
+_cell_length_a 12.63(1)
+_cell_length_b 12.63(1)
+_cell_length_c 6.049(5)
+_cell_angle_alpha 90.
+_cell_angle_beta 90.
+_cell_angle_gamma 90.
+_cell_volume 964.92
+_cell_formula_units_Z 16
+_space_group_name_H-M_alt 'I 41/a Z'
+_space_group_IT_number 88
+loop_
+_space_group_symop_id
+_space_group_symop_operation_xyz
+1 '-y+3/4, x+3/4, -z+3/4'
+2 'y+1/4, -x+3/4, -z+3/4'
+3 'x, y+1/2, -z'
+4 '-x, -y, -z'
+5 'y+1/4, -x+1/4, z+1/4'
+6 '-y+3/4, x+1/4, z+1/4'
+7 '-x, -y+1/2, z'
+8 'x, y, z'
+9 '-y+1/4, x+1/4, -z+1/4'
+10 'y+3/4, -x+1/4, -z+1/4'
+11 'x+1/2, y, -z+1/2'
+12 '-x+1/2, -y+1/2, -z+1/2'
+13 'y+3/4, -x+3/4, z+3/4'
+14 '-y+1/4, x+3/4, z+3/4'
+15 '-x+1/2, -y, z+1/2'
+16 'x+1/2, y+1/2, z+1/2'
+loop_
+_atom_type_symbol
+_atom_type_oxidation_number
+Mn4+ 4
+F1- -1
+loop_
+_atom_site_label
+_atom_site_type_symbol
+_atom_site_symmetry_multiplicity
+_atom_site_Wyckoff_symbol
+_atom_site_fract_x
+_atom_site_fract_y
+_atom_site_fract_z
+_atom_site_B_iso_or_equiv
+_atom_site_occupancy
+Mn1 Mn4+ 16 f 0.1300(1) 0.3726(1) 0.4845(3) . 1.
+F1 F1- 16 f 0.1311(5) 0.2264(5) 0.5335(12) . 1.
+F2 F1- 16 f 0.1309(6) 0.0168(5) 0.5299(12) . 1.
+F3 F1- 16 f 0.0306(5) 0.3638(6) 0.2939(13) . 1.
+F4 F1- 16 f 0.2280(6) 0.3632(6) 0.2899(14) . 1.
+loop_
+_atom_site_aniso_label
+_atom_site_aniso_type_symbol
+_atom_site_aniso_U_11
+_atom_site_aniso_U_22
+_atom_site_aniso_U_33
+_atom_site_aniso_U_12
+_atom_site_aniso_U_13
+_atom_site_aniso_U_23
+Mn1 Mn4+ 0.0075(8) 0.0092(8) 0.0124(8) 0.0011(6) 0.0063(6) 0.0023(6)
+F1 F1- 0.0153(32) 0.0123(30) 0.0197(34) 0.0007(25) 0.0015(28) -0.0025(27)
+F2 F1- 0.0198(33) 0.0048(26) 0.0185(34) 0.0055(23) 0.0025(28) -0.0028(26)
+F3 F1- 0.0130(32) 0.0291(39) 0.0256(36) -0.0023(29) -0.0085(30) 0.0111(33)
+F4 F1- 0.0236(36) 0.0268(39) 0.0230(38) 0.0045(31) 0.0050(33) 0.0132(32)
+#End of TTdata_62068-ICSD

@@ -1,0 +1,479 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Rare Earth MongoDB Database Schema",
+  "description": "MongoDB collection definitions, JSON Schema validators, index specifications, and aggregation views for materials magnetism data.",
+  "database": "rare_earth_db",
+  "version": "1.0.0",
+  "collections": {
+    "structures": {
+      "description": "Crystallographic 3D crystal structure determinations derived from ICSD and Pearson's Crystal Data (PCD) CIF files.",
+      "validator": {
+        "$jsonSchema": {
+          "bsonType": "object",
+          "required": ["database_source", "database_code", "composition", "lattice", "sites"],
+          "properties": {
+            "_id": {
+              "bsonType": "string",
+              "description": "Unique structure identifier (e.g., 'pcd_1013014' or 'icsd_192873')."
+            },
+            "database_source": {
+              "enum": ["PCD", "ICSD", "MaterialsProject", "Custom"],
+              "description": "Originating crystallographic database."
+            },
+            "database_code": {
+              "bsonType": "int",
+              "description": "Numerical identifier within the source database."
+            },
+            "icsd_code": {
+              "bsonType": ["int", "null"],
+              "description": "Standardized ICSD collection code if available."
+            },
+            "composition": {
+              "bsonType": "object",
+              "required": ["canonical_formula", "elements", "nelements"],
+              "properties": {
+                "canonical_formula": {
+                  "bsonType": "string",
+                  "description": "Standardized alphabetical Hill formula (e.g., 'FeGd', 'FePt')."
+                },
+                "structural_formula": {
+                  "bsonType": ["string", "null"],
+                  "description": "Formula as reported in CIF header."
+                },
+                "elements": {
+                  "bsonType": "array",
+                  "items": { "bsonType": "string" },
+                  "description": "List of constituent chemical element symbols."
+                },
+                "nelements": {
+                  "bsonType": "int",
+                  "description": "Number of unique elements in composition."
+                },
+                "formula_weight": {
+                  "bsonType": ["double", "null"],
+                  "description": "Calculated molar mass in g/mol."
+                }
+              }
+            },
+            "phase": {
+              "bsonType": "object",
+              "properties": {
+                "provisional_phase_id": {
+                  "bsonType": ["string", "null"],
+                  "description": "12-hex hash identifying the thermodynamic phase."
+                },
+                "space_group_hm": {
+                  "bsonType": ["string", "null"],
+                  "description": "Hermann-Mauguin space group symbol (e.g., 'Pm-3m', 'P4/mmm')."
+                },
+                "space_group_it_number": {
+                  "bsonType": ["int", "null"],
+                  "description": "International Tables space group number (1-230)."
+                },
+                "prototype_structure": {
+                  "bsonType": ["string", "null"],
+                  "description": "Prototype structure designation (e.g., 'CsCl', 'L1_0')."
+                },
+                "crystal_system": {
+                  "bsonType": ["string", "null"],
+                  "description": "Cubic, Tetragonal, Hexagonal, Orthorhombic, etc."
+                },
+                "pearson_symbol": {
+                  "bsonType": ["string", "null"],
+                  "description": "Standard Pearson symbol (e.g., 'cP2', 'tP4')."
+                }
+              }
+            },
+            "lattice": {
+              "bsonType": "object",
+              "required": ["a", "b", "c", "alpha", "beta", "gamma", "volume"],
+              "properties": {
+                "a": { "bsonType": "double", "description": "Lattice parameter a in Angstroms." },
+                "b": { "bsonType": "double", "description": "Lattice parameter b in Angstroms." },
+                "c": { "bsonType": "double", "description": "Lattice parameter c in Angstroms." },
+                "alpha": { "bsonType": "double", "description": "Lattice angle alpha in degrees." },
+                "beta": { "bsonType": "double", "description": "Lattice angle beta in degrees." },
+                "gamma": { "bsonType": "double", "description": "Lattice angle gamma in degrees." },
+                "volume": { "bsonType": "double", "description": "Unit cell volume in Angstroms^3." },
+                "z": { "bsonType": ["int", "null"], "description": "Formula units per unit cell (Z)." }
+              }
+            },
+            "sites": {
+              "bsonType": "array",
+              "description": "Asymmetric unit atom sites with coordinates and occupancies.",
+              "items": {
+                "bsonType": "object",
+                "required": ["label", "element", "coords", "occupancy"],
+                "properties": {
+                  "label": { "bsonType": "string", "description": "CIF site label (e.g., 'Fe1', 'Gd1')." },
+                  "element": { "bsonType": "string", "description": "Element symbol." },
+                  "wyckoff": { "bsonType": ["string", "null"], "description": "Wyckoff letter (e.g., '1a', '1b')." },
+                  "multiplicity": { "bsonType": ["int", "null"], "description": "Wyckoff site multiplicity." },
+                  "coords": {
+                    "bsonType": "array",
+                    "minItems": 3,
+                    "maxItems": 3,
+                    "items": { "bsonType": "double" },
+                    "description": "Fractional atomic coordinates [x, y, z]."
+                  },
+                  "occupancy": { "bsonType": "double", "description": "Fractional site occupancy (0.0 - 1.0)." },
+                  "b_iso": { "bsonType": ["double", "null"], "description": "Isotropic thermal displacement parameter." }
+                }
+              }
+            },
+            "symmetry_operations": {
+              "bsonType": "array",
+              "items": { "bsonType": "string" },
+              "description": "Algebraic space group symmetry operations (e.g., ['x, y, z', '-x, -y, z'])."
+            },
+            "cif_provenance": {
+              "bsonType": "object",
+              "properties": {
+                "cif_file_path": { "bsonType": ["string", "null"], "description": "Relative repository path to CIF." },
+                "cif_content_hash": { "bsonType": ["string", "null"], "description": "SHA-256 hash of original CIF content." },
+                "r_factor": { "bsonType": ["double", "null"], "description": "Crystallographic R-factor (all reflections)." },
+                "refinement_program": { "bsonType": ["string", "null"], "description": "Refinement software name." },
+                "radiation_type": { "bsonType": ["string", "null"], "description": "X-ray or neutron radiation source." },
+                "measurement_temperature": { "bsonType": ["string", "null"], "description": "Diffraction experiment temperature." }
+              }
+            }
+          }
+        }
+      },
+      "indexes": [
+        { "key": { "database_source": 1, "database_code": 1 }, "unique": true },
+        { "key": { "icsd_code": 1 }, "sparse": true },
+        { "key": { "composition.canonical_formula": 1 } },
+        { "key": { "composition.elements": 1 } },
+        { "key": { "phase.provisional_phase_id": 1 } },
+        { "key": { "phase.space_group_it_number": 1 } }
+      ]
+    },
+    "measurements": {
+      "description": "Curated experimental magnetic anisotropy and magnetization observations from literature.",
+      "validator": {
+        "$jsonSchema": {
+          "bsonType": "object",
+          "required": ["match_index_4648", "composition", "quality"],
+          "properties": {
+            "_id": {
+              "bsonType": "string",
+              "description": "Unique measurement identifier (e.g., 'meas_4648_0001')."
+            },
+            "match_index_4648": {
+              "bsonType": "int",
+              "description": "1-based curated dataset row index (1 to 4648)."
+            },
+            "source_row_number": {
+              "bsonType": ["int", "null"],
+              "description": "Pointer to row in original NEMAD source extraction table."
+            },
+            "composition": {
+              "bsonType": "object",
+              "required": ["canonical_formula"],
+              "properties": {
+                "canonical_formula": { "bsonType": "string", "description": "Standardized canonical formula." },
+                "material_name_reported": { "bsonType": ["string", "null"], "description": "Material name as reported in paper." }
+              }
+            },
+            "phase_id_provisional": {
+              "bsonType": ["string", "null"],
+              "description": "12-hex hash identifying the matching crystallographic phase."
+            },
+            "structure_ref": {
+              "bsonType": ["object", "null"],
+              "properties": {
+                "structure_id": { "bsonType": ["string", "null"], "description": "Reference to structures._id." },
+                "icsd_code": { "bsonType": ["int", "null"], "description": "Matched ICSD collection code." },
+                "is_surrogate": { "bsonType": "bool", "description": "True if using cross-composition prototype (reason #08)." }
+              }
+            },
+            "raw_properties": {
+              "bsonType": "object",
+              "description": "Verbatim reported experimental measurements preserved from source publications.",
+              "properties": {
+                "k1": {
+                  "bsonType": "object",
+                  "properties": {
+                    "value": { "bsonType": ["string", "null"] },
+                    "units": { "bsonType": ["string", "null"] },
+                    "type": { "bsonType": ["string", "null"] },
+                    "temperature": { "bsonType": ["string", "null"] }
+                  }
+                },
+                "k2": {
+                  "bsonType": "object",
+                  "properties": {
+                    "value": { "bsonType": ["string", "null"] },
+                    "units": { "bsonType": ["string", "null"] }
+                  }
+                },
+                "mae": {
+                  "bsonType": "object",
+                  "properties": {
+                    "value": { "bsonType": ["string", "null"] },
+                    "units": { "bsonType": ["string", "null"] }
+                  }
+                },
+                "anisotropy_field": {
+                  "bsonType": "object",
+                  "properties": {
+                    "value": { "bsonType": ["string", "null"] },
+                    "units": { "bsonType": ["string", "null"] }
+                  }
+                },
+                "coercivity": {
+                  "bsonType": "object",
+                  "properties": {
+                    "value": { "bsonType": ["string", "null"] },
+                    "units": { "bsonType": ["string", "null"] }
+                  }
+                },
+                "intrinsic_coercivity": {
+                  "bsonType": "object",
+                  "properties": {
+                    "value": { "bsonType": ["string", "null"] },
+                    "units": { "bsonType": ["string", "null"] }
+                  }
+                },
+                "saturation_magnetization": {
+                  "bsonType": "object",
+                  "properties": {
+                    "value": { "bsonType": ["string", "null"] },
+                    "units": { "bsonType": ["string", "null"] }
+                  }
+                },
+                "remanence": {
+                  "bsonType": "object",
+                  "properties": {
+                    "value": { "bsonType": ["string", "null"] },
+                    "units": { "bsonType": ["string", "null"] }
+                  }
+                },
+                "bh_max": {
+                  "bsonType": "object",
+                  "properties": {
+                    "value": { "bsonType": ["string", "null"] },
+                    "units": { "bsonType": ["string", "null"] }
+                  }
+                },
+                "curie_temperature": { "bsonType": ["string", "null"] },
+                "neel_temperature": { "bsonType": ["string", "null"] },
+                "curie_weiss_temperature": { "bsonType": ["string", "null"] },
+                "magnet_type": { "bsonType": ["string", "null"] },
+                "magnetic_type": { "bsonType": ["string", "null"] }
+              }
+            },
+            "normalized_properties": {
+              "bsonType": ["object", "null"],
+              "description": "Standardized SI volumetric and microscopic formula-unit values.",
+              "properties": {
+                "k1_j_per_m3": { "bsonType": ["double", "null"], "description": "Volumetric K1 in J/m^3." },
+                "k1_abs_j_per_m3": { "bsonType": ["double", "null"], "description": "Absolute |K1| in J/m^3." },
+                "k1_temperature_k": { "bsonType": ["double", "null"], "description": "Measurement temperature in Kelvin." },
+                "k1_energy_j_per_fu": { "bsonType": ["double", "null"], "description": "Energy per formula unit in Joules." },
+                "k1_volume_per_fu_a3": { "bsonType": ["double", "null"], "description": "Volume per formula unit in Angstroms^3." },
+                "normalization_method": { "bsonType": ["string", "null"], "description": "Conversion method flag." },
+                "status": { "bsonType": ["string", "null"], "description": "Pipeline execution status flags." }
+              }
+            },
+            "quality": {
+              "bsonType": "object",
+              "required": ["assigned_grade"],
+              "properties": {
+                "assigned_grade": {
+                  "enum": ["A", "B", "C", "Not usable", "N"],
+                  "description": "Curation usability grade tier."
+                },
+                "not_usable_reason_code": {
+                  "bsonType": ["string", "null"],
+                  "description": "Rejection taxonomy code (#01 to #11)."
+                },
+                "grade_reason": {
+                  "bsonType": ["string", "null"],
+                  "description": "Semantic explanation for grade assignment."
+                },
+                "grade_limiting_factor": {
+                  "bsonType": ["string", "null"],
+                  "description": "Limiting factor preventing promotion."
+                },
+                "cif_motif_match_quality": {
+                  "bsonType": ["string", "null"],
+                  "description": "exact, probable, ambiguous, unusable."
+                },
+                "motif_status": {
+                  "bsonType": ["string", "null"],
+                  "description": "valid_all_orbit_motif, no_valid_motif."
+                },
+                "temperature_complete": {
+                  "bsonType": ["bool", "null"],
+                  "description": "True if temperature was determined."
+                },
+                "keeper_measurement_id": {
+                  "bsonType": ["string", "null"],
+                  "description": "Reference to keeper measurement if record is a duplicate (#01/#02)."
+                }
+              }
+            },
+            "specimen": {
+              "bsonType": "object",
+              "properties": {
+                "material_type": { "bsonType": ["string", "null"], "description": "Bulk, Thin Film, Single Crystal, etc." },
+                "substrate": { "bsonType": ["string", "null"], "description": "Substrate material and orientation." },
+                "thickness_raw": { "bsonType": ["string", "null"], "description": "Reported sample thickness." }
+              }
+            },
+            "publication": {
+              "bsonType": "object",
+              "properties": {
+                "doi": { "bsonType": ["string", "null"], "description": "Digital Object Identifier." },
+                "title": { "bsonType": ["string", "null"], "description": "Article title." },
+                "journal": { "bsonType": ["string", "null"], "description": "Journal name." },
+                "journal_coden": { "bsonType": ["string", "null"], "description": "ASTM CODEN." },
+                "year": { "bsonType": ["int", "null"], "description": "Publication year." },
+                "volume": { "bsonType": ["string", "null"], "description": "Volume string (handles '317/318')." },
+                "page_first": { "bsonType": ["string", "null"], "description": "Starting page number." },
+                "page_last": { "bsonType": ["string", "null"], "description": "Ending page number." },
+                "authors": {
+                  "bsonType": "array",
+                  "items": { "bsonType": "string" },
+                  "description": "List of author names."
+                }
+              }
+            }
+          }
+        }
+      },
+      "indexes": [
+        { "key": { "match_index_4648": 1 }, "unique": true },
+        { "key": { "composition.canonical_formula": 1 } },
+        { "key": { "phase_id_provisional": 1 } },
+        { "key": { "structure_ref.structure_id": 1 } },
+        { "key": { "structure_ref.icsd_code": 1 } },
+        { "key": { "quality.assigned_grade": 1 } },
+        { "key": { "quality.not_usable_reason_code": 1 } },
+        { "key": { "publication.doi": 1 } },
+        { "key": { "normalized_properties.k1_j_per_m3": 1 } }
+      ]
+    },
+    "dft_calculations": {
+      "description": "First-principles electronic structure simulations and computed magnetic properties (Phase 1 extension).",
+      "validator": {
+        "$jsonSchema": {
+          "bsonType": "object",
+          "required": ["structure_id", "code", "functional", "is_converged"],
+          "properties": {
+            "_id": { "bsonType": "string" },
+            "structure_id": { "bsonType": "string", "description": "Reference to structures._id." },
+            "calculation_uuid": { "bsonType": "string" },
+            "code": { "bsonType": "string", "description": "VASP, Quantum ESPRESSO, WIEN2k, etc." },
+            "functional": { "bsonType": "string", "description": "PBE, PBE+U, SCAN, etc." },
+            "hubbard_u": { "bsonType": ["object", "null"], "description": "Element-specific U and J parameters." },
+            "soc_enabled": { "bsonType": "bool" },
+            "energy_cutoff_ev": { "bsonType": "double" },
+            "kpoints": { "bsonType": "string" },
+            "total_energy_ev": { "bsonType": "double" },
+            "is_converged": { "bsonType": "bool" },
+            "results": {
+              "bsonType": "object",
+              "properties": {
+                "easy_axis": { "bsonType": ["string", "null"] },
+                "mae_ev_per_cell": { "bsonType": ["double", "null"] },
+                "mae_j_per_m3": { "bsonType": ["double", "null"] },
+                "spin_moments": { "bsonType": ["object", "null"] },
+                "orbital_moments": { "bsonType": ["object", "null"] }
+              }
+            }
+          }
+        }
+      },
+      "indexes": [
+        { "key": { "structure_id": 1 } },
+        { "key": { "calculation_uuid": 1 }, "unique": true },
+        { "key": { "code": 1, "functional": 1 } }
+      ]
+    }
+  },
+  "views": {
+    "benchmark_magnetic_properties": {
+      "source": "measurements",
+      "pipeline": [
+        {
+          "$match": {
+            "quality.assigned_grade": { "$in": ["A", "B"] }
+          }
+        },
+        {
+          "$lookup": {
+            "from": "structures",
+            "localField": "structure_ref.structure_id",
+            "foreignField": "_id",
+            "as": "structure_doc"
+          }
+        },
+        {
+          "$unwind": {
+            "path": "$structure_doc",
+            "preserveNullAndEmptyArrays": true
+          }
+        },
+        {
+          "$project": {
+            "_id": 1,
+            "match_index_4648": 1,
+            "canonical_formula": "$composition.canonical_formula",
+            "prototype_structure": "$structure_doc.phase.prototype_structure",
+            "space_group_hm": "$structure_doc.phase.space_group_hm",
+            "k1_j_per_m3": "$normalized_properties.k1_j_per_m3",
+            "k1_abs_j_per_m3": "$normalized_properties.k1_abs_j_per_m3",
+            "k1_temperature_k": "$normalized_properties.k1_temperature_k",
+            "k1_energy_j_per_fu": "$normalized_properties.k1_energy_j_per_fu",
+            "k1_volume_per_fu_a3": "$normalized_properties.k1_volume_per_fu_a3",
+            "assigned_grade": "$quality.assigned_grade",
+            "grade_reason": "$quality.grade_reason",
+            "doi": "$publication.doi",
+            "icsd_code": "$structure_ref.icsd_code"
+          }
+        }
+      ]
+    },
+    "usable_magnetic_properties": {
+      "source": "measurements",
+      "pipeline": [
+        {
+          "$match": {
+            "quality.assigned_grade": { "$in": ["A", "B", "C"] }
+          }
+        },
+        {
+          "$lookup": {
+            "from": "structures",
+            "localField": "structure_ref.structure_id",
+            "foreignField": "_id",
+            "as": "structure_doc"
+          }
+        },
+        {
+          "$unwind": {
+            "path": "$structure_doc",
+            "preserveNullAndEmptyArrays": true
+          }
+        },
+        {
+          "$project": {
+            "_id": 1,
+            "match_index_4648": 1,
+            "canonical_formula": "$composition.canonical_formula",
+            "prototype_structure": "$structure_doc.phase.prototype_structure",
+            "space_group_hm": "$structure_doc.phase.space_group_hm",
+            "k1_j_per_m3": "$normalized_properties.k1_j_per_m3",
+            "k1_temperature_k": "$normalized_properties.k1_temperature_k",
+            "assigned_grade": "$quality.assigned_grade",
+            "doi": "$publication.doi",
+            "icsd_code": "$structure_ref.icsd_code"
+          }
+        }
+      ]
+    }
+  }
+}

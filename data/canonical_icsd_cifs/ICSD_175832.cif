@@ -1,0 +1,99 @@
+
+#(C) 2026 by FIZ Karlsruhe - Leibniz Institute for Information Infrastructure.  All rights reserved.
+data_175832-ICSD
+_database_code_ICSD 175832
+_audit_creation_date 2024-08-01
+_chemical_name_common 'Niobium oxide diiodide'
+_chemical_formula_structural 'Nb O I2'
+_chemical_formula_sum 'I2 Nb1 O1'
+_exptl_crystal_density_diffrn 5.6
+_diffrn_ambient_temperature 100.
+_citation_title 'Giant second-harmonic generation in ferroelectric NbOI$_2$'
+loop_
+_citation_id
+_citation_journal_full
+_citation_year
+_citation_journal_volume
+_citation_page_first
+_citation_page_last
+_citation_journal_id_ASTM
+primary 'Nature Photonics' 2022 16 644 650 NPAHBY
+loop_
+_citation_author_citation_id
+_citation_author_name
+primary 'Abdelwahab, Ibrahim'
+primary 'Tilmann, Benjamin'
+primary 'Wu, Yaze'
+primary 'Giovanni, David'
+primary 'Verzhbitskiy, Ivan'
+primary 'Zhu,  Menglong'
+primary 'BertÃ©, Rodrigo'
+primary 'Xuan, Fengyuan'
+primary 'Menezes, Leonardo de S.'
+primary 'Eda, Goki'
+primary 'Sum, Tze Chien'
+primary 'Quek, Su Yingv'
+primary 'Maier, Stefan A.'
+primary 'Loh, Kian Ping'
+_cell_length_a 15.1243(14)
+_cell_length_b 3.9296(4)
+_cell_length_c 7.5061(7)
+_cell_angle_alpha 90
+_cell_angle_beta 105.420(4)
+_cell_angle_gamma 90
+_cell_volume 430.04
+_cell_formula_units_Z 4
+_space_group_name_H-M_alt 'C 1 2 1'
+_space_group_IT_number 5
+loop_
+_space_group_symop_id
+_space_group_symop_operation_xyz
+1 '-x, y, -z'
+2 'x, y, z'
+3 '-x+1/2, y+1/2, -z'
+4 'x+1/2, y+1/2, z'
+loop_
+_atom_type_symbol
+_atom_type_oxidation_number
+Nb4+ 4
+I1- -1
+O2- -2
+Nb4+ 4
+I1- -1
+O2- -2
+loop_
+_atom_site_label
+_atom_site_type_symbol
+_atom_site_symmetry_multiplicity
+_atom_site_Wyckoff_symbol
+_atom_site_fract_x
+_atom_site_fract_y
+_atom_site_fract_z
+_atom_site_U_iso_or_equiv
+_atom_site_occupancy
+Nb1 Nb4+ 4 c 0.50057(8) 0.7163(4) 0.28926(18) 0.0134(3) 0.967(3)
+I1 I1- 4 c 0.65547(9) 0.7674(5) 0.58553(15) 0.0165(2) 0.967(3)
+I2 I1- 4 c 0.37097(8) 0.7726(3) -0.06798(10) 0.0155(2) 0.967(3)
+O1 O2- 4 c 0.5007(6) 0.259(3) 0.2871(12) 0.0169(18) 0.967(3)
+Nb2 Nb4+ 4 c 0.5019(16) 0.720(13) 0.206(4) 0.0134(3) 0.033(3)
+I3 I1- 4 c 0.335(2) 0.772(11) -0.060(3) 0.0165(2) 0.033(3)
+I4 I1- 4 c 0.641(3) 0.76(2) 0.553(5) 0.0155(2) 0.033(3)
+O2 O2- 4 c 0.506(8) 0.263(15) 0.195(18) 0.0169(18) 0.033(3)
+loop_
+_atom_site_aniso_label
+_atom_site_aniso_type_symbol
+_atom_site_aniso_U_11
+_atom_site_aniso_U_22
+_atom_site_aniso_U_33
+_atom_site_aniso_U_12
+_atom_site_aniso_U_13
+_atom_site_aniso_U_23
+Nb1 Nb4+ 0.0160(4) 0.0120(5) 0.0134(6) 0.0003(4) 0.0058(4) 0.0002(5)
+I1 I1- 0.0182(5) 0.0171(4) 0.0152(5) -0.0010(6) 0.0063(3) -0.0002(6)
+I2 I1- 0.0173(5) 0.0160(4) 0.0141(3) 0.0002(5) 0.0056(3) -0.0002(4)
+O1 O2- 0.018(4) 0.019(5) 0.015(4) -0.006(6) 0.006(3) -0.006(6)
+Nb2 Nb4+ 0.0160(4) 0.0120(5) 0.0134(6) 0.0003(4) 0.0058(4) 0.0002(5)
+I3 I1- 0.0182(5) 0.0171(4) 0.0152(5) -0.0010(6) 0.0063(3) -0.0002(6)
+I4 I1- 0.0173(5) 0.0160(4) 0.0141(3) 0.0002(5) 0.0056(3) -0.0002(4)
+O2 O2- 0.018(4) 0.019(5) 0.015(4) -0.006(6) 0.006(3) -0.006(6)
+#End of TTdata_175832-ICSD

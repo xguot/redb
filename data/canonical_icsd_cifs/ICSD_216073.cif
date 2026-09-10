@@ -1,0 +1,94 @@
+
+#(C) 2026 by FIZ Karlsruhe - Leibniz Institute for Information Infrastructure.  All rights reserved.
+data_216073-ICSD
+_database_code_ICSD 216073
+_audit_creation_date 2026-02-01
+_chemical_name_common 'Triiron gallium(II) ditelluride'
+_chemical_formula_structural 'Fe3 Ga Te2'
+_chemical_formula_sum 'Fe3 Ga1 Te2'
+_chemical_name_structure_type Fe3GeTe2
+_exptl_crystal_density_diffrn 7.32
+_citation_title
+
+;
+Above-room-temperature strong intrinsic ferromagnetism in 2D van der Waals
+Fe\(_3\)GaTe\(_2\) with large perpendicular magnetic anisotropy
+;
+loop_
+_citation_id
+_citation_journal_full
+_citation_year
+_citation_journal_volume
+_citation_page_first
+_citation_page_last
+_citation_journal_id_ASTM
+primary 'Nature Communications' 2022 13 1 8 NCAOBW
+loop_
+_citation_author_citation_id
+_citation_author_name
+primary 'Zhang, Gaojie'
+primary 'Guo, Fei'
+primary 'Wu, Hao'
+primary 'Wen, Xiaokun'
+primary 'Yang, Li'
+primary 'Jin, Wen'
+primary 'Zhang, Wenfeng'
+primary 'Chang, Haixin'
+_cell_length_a 3.9860(0)
+_cell_length_b 3.9860(0)
+_cell_length_c 16.2290(240)
+_cell_angle_alpha 90.0000(0)
+_cell_angle_beta 90.0000(0)
+_cell_angle_gamma 120.0000(0)
+_cell_volume 223.3
+_cell_formula_units_Z 2
+_space_group_name_H-M_alt 'P 63/m m c'
+_space_group_IT_number 194
+loop_
+_space_group_symop_id
+_space_group_symop_operation_xyz
+1 'x, x-y, -z+1/2'
+2 '-x+y, y, -z+1/2'
+3 '-y, -x, -z+1/2'
+4 '-x+y, -x, -z+1/2'
+5 '-y, x-y, -z+1/2'
+6 'x, y, -z+1/2'
+7 '-x, -x+y, z+1/2'
+8 'x-y, -y, z+1/2'
+9 'y, x, z+1/2'
+10 'x-y, x, z+1/2'
+11 'y, -x+y, z+1/2'
+12 '-x, -y, z+1/2'
+13 '-x, -x+y, -z'
+14 'x-y, -y, -z'
+15 'y, x, -z'
+16 'x-y, x, -z'
+17 'y, -x+y, -z'
+18 '-x, -y, -z'
+19 'x, x-y, z'
+20 '-x+y, y, z'
+21 '-y, -x, z'
+22 '-x+y, -x, z'
+23 '-y, x-y, z'
+24 'x, y, z'
+loop_
+_atom_type_symbol
+_atom_type_oxidation_number
+Fe1+ 0.667
+Ga2+ 2
+Te2- -2
+loop_
+_atom_site_label
+_atom_site_type_symbol
+_atom_site_symmetry_multiplicity
+_atom_site_Wyckoff_symbol
+_atom_site_fract_x
+_atom_site_fract_y
+_atom_site_fract_z
+_atom_site_U_iso_or_equiv
+_atom_site_occupancy
+Fe1 Fe1+ 4 e 0. 0. 0.6718 0.0001 1.
+Fe2 Fe1+ 2 c 0.6667 0.3333 0.75 0.0001 1.
+Ga1 Ga2+ 2 d 0.3333 0.6667 0.75 0.0002 1.
+Te1 Te2- 4 f 0.6667 0.3333 0.5902 0.0001 1.
+#End of TTdata_216073-ICSD

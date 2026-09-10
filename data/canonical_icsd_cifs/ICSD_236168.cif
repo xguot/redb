@@ -1,0 +1,75 @@
+
+#(C) 2026 by FIZ Karlsruhe - Leibniz Institute for Information Infrastructure.  All rights reserved.
+data_236168-ICSD
+_database_code_ICSD 236168
+_audit_creation_date 2013-02-01
+_chemical_name_common 'Lanthanum iron trioxide'
+_chemical_formula_structural 'La Fe O3'
+_chemical_formula_sum 'Fe1 La1 O3'
+_chemical_name_structure_type GdFeO3
+_exptl_crystal_density_diffrn 6.44
+_diffrn_ambient_temperature 1218.
+_citation_title
+
+;
+Non-linear thermal evolution of the crystal structure and phase transitions of
+La Fe O3 investigated by high temperature X-ray diffraction
+;
+loop_
+_citation_id
+_citation_journal_full
+_citation_year
+_citation_journal_volume
+_citation_page_first
+_citation_page_last
+_citation_journal_id_ASTM
+primary 'Journal of Solid State Chemistry' 2012 196 249 254 JSSCBI
+loop_
+_citation_author_citation_id
+_citation_author_name
+primary 'Selbach, S.M.'
+primary 'Tolchard, J.R.'
+primary 'Fossdal, A.'
+primary 'Grande, T.'
+_cell_length_a 5.6266(2)
+_cell_length_b 5.6083(7)
+_cell_length_c 7.9401(4)
+_cell_angle_alpha 90.
+_cell_angle_beta 90.
+_cell_angle_gamma 90.
+_cell_volume 250.56
+_cell_formula_units_Z 4
+_space_group_name_H-M_alt 'P b n m'
+_space_group_IT_number 62
+loop_
+_space_group_symop_id
+_space_group_symop_operation_xyz
+1 '-x+1/2, y+1/2, z'
+2 'x, y, -z+1/2'
+3 'x+1/2, -y+1/2, z+1/2'
+4 '-x, -y, -z'
+5 'x+1/2, -y+1/2, -z'
+6 '-x, -y, z+1/2'
+7 '-x+1/2, y+1/2, -z+1/2'
+8 'x, y, z'
+loop_
+_atom_type_symbol
+_atom_type_oxidation_number
+La3+ 3
+Fe3+ 3
+O2- -2
+loop_
+_atom_site_label
+_atom_site_type_symbol
+_atom_site_symmetry_multiplicity
+_atom_site_Wyckoff_symbol
+_atom_site_fract_x
+_atom_site_fract_y
+_atom_site_fract_z
+_atom_site_B_iso_or_equiv
+_atom_site_occupancy
+La1 La3+ 4 c 0.999(1) 0.014(1) 0.25 . 1.
+Fe1 Fe3+ 4 b 0.5 0 0 . 1.
+O1 O2- 4 c 0.08(97) 0.50(01) 0.25 . 1.
+O2 O2- 8 d 0.72(45) 0.27(87) 0.03(13) . 1.
+#End of TTdata_236168-ICSD

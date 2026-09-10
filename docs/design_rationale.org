@@ -1,0 +1,96 @@
+#+TITLE: RareEarth — MongoDB Document Architecture & Design Rationale
+#+DATE: 2026-08-08
+#+STARTUP: showall
+#+OPTIONS: toc:nil num:t
+
+* Document Architecture & Collection Topology
+
+** Relational to Document Mapping
+
+ # +BEGIN_EXAMPLE
+ +-----------------------------------------------------------------------------------+
+ | 1. structures Collection (ICSD & PCD Crystal Structures)                          |
+ |    - _id: "pcd_1013014" or "icsd_192873"                                          |
+ |    - composition: { canonical_formula: "FeGd", elements: ["Fe", "Gd"], ... }     |
+ |    - phase: { provisional_phase_id, space_group_hm, prototype_structure }        |
+ |    - lattice: { a, b, c, alpha, beta, gamma, volume, z }                          |
+ |    - sites: [                                                                     |
+ |        { label: "Fe1", element: "Fe", coords: [0.5, 0.5, 0.5], wyckoff: "1b" },   |
+ |        { label: "Gd1", element: "Gd", coords: [0.0, 0.0, 0.0], wyckoff: "1a" }    |
+ |      ]  <-- Embedded Subdocuments (1:N Bounded)                                   |
+ |    - symmetry_operations: ["x, y, z", "-x, -y, z", ...] <-- Embedded Array       |
+ |    - cif_provenance: { cif_file_path, r_factor, refinement_program }              |
+ +-----------------------------------------------------------------------------------+
+ ^
+ | Referenced by structure_id / icsd_code
+ | (1:N Unbounded Cross-Dataset Link)
+ +-----------------------------------------------------------------------------------+
+ | 2. measurements Collection (4,648 Curated Experimental Observations)              |
+ |    - _id: "meas_4648_0001"                                                        |
+ |    - match_index_4648: 1                                                          |
+ |    - composition: { canonical_formula: "FePt", material_name_reported }          |
+ |    - phase_id_provisional: "phase-a19f143b4e54"                                   |
+ |    - structure_ref: { structure_id: "icsd_192873", icsd_code: 192873 }           |
+ |    - raw_properties: {                                                            |
+ |        k1: { value: "7.7", units: "MJ/m^3", type: "uniaxial", temp: "300 K" },    |
+ |        k2: { value: "0.2", units: "MJ/m^3" },                                     |
+ |        mae: { value: "23.7", units: "meV" },                                      |
+ |        anisotropy_field: { value: "12.0", units: "T" },                           |
+ |        coercivity: { value: "1.2", units: "T" },                                  |
+ |        curie_temperature: "750 K", ...                                            |
+ |      }  <-- Embedded Native BSON Subdocument (Parses CSV Python Dicts)            |
+ |    - normalized_properties: {                                                     |
+ |        k1_j_per_m3: 7700000.0, k1_energy_j_per_fu: 4.12e-22, temp_k: 300.0       |
+ |      }  <-- Embedded 1:1 Derived Target                                           |
+ |    - quality: {                                                                   |
+ |        assigned_grade: "A", reason_code: null, grade_reason: "..."                |
+ |      }  <-- Embedded 1:1 Quality Audit Subdocument                                |
+ |    - specimen: { material_type: "Thin Film", substrate: "SrTiO3", thickness }     |
+ |    - publication: { doi: "10.1063/...", title, journal, year, authors: [...] }   |
+ +-----------------------------------------------------------------------------------+
+ ^
+ | Referenced by structure_id
+ +-----------------------------------------------------------------------------------+
+ | 3. dft_calculations Collection (Phase 1 Theoretical Extension)                    |
+ |    - _id: "dft_vasp_001928", structure_id: "icsd_192873"                          |
+ |    - code: "VASP", functional: "PBE+U", hubbard_u: { "Gd": 6.0 }, soc: true       |
+ |    - results: { easy_axis: "[001]", mae_ev_per_cell: 0.00342, mae_j_per_m3 }     |
+ +-----------------------------------------------------------------------------------+
+ # +end_example
+
+** Embedding vs Referencing Strategy
+
+| Domain Relationship                        | Modeling Choice  | Engineering & Physical Rationale                                                        |
+|--------------------------------------------+------------------+-----------------------------------------------------------------------------------------|
+| `structures` \to `sites`                   | *Embedded Array* | Bounded cardinality (typically 1 to 50 sites per unit cell); always retrieved together. |
+| `structures` \to `symmetry_operations`     | *Embedded Array* | Bounded (1 to 48 operators); atomic retrieval eliminates relational join latency.       |
+| `measurements` \to `raw_properties`        | *Embedded Doc*   | Directly parses Python dictionary strings from CSV into structured BSON.                |
+| `measurements` \to `normalized_properties` | *Embedded Doc*   | 1:1 relationship; encapsulates volumetric SI and microscopic formula-unit values.       |
+| `measurements` \to `quality`               | *Embedded Doc*   | 1:1 audit trail; encapsulates grade ('A','B','C','Not usable') and #01-#11 codes.       |
+| `measurements` \to `publication`           | *Embedded Doc*   | Eliminates join table; authors stored naturally as an array of strings.                 |
+| `measurements` \to `structures`            | *Referenced*     | 1:N unbounded relationship; many independent literature papers study the same CIF.      |
+| `dft_calculations` \to `structures`        | *Referenced*     | Multiple simulation runs (varying $U$, cutoffs, functionals) link to one CIF.           |
+
+* Core Design Choices & Technical Rationale
+
+** MongoDB
+- The computational materials standard (`pymatgen.core.Structure`) serializes directly to/from BSON using `Structure.as_dict()`.
+- A single `db.structures.findOne()` query retrieves unit cell geometry, fractional atom coordinates, and symmetry matrices in one network trip.
+- 10 measurement columns in `magnetic_anisotropy_4648.csv` contain nested Python dictionaries with 220+ unit variants. MongoDB stores these as native hierarchical BSON objects without requiring 20+ sparse nullable columns.
+
+** Handling Quality Grading & "Not Usable" Records
+- All 4,648 experimental records are retained in the `measurements` collection to preserve pipeline provenance.
+- The 3,017 "Not usable" rows store their exact rejection codes (#01 to #11) inside `quality.not_usable_reason_code`.
+- Duplicate rows (#01, #02) store a pointer to the master record in `quality.keeper_measurement_id`.
+- Downstream machine learning workflows query pre-defined aggregation views:
+  - `benchmark_magnetic_properties`: Grade A & B validated benchmark records.
+  - `usable_magnetic_properties`: Grade A, B, & C exploratory records.
+
+** Publication & CIF
+- CIF files with multi-part journal volumes (e.g., `317/318` in ~GdMn.cif~) and electronic article numbers (`L503`) are stored natively as strings in `publication.volume` and `publication.page_first`.
+- Authors are stored as an array of strings (`publication.authors: ["Zhang Y.", "Smith J."]`), eliminating artificial relational join tables.
+
+** DFT & ML Extensions
+- Adding DFT calculation results or ML predictions requires no database migrations:
+  - Theoretical simulations populate the standalone `dft_calculations` collection referencing `structure_id`.
+  - Machine learning models can append prediction objects directly to the measurement documents or query them via aggregation pipelines.

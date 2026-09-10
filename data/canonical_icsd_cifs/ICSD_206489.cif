@@ -1,0 +1,77 @@
+
+#(C) 2026 by FIZ Karlsruhe - Leibniz Institute for Information Infrastructure.  All rights reserved.
+data_206489-ICSD
+_database_code_ICSD 206489
+_audit_creation_date 2025-02-01
+_chemical_name_common 'Manganese difluoride'
+_chemical_formula_structural 'Mn F2'
+_chemical_formula_sum 'F2 Mn1'
+_chemical_name_structure_type TeO2(oP24)
+_exptl_crystal_density_diffrn 5.52
+_diffrn_ambient_pressure 65400000.
+_citation_title
+
+;
+Structural phase transition and disproportionation of MnF\(_3\) under high
+pressure and high temperature
+;
+loop_
+_citation_id
+_citation_journal_full
+_citation_year
+_citation_journal_volume
+_citation_page_first
+_citation_page_last
+_citation_journal_id_ASTM
+primary 'Inorganic Chemistry' 2024 63 16114 16119 INOCAJ
+loop_
+_citation_author_citation_id
+_citation_author_name
+primary 'Liu, Jie'
+primary 'Zhu, Jinming'
+primary 'Yu, Hongyu'
+primary 'Yao, Andong'
+primary 'Zhang, Zihan'
+primary 'Guan, Rongshu'
+primary 'Bao, Kuo'
+primary 'Cui, Tian'
+_cell_length_a 9.86
+_cell_length_b 5.09
+_cell_length_c 4.46
+_cell_angle_alpha 90.
+_cell_angle_beta 90.
+_cell_angle_gamma 90.
+_cell_volume 223.84
+_cell_formula_units_Z 8
+_space_group_name_H-M_alt 'P b c a'
+_space_group_IT_number 61
+loop_
+_space_group_symop_id
+_space_group_symop_operation_xyz
+1 'x+1/2, y, -z+1/2'
+2 'x, -y+1/2, z+1/2'
+3 '-x+1/2, y+1/2, z'
+4 '-x, -y, -z'
+5 '-x+1/2, -y, z+1/2'
+6 '-x, y+1/2, -z+1/2'
+7 'x+1/2, -y+1/2, -z'
+8 'x, y, z'
+loop_
+_atom_type_symbol
+_atom_type_oxidation_number
+Mn2+ 2
+F1- -1
+loop_
+_atom_site_label
+_atom_site_type_symbol
+_atom_site_symmetry_multiplicity
+_atom_site_Wyckoff_symbol
+_atom_site_fract_x
+_atom_site_fract_y
+_atom_site_fract_z
+_atom_site_B_iso_or_equiv
+_atom_site_occupancy
+Mn1 Mn2+ 8 c 0.879 0.039 0.275 . 1.
+F1 F1- 8 c 0.789 0.341 0.15 . 1.
+F2 F1- 8 c 0.98 0.754 0.48 . 1.
+#End of TTdata_206489-ICSD

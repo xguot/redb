@@ -1,0 +1,76 @@
+
+#(C) 2026 by FIZ Karlsruhe - Leibniz Institute for Information Infrastructure.  All rights reserved.
+data_608456-ICSD
+_database_code_ICSD 608456
+_audit_creation_date 2008-08-01
+_audit_update_record 2025-08-01
+_chemical_name_common 'Aluminium magnesium (1/1)'
+_chemical_formula_structural 'Al Mn'
+_chemical_formula_sum 'Al1 Mn1'
+_chemical_name_structure_type AuCu
+_exptl_crystal_density_diffrn 4.97
+_citation_title 'New material for permanent magnets on a base of Mn and Al'
+loop_
+_citation_id
+_citation_journal_full
+_citation_year
+_citation_journal_volume
+_citation_page_first
+_citation_page_last
+_citation_journal_id_ASTM
+primary 'Journal of Applied Physics (Melville, NY, United States)' 1960 31 75S
+77S JAPIAU
+loop_
+_citation_author_citation_id
+_citation_author_name
+primary 'Koch, A.J.J.'
+primary 'Hokkeling, P.'
+primary 'van der Steeg, M.G.'
+primary 'de Vos, K.J.'
+_cell_length_a 2.77
+_cell_length_b 2.77
+_cell_length_c 3.57
+_cell_angle_alpha 90.
+_cell_angle_beta 90.
+_cell_angle_gamma 90.
+_cell_volume 27.39
+_cell_formula_units_Z 1
+_space_group_name_H-M_alt 'P 4/m m m'
+_space_group_IT_number 123
+loop_
+_space_group_symop_id
+_space_group_symop_operation_xyz
+1 'y, x, -z'
+2 '-y, -x, -z'
+3 '-y, x, -z'
+4 'y, -x, -z'
+5 '-x, y, -z'
+6 'x, -y, -z'
+7 'x, y, -z'
+8 '-x, -y, -z'
+9 '-y, -x, z'
+10 'y, x, z'
+11 'y, -x, z'
+12 '-y, x, z'
+13 'x, -y, z'
+14 '-x, y, z'
+15 '-x, -y, z'
+16 'x, y, z'
+loop_
+_atom_type_symbol
+_atom_type_oxidation_number
+Al0+ 0
+Mn0+ 0
+loop_
+_atom_site_label
+_atom_site_type_symbol
+_atom_site_symmetry_multiplicity
+_atom_site_Wyckoff_symbol
+_atom_site_fract_x
+_atom_site_fract_y
+_atom_site_fract_z
+_atom_site_B_iso_or_equiv
+_atom_site_occupancy
+Al1 Al0+ 1 a 0 0 0 . 1
+Mn1 Mn0+ 1 d 0.5 0.5 0.5 . 1
+#End of TTdata_608456-ICSD

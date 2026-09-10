@@ -1,0 +1,105 @@
+
+#(C) 2026 by FIZ Karlsruhe - Leibniz Institute for Information Infrastructure.  All rights reserved.
+data_7807-ICSD
+_database_code_ICSD 7807
+_audit_creation_date 2020-08-01
+_chemical_name_common 'Yttrium erbium iron deuteride (0.5/0.5/2/4.2)'
+_chemical_formula_structural 'Y0.5 Er0.5 Fe2 D4.04'
+_chemical_formula_sum 'D4.04 Er0.5 Fe2 Y0.5'
+_exptl_crystal_density_diffrn 6.65
+_diffrn_ambient_temperature 300.
+_citation_title
+
+;
+Metamagnetic transitions in Y$_{0.5}$Er$_{0.5}$Fe$_2$D$_{4.2}$ deuteride
+studied by high magnetic field and neutron diffraction experiments
+;
+loop_
+_citation_id
+_citation_journal_full
+_citation_year
+_citation_journal_volume
+_citation_page_first
+_citation_page_last
+_citation_journal_id_ASTM
+primary 'Journal of Magnetism and Magnetic Materials' 2019 477 356 365 JMMMDC
+loop_
+_citation_author_citation_id
+_citation_author_name
+primary 'Paul-Boncour, V.'
+primary 'Isnard, O.'
+primary 'Guillot, M.'
+primary 'Hoser, A.'
+_cell_length_a 5.4822(2)
+_cell_length_b 11.4136(5)
+_cell_length_c 9.3839(3)
+_cell_angle_alpha 90.
+_cell_angle_beta 122.424(3)
+_cell_angle_gamma 90.
+_cell_volume 495.63
+_cell_formula_units_Z 8
+_space_group_name_H-M_alt 'P 1 c 1'
+_space_group_IT_number 7
+loop_
+_space_group_symop_id
+_space_group_symop_operation_xyz
+1 'x, -y, z+1/2'
+2 'x, y, z'
+loop_
+_atom_type_symbol
+_atom_type_oxidation_number
+Y0+ 0
+Er0+ 0
+Y0+ 0
+Er0+ 0
+Y0+ 0
+Er0+ 0
+Y0+ 0
+Er0+ 0
+Fe0+ 0
+D0+ 0
+loop_
+_atom_site_label
+_atom_site_type_symbol
+_atom_site_symmetry_multiplicity
+_atom_site_Wyckoff_symbol
+_atom_site_fract_x
+_atom_site_fract_y
+_atom_site_fract_z
+_atom_site_B_iso_or_equiv
+_atom_site_occupancy
+Y1 Y0+ 2 a 0.14 0.119 0.869 0.83(5) 0.5
+Er1 Er0+ 2 a 0.14 0.119 0.869 0.83(5) 0.5
+Y2 Y0+ 2 a 0.873 0.372 0.636 0.83(5) 0.5
+Er2 Er0+ 2 a 0.873 0.372 0.636 0.83(5) 0.5
+Y3 Y0+ 2 a 0.112 0.375 0.362 0.83(5) 0.5
+Er3 Er0+ 2 a 0.112 0.375 0.362 0.83(5) 0.5
+Y4 Y0+ 2 a 0.88 0.121 0.132 0.83(5) 0.5
+Er4 Er0+ 2 a 0.88 0.121 0.132 0.83(5) 0.5
+Fe1 Fe0+ 2 a 0.492 0.127 0.488 0.77(3) 1
+Fe2 Fe0+ 2 a 0.029 0.128 0.515 0.77(3) 1
+Fe3 Fe0+ 2 a 0.503 0.243 0.256 0.77(3) 1
+Fe4 Fe0+ 2 a 0.505 0.244 0.751 0.77(3) 1
+Fe5 Fe0+ 2 a 0.008 0.374 -0.005 0.77(3) 1
+Fe6 Fe0+ 2 a 0.494 0.494 0.24 0.77(3) 1
+Fe7 Fe0+ 2 a 0.479 0.992 0.737 0.77(3) 1
+Fe8 Fe0+ 2 a 0.508 0.382 0.001 0.77(3) 1
+D1 D0+ 2 a 0.553(15) 0.618(5) 0.846(8) 1.58(11) 0.71(9)
+D2 D0+ 2 a 0.446(15) 0.628(4) 0.134(6) 1.58(11) 0.77(9)
+D3 D0+ 2 a 0.497(11) 0.137(5) 0.154(7) 1.58(11) 0.62(10)
+D4 D0+ 2 a 0.868(8) 0.274(3) 0.826(5) 1.58(11) 1.00(8)
+D5 D0+ 2 a 0.133(9) 0.004(3) 0.635(4) 1.58(11) 1.00(8)
+D6 D0+ 2 a 0.118(8) 0.277(4) 0.155(5) 1.58(11) 0.97(10)
+D7 D0+ 2 a 0.175(8) 0.777(4) 0.168(5) 1.58(11) 1.00(9)
+D8 D0+ 2 a 0.872(9) 0.467(4) 0.840(5) 1.58(11) 0.97(9)
+D9 D0+ 2 a 0.871(7) 0.975(4) 0.838(5) 1.58(11) 1.00(9)
+D10 D0+ 2 a 0.279(10) 0.466(4) 0.807(5) 1.58(11) 0.81(9)
+D11 D0+ 2 a 0.647(8) 0.135(3) 0.721(4) 1.58(11) 0.96(9)
+D12 D0+ 2 a 0.772(9) 0.740(3) 0.786(5) 1.58(11) 0.74(8)
+D13 D0+ 2 a 0.563(7) 0.237(3) 0.939(4) 1.58(11) 1.00(8)
+D14 D0+ 2 a 0.169(8) 0.838(3) 0.904(4) 1.58(11) 1.00(9)
+D15 D0+ 2 a 0.826(8) 0.567(3) 0.596(5) 1.58(11) 0.82(9)
+D16 D0+ 2 a 0.499(7) 0.974(3) 0.427(4) 1.58(11) 1.00(8)
+D17 D0+ 2 a 0.291(10) 0.525(4) 0.531(5) 1.58(11) 0.79(9)
+D18 D0+ 2 a 0.732(8) 0.193(3) 0.466(4) 1.58(11) 0.91(8)
+#End of TTdata_7807-ICSD

@@ -1,0 +1,98 @@
+
+#(C) 2026 by FIZ Karlsruhe - Leibniz Institute for Information Infrastructure.  All rights reserved.
+data_86185-ICSD
+_database_code_ICSD 86185
+_audit_creation_date 1999-11-30
+_chemical_name_common 'Praseodymium iron silicide (6/13/1)'
+_chemical_formula_structural 'Pr6 Fe13 Si'
+_chemical_formula_sum 'Fe13 Pr6 Si1'
+_chemical_name_structure_type La6Co11Ga3
+_exptl_crystal_density_diffrn 7.16
+_citation_title 'An X-ray diffraction and magnetic study of Pr6 Fe13 Si'
+loop_
+_citation_id
+_citation_journal_full
+_citation_year
+_citation_journal_volume
+_citation_page_first
+_citation_page_last
+_citation_journal_id_ASTM
+primary 'Journal of Magnetism and Magnetic Materials' 1998 177 1056 1057 JMMMDC
+loop_
+_citation_author_citation_id
+_citation_author_name
+primary 'Wang, F.-W.'
+primary 'Shen, B.-G.'
+primary 'Gong, H.-Y.'
+primary 'Sun, X.-D.'
+primary 'Zhang, P.-L.'
+primary 'Yan, Q.-W.'
+_cell_length_a 8.0518
+_cell_length_b 8.0518
+_cell_length_c 22.8734
+_cell_angle_alpha 90.
+_cell_angle_beta 90.
+_cell_angle_gamma 90.
+_cell_volume 1482.92
+_cell_formula_units_Z 4
+_space_group_name_H-M_alt 'I 4/m c m'
+_space_group_IT_number 140
+loop_
+_space_group_symop_id
+_space_group_symop_operation_xyz
+1 'y, x, -z+1/2'
+2 '-y, -x, -z+1/2'
+3 '-y, x, -z'
+4 'y, -x, -z'
+5 'x, -y, -z+1/2'
+6 '-x, y, -z+1/2'
+7 'x, y, -z'
+8 '-x, -y, -z'
+9 '-y, -x, z+1/2'
+10 'y, x, z+1/2'
+11 'y, -x, z'
+12 '-y, x, z'
+13 '-x, y, z+1/2'
+14 'x, -y, z+1/2'
+15 '-x, -y, z'
+16 'x, y, z'
+17 'y+1/2, x+1/2, -z'
+18 '-y+1/2, -x+1/2, -z'
+19 '-y+1/2, x+1/2, -z+1/2'
+20 'y+1/2, -x+1/2, -z+1/2'
+21 'x+1/2, -y+1/2, -z'
+22 '-x+1/2, y+1/2, -z'
+23 'x+1/2, y+1/2, -z+1/2'
+24 '-x+1/2, -y+1/2, -z+1/2'
+25 '-y+1/2, -x+1/2, z'
+26 'y+1/2, x+1/2, z'
+27 'y+1/2, -x+1/2, z+1/2'
+28 '-y+1/2, x+1/2, z+1/2'
+29 '-x+1/2, y+1/2, z'
+30 'x+1/2, -y+1/2, z'
+31 '-x+1/2, -y+1/2, z+1/2'
+32 'x+1/2, y+1/2, z+1/2'
+loop_
+_atom_type_symbol
+_atom_type_oxidation_number
+Pr0+ 0
+Fe0+ 0
+Si0+ 0
+loop_
+_atom_site_label
+_atom_site_type_symbol
+_atom_site_symmetry_multiplicity
+_atom_site_Wyckoff_symbol
+_atom_site_fract_x
+_atom_site_fract_y
+_atom_site_fract_z
+_atom_site_B_iso_or_equiv
+_atom_site_occupancy
+Pr1 Pr0+ 8 f 0 0 0.1125(9) 0.6(9) 1.
+Pr2 Pr0+ 16 l 0.1664(9) 0.6664(9) 0.1909(5) 0.2(9) 1.
+Fe1 Fe0+ 4 d 0 0.5 0 0.8(7) 1.
+Fe2 Fe0+ 16 k 0.0774(4) 0.2063(3) 0 0.3(7) 1.
+Fe3 Fe0+ 16 l 0.1768(4) 0.6768(4) 0.0614(1) 0.7(5) 1.
+Fe4 Fe0+ 16 l 0.3827(5) 0.8827(5) 0.0979 0.3(2) 1.
+Si1 Si0+ 4 a 0 0 0.25 0.9(3) 1.
+#End of TTdata_86185-ICSD

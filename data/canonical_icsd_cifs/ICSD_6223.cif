@@ -1,0 +1,93 @@
+
+#(C) 2026 by FIZ Karlsruhe - Leibniz Institute for Information Infrastructure.  All rights reserved.
+data_6223-ICSD
+_database_code_ICSD 6223
+_audit_creation_date 1980-01-01
+_audit_update_record 1999-01-19
+_chemical_name_common 'Diiron(III) sulfate(VI) undecahydrate'
+_chemical_formula_structural 'Fe2 (S O4)3 (H2 O)11'
+_chemical_formula_sum 'H22 Fe2 O23 S3'
+_chemical_name_mineral Quenstedtite
+_exptl_crystal_density_diffrn 2.15
+_citation_title
+
+;
+Crystal structures and mineral chemistry of hydrated ferric sulfates. IV. The
+crystal structure of quenstedtite
+;
+loop_
+_citation_id
+_citation_journal_full
+_citation_year
+_citation_journal_volume
+_citation_page_first
+_citation_page_last
+_citation_journal_id_ASTM
+primary 'American Mineralogist' 1974 59 582 586 AMMIAY
+loop_
+_citation_author_citation_id
+_citation_author_name
+primary 'Thomas, J.N.'
+primary 'Robinson, P.D.'
+primary 'Fang, J.H.'
+_cell_length_a 6.184(5)
+_cell_length_b 23.600(20)
+_cell_length_c 6.539(5)
+_cell_angle_alpha 94.18(8)
+_cell_angle_beta 101.73(8)
+_cell_angle_gamma 96.27(8)
+_cell_volume 924.35
+_cell_formula_units_Z 2
+_space_group_name_H-M_alt 'P -1'
+_space_group_IT_number 2
+loop_
+_space_group_symop_id
+_space_group_symop_operation_xyz
+1 '-x, -y, -z'
+2 'x, y, z'
+loop_
+_atom_type_symbol
+_atom_type_oxidation_number
+Fe3+ 3
+S6+ 6
+O2- -2
+H1+ 1
+loop_
+_atom_site_label
+_atom_site_type_symbol
+_atom_site_symmetry_multiplicity
+_atom_site_Wyckoff_symbol
+_atom_site_fract_x
+_atom_site_fract_y
+_atom_site_fract_z
+_atom_site_B_iso_or_equiv
+_atom_site_occupancy
+Fe1 Fe3+ 2 i 0.1411(6) 0.1146(1) 0.3365(5) 3.05(9) 1.
+Fe2 Fe3+ 2 i 0.4684(6) 0.6182(1) 0.2434(5) 3.05(9) 1.
+S1 S6+ 2 i 0.2633(8) 0.2813(2) 0.9573(8) 1.4(1) 1.
+S2 S6+ 2 i 0.1281(8) 0.5732(2) 0.7901(8) 1.3(1) 1.
+S3 S6+ 2 i 0.4462(8) 0.0771(2) 0.7623(8) 1.4(1) 1.
+O1 O2- 2 i 0.084(2) 0.3136(5) 0.972(2) 2.3(3) 1.
+O2 O2- 2 i 0.408(2) 0.2843(5) 0.164(2) 2.6(3) 1.
+O3 O2- 2 i 0.186(2) 0.2210(5) 0.871(2) 2.5(3) 1.
+O4 O2- 2 i 0.393(2) 0.3072(5) 0.810(2) 2.2(3) 1.
+O5 O2- 2 i 0.229(2) 0.5288(5) 0.701(2) 2.7(3) 1.
+O6 O2- 2 i 0.059(2) 0.6112(5) 0.637(2) 2.4(3) 1.
+O7 O2- 2 i 0.051(2) 0.4498(5) 0.119(2) 2.0(3) 1.
+O8 O2- 2 i 0.301(2) 0.6071(6) 0.960(2) 2.9(3) 1.
+O9 O2- 2 i 0.334(2) 0.0316(5) 0.852(2) 2.8(3) 1.
+O10 O2- 2 i 0.439(2) 0.8790(5) 0.072(2) 2.5(3) 1.
+O11 O2- 2 i 0.400(2) 0.9444(5) 0.356(2) 2.5(3) 1.
+O12 O2- 2 i 0.274(2) 0.1022(5) 0.620(2) 2.7(3) 1.
+O13 O2- 2 i 0.052(2) 0.1860(5) 0.453(2) 2.4(3) 1.
+O14 O2- 2 i 0.431(2) 0.1533(6) 0.292(2) 2.9(3) 1.
+O15 O2- 2 i 0.010(2) 0.1325(5) 0.045(2) 2.0(3) 1.
+O16 O2- 2 i 0.200(2) 0.0390(5) 0.210(2) 2.3(3) 1.
+O17 O2- 2 i 0.160(2) 0.9277(6) 0.653(2) 2.2(3) 1.
+O18 O2- 2 i 0.283(2) 0.4228(5) 0.817(2) 2.4(3) 1.
+O19 O2- 2 i 0.232(2) 0.6591(5) 0.343(2) 1.8(3) 1.
+O20 O2- 2 i 0.372(2) 0.3699(5) 0.449(2) 2.2(3) 1.
+O21 O2- 2 i 0.333(2) 0.5419(5) 0.322(2) 2.7(3) 1.
+O22 O2- 2 i 0.366(3) 0.7854(6) 0.370(3) 3.9(3) 1.
+O23 O2- 2 i 0.179(3) 0.7506(6) 0.794(2) 3.6(3) 1.
+#End of TTdata_6223-ICSD

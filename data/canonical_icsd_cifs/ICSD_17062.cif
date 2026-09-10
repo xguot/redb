@@ -1,0 +1,88 @@
+
+#(C) 2026 by FIZ Karlsruhe - Leibniz Institute for Information Infrastructure.  All rights reserved.
+data_17062-ICSD
+_database_code_ICSD 17062
+_audit_creation_date 1986-08-04
+_audit_update_record 2012-02-01
+_chemical_name_common 'Diiron diphosphate(V)'
+_chemical_formula_structural 'Fe2 (P2 O7)'
+_chemical_formula_sum 'Fe2 O7 P2'
+_chemical_name_structure_type Fe2P2O7
+_exptl_crystal_density_diffrn 3.87
+_citation_title 'The crystal structure of iron(II) diphosphate, Fe2 P2 O7'
+loop_
+_citation_id
+_citation_journal_full
+_citation_year
+_citation_journal_volume
+_citation_page_first
+_citation_page_last
+_citation_journal_id_ASTM
+primary 'Zeitschrift fuer Kristallographie' 1982 159 255 264 ZEKRDZ
+loop_
+_citation_author_citation_id
+_citation_author_name
+primary 'Stefanidis, T.'
+primary 'Nord, A.G.'
+_cell_length_a 5.517(2)
+_cell_length_b 5.255(2)
+_cell_length_c 4.488(1)
+_cell_angle_alpha 98.73(2)
+_cell_angle_beta 98.33(4)
+_cell_angle_gamma 103.81(2)
+_cell_volume 122.65
+_cell_formula_units_Z 1
+_space_group_name_H-M_alt 'P 1'
+_space_group_IT_number 1
+loop_
+_space_group_symop_id
+_space_group_symop_operation_xyz
+1 'x, y, z'
+loop_
+_atom_type_symbol
+_atom_type_oxidation_number
+Fe2+ 2
+P5+ 5
+O2- -2
+loop_
+_atom_site_label
+_atom_site_type_symbol
+_atom_site_symmetry_multiplicity
+_atom_site_Wyckoff_symbol
+_atom_site_fract_x
+_atom_site_fract_y
+_atom_site_fract_z
+_atom_site_B_iso_or_equiv
+_atom_site_occupancy
+Fe1 Fe2+ 1 a 0.2998 0.7553 0.4886 . 1.
+Fe2 Fe2+ 1 a 0.7001(3) 0.3960(3) 0.4542(3) . 1.
+P1 P5+ 1 a -0.2153(6) 0.8632(7) 0.0610(7) . 1.
+P2 P5+ 1 a 0.2060(7) 0.2874(7) -0.1202(7) . 1.
+O1 O2- 1 a 0.629(2) 0.694(2) 0.757(2) . 1.
+O2 O2- 1 a 0.624(2) 0.004(3) 0.247(3) . 1.
+O3 O2- 1 a -0.075(2) 0.703(2) 0.251(2) . 1.
+O4 O2- 1 a 0.036(2) 0.028(3) 0.956(3) . 1.
+O5 O2- 1 a 0.084(2) 0.450(3) 0.696(2) . 1.
+O6 O2- 1 a 0.344(2) 0.127(3) 0.703(2) . 1.
+O7 O2- 1 a 0.368(2) 0.449(2) 0.185(2) . 1.
+loop_
+_atom_site_aniso_label
+_atom_site_aniso_type_symbol
+_atom_site_aniso_U_11
+_atom_site_aniso_U_22
+_atom_site_aniso_U_33
+_atom_site_aniso_U_12
+_atom_site_aniso_U_13
+_atom_site_aniso_U_23
+Fe1 Fe2+ 0.0117(6) 0.0101(8) 0.0075(7) 0.0048(6) -0.0029(5) -0.0023(5)
+Fe2 Fe2+ 0.0150(8) 0.0117(8) 0.0135(9) 0.0095(7) -0.0037(6) -0.0027(7)
+P1 P5+ 0.0067(9) 0.0117(10) 0.0022(9) -0.0014(9) 0.0004(9) 0.0022(8)
+P2 P5+ 0.0081(9) 0.0075(10) 0.0100(9) -0.0050(9) 0.0002(9) 0.0022(9)
+O1 O2- 0.005(3) 0.013(3) 0.008(3) -0.001(3) -0.006(2) 0.004(3)
+O2 O2- 0.027(4) 0.019(4) 0.012(3) 0.004(3) 0.006(3) -0.003(3)
+O3 O2- 0.016(4) 0.021(4) 0.016(4) 0.006(3) 0.000(3) 0.004(3)
+O4 O2- 0.025(5) 0.022(5) 0.025(5) -0.010(4) 0.010(4) 0.010(5)
+O5 O2- 0.023(4) 0.035(5) 0.003(4) 0.005(4) -0.005(3) -0.003(4)
+O6 O2- 0.039(5) 0.022(4) 0.014(4) 0.026(5) -0.012(3) -0.004(3)
+O7 O2- 0.015(4) 0.009(4) 0.010(3) -0.003(3) 0.011(3) 0.000(3)
+#End of TTdata_17062-ICSD

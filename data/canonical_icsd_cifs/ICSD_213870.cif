@@ -1,0 +1,108 @@
+
+#(C) 2026 by FIZ Karlsruhe - Leibniz Institute for Information Infrastructure.  All rights reserved.
+data_213870-ICSD
+_database_code_ICSD 213870
+_audit_creation_date 2025-08-01
+_chemical_name_common 'Gadolinium tris(formiate)'
+_chemical_formula_structural 'Gd (H C O O)3'
+_chemical_formula_sum 'C3 H3 Gd1 O6'
+_chemical_name_structure_type La(HCOO)3
+_exptl_crystal_density_diffrn 3.84
+_diffrn_ambient_temperature 273.15
+_citation_title
+
+;
+Ln(HCOO)\(_3\) (Ln = Y, Gd, Ce, and La) with triangular configuration exhibits
+excellent UV nonlinear optical performance
+;
+loop_
+_citation_id
+_citation_journal_full
+_citation_year
+_citation_journal_volume
+_citation_page_first
+_citation_page_last
+_citation_journal_id_ASTM
+primary Small 2025 21 1 5 SMALBC
+loop_
+_citation_author_citation_id
+_citation_author_name
+primary 'Bai, Xue'
+primary 'Wen, Xin'
+primary 'Lin, Chensheng'
+primary 'Yan, Yuchen'
+primary 'Shi, Xuemei'
+primary 'Cao, Xue'
+primary 'Chen, Jindong'
+primary 'Yang, Guangsai'
+primary 'Hu, Zhanggui'
+primary 'Wang, Jiyang'
+primary 'Ye, Ning'
+primary 'Peng, Guang'
+_cell_length_a 10.4764(2)
+_cell_length_b 10.4764(2)
+_cell_length_c 3.9912(2)
+_cell_angle_alpha 90
+_cell_angle_beta 90
+_cell_angle_gamma 120
+_cell_volume 379.36
+_cell_formula_units_Z 3
+_space_group_name_H-M_alt 'R 3 m H'
+_space_group_IT_number 160
+loop_
+_space_group_symop_id
+_space_group_symop_operation_xyz
+1 '-x+y, y, z'
+2 'x, x-y, z'
+3 '-y, -x, z'
+4 '-x+y, -x, z'
+5 '-y, x-y, z'
+6 'x, y, z'
+7 '-x+y+2/3, y+1/3, z+1/3'
+8 'x+2/3, x-y+1/3, z+1/3'
+9 '-y+2/3, -x+1/3, z+1/3'
+10 '-x+y+2/3, -x+1/3, z+1/3'
+11 '-y+2/3, x-y+1/3, z+1/3'
+12 'x+2/3, y+1/3, z+1/3'
+13 '-x+y+1/3, y+2/3, z+2/3'
+14 'x+1/3, x-y+2/3, z+2/3'
+15 '-y+1/3, -x+2/3, z+2/3'
+16 '-x+y+1/3, -x+2/3, z+2/3'
+17 '-y+1/3, x-y+2/3, z+2/3'
+18 'x+1/3, y+2/3, z+2/3'
+loop_
+_atom_type_symbol
+_atom_type_oxidation_number
+Gd3+ 3
+O2- -2
+C2+ 2
+H1+ 1
+loop_
+_atom_site_label
+_atom_site_type_symbol
+_atom_site_symmetry_multiplicity
+_atom_site_Wyckoff_symbol
+_atom_site_fract_x
+_atom_site_fract_y
+_atom_site_fract_z
+_atom_site_U_iso_or_equiv
+_atom_site_occupancy
+Gd1 Gd3+ 3 a 0.3333 0.6667 0.22842(2) 0.0060(3) 1
+O1 O2- 9 b 0.5998(7) 0.7999(4) 0.2466(15) 0.0145(13) 1
+O2 O2- 9 b 0.4178(3) 0.8357(7) 0.7313(16) 0.0107(11) 1
+C1 C2+ 9 b 0.4861(5) 0.9722(10) 0.685(2) 0.0122(15) 1
+H1 H1+ 9 b 0.5029 1.0058 0.4653 0.015 1
+loop_
+_atom_site_aniso_label
+_atom_site_aniso_type_symbol
+_atom_site_aniso_U_11
+_atom_site_aniso_U_22
+_atom_site_aniso_U_33
+_atom_site_aniso_U_12
+_atom_site_aniso_U_13
+_atom_site_aniso_U_23
+Gd1 Gd3+ 0.0060(3) 0.0060(3) 0.0060(4) 0.00301(17) 0. 0.
+O1 O2- 0.010(3) 0.019(3) 0.011(3) 0.0049(14) 0.004(2) 0.0022(11)
+O2 O2- 0.010(2) 0.009(3) 0.013(3) 0.0044(13) -0.0002(10) 0.000(2)
+C1 C2+ 0.014(3) 0.014(4) 0.009(3) 0.0070(19) -0.0004(13) -0.001(3)
+#End of TTdata_213870-ICSD

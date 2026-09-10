@@ -1,0 +1,77 @@
+
+#(C) 2026 by FIZ Karlsruhe - Leibniz Institute for Information Infrastructure.  All rights reserved.
+data_83878-ICSD
+_database_code_ICSD 83878
+_audit_creation_date 1999-01-19
+_chemical_name_common 'Molybdenum(III) chloride - alpha'
+_chemical_formula_structural 'Mo Cl3'
+_chemical_formula_sum 'Cl3 Mo1'
+_chemical_name_structure_type RhBr3
+_exptl_crystal_density_diffrn 3.77
+_citation_title
+
+;
+Structural and scanning microscopy studies of layered compounds M Cl3 (M = Mo,
+Ru, Cr) and M O Cl2 (M = V, Nb, Mo, Ru, Os)
+;
+loop_
+_citation_id
+_citation_journal_full
+_citation_year
+_citation_journal_volume
+_citation_page_first
+_citation_page_last
+_citation_journal_id_ASTM
+primary 'Journal of Alloys and Compounds' 1997 246 70 79 JALCEU
+loop_
+_citation_author_citation_id
+_citation_author_name
+primary 'Hillebrecht, H.'
+primary 'Schmidt, P.J.'
+primary 'Rotter, H.W.'
+primary 'Thiele, G.'
+primary 'Zoennchen, P.'
+primary 'Bengel, H.'
+primary 'Cantow, H.J.'
+primary 'Magonov, S.N.'
+primary 'Whangbo Myunghwan'
+_cell_length_a 6.098(1)
+_cell_length_b 9.757(2)
+_cell_length_c 6.301(1)
+_cell_angle_alpha 90.
+_cell_angle_beta 108.06(2)
+_cell_angle_gamma 90.
+_cell_volume 356.43
+_cell_formula_units_Z 4
+_space_group_name_H-M_alt 'C 1 2/m 1'
+_space_group_IT_number 12
+loop_
+_space_group_symop_id
+_space_group_symop_operation_xyz
+1 '-x, y, -z'
+2 '-x, -y, -z'
+3 'x, -y, z'
+4 'x, y, z'
+5 '-x+1/2, y+1/2, -z'
+6 '-x+1/2, -y+1/2, -z'
+7 'x+1/2, -y+1/2, z'
+8 'x+1/2, y+1/2, z'
+loop_
+_atom_type_symbol
+_atom_type_oxidation_number
+Mo3+ 3
+Cl1- -1
+loop_
+_atom_site_label
+_atom_site_type_symbol
+_atom_site_symmetry_multiplicity
+_atom_site_Wyckoff_symbol
+_atom_site_fract_x
+_atom_site_fract_y
+_atom_site_fract_z
+_atom_site_U_iso_or_equiv
+_atom_site_occupancy
+Mo1 Mo3+ 4 g 0 0.1414(1) 0 0.0159(5) 1.
+Cl1 Cl1- 8 j 0.7410(4) 0.1693(2) 0.2236(4) 0.0200(6) 1.
+Cl2 Cl1- 4 i 0.2522(5) 0 0.2703(6) 0.0213(8) 1.
+#End of TTdata_83878-ICSD

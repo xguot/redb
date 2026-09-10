@@ -1,0 +1,92 @@
+
+#(C) 2026 by FIZ Karlsruhe - Leibniz Institute for Information Infrastructure.  All rights reserved.
+data_130362-ICSD
+_database_code_ICSD 130362
+_audit_creation_date 2020-08-01
+_chemical_name_common 'Vanadium triiodite'
+_chemical_formula_structural 'V I3'
+_chemical_formula_sum 'I3 V1'
+_chemical_name_structure_type BiI3
+_exptl_crystal_density_diffrn 5.4
+_diffrn_ambient_temperature 273.
+_citation_title 'Ferromagnetic Van der Waals crystal \(VI_3\)'
+loop_
+_citation_id
+_citation_journal_full
+_citation_year
+_citation_journal_volume
+_citation_page_first
+_citation_page_last
+_citation_journal_id_ASTM
+primary 'Journal of the American Chemical Society' 2019 141 5326 5333 JACSAT
+loop_
+_citation_author_citation_id
+_citation_author_name
+primary 'Tian, Shangjie'
+primary 'Zhang, Jian-Feng'
+primary 'Li, Chenghe'
+primary 'Ying, Tianping'
+primary 'Li, Shiyan'
+primary 'Zhang, Xiao'
+primary 'Liu, Kai'
+primary 'Lei, Hechang'
+_cell_length_a 6.8351(7)
+_cell_length_b 6.8351(7)
+_cell_length_c 19.696(2)
+_cell_angle_alpha 90
+_cell_angle_beta 90
+_cell_angle_gamma 120
+_cell_volume 796.89
+_cell_formula_units_Z 6
+_space_group_name_H-M_alt 'R -3 H'
+_space_group_IT_number 148
+loop_
+_space_group_symop_id
+_space_group_symop_operation_xyz
+1 'x-y, x, -z'
+2 'y, -x+y, -z'
+3 '-x, -y, -z'
+4 '-x+y, -x, z'
+5 '-y, x-y, z'
+6 'x, y, z'
+7 'x-y+2/3, x+1/3, -z+1/3'
+8 'y+2/3, -x+y+1/3, -z+1/3'
+9 '-x+2/3, -y+1/3, -z+1/3'
+10 '-x+y+2/3, -x+1/3, z+1/3'
+11 '-y+2/3, x-y+1/3, z+1/3'
+12 'x+2/3, y+1/3, z+1/3'
+13 'x-y+1/3, x+2/3, -z+2/3'
+14 'y+1/3, -x+y+2/3, -z+2/3'
+15 '-x+1/3, -y+2/3, -z+2/3'
+16 '-x+y+1/3, -x+2/3, z+2/3'
+17 '-y+1/3, x-y+2/3, z+2/3'
+18 'x+1/3, y+2/3, z+2/3'
+loop_
+_atom_type_symbol
+_atom_type_oxidation_number
+I1- -1
+V3+ 3
+loop_
+_atom_site_label
+_atom_site_type_symbol
+_atom_site_symmetry_multiplicity
+_atom_site_Wyckoff_symbol
+_atom_site_fract_x
+_atom_site_fract_y
+_atom_site_fract_z
+_atom_site_U_iso_or_equiv
+_atom_site_occupancy
+I1 I1- 18 f 0.00134(7) 0.6509(2) 0.42086(3) 0.0074(5) 1
+V1 V3+ 6 c 0.33333 0.66667 0.50035(11) 0.0056(7) 1
+loop_
+_atom_site_aniso_label
+_atom_site_aniso_type_symbol
+_atom_site_aniso_U_11
+_atom_site_aniso_U_22
+_atom_site_aniso_U_33
+_atom_site_aniso_U_12
+_atom_site_aniso_U_13
+_atom_site_aniso_U_23
+I1 I1- 0.0030(6) 0.0038(6) 0.0153(7) 0.0017(3) -0.00017(18) 0.00037(15)
+V1 V3+ 0.0024(9) 0.0024(9) 0.0120(14) 0.0012(5) 0. 0.
+#End of TTdata_130362-ICSD

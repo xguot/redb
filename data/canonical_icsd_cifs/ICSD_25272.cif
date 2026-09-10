@@ -1,0 +1,89 @@
+
+#(C) 2026 by FIZ Karlsruhe - Leibniz Institute for Information Infrastructure.  All rights reserved.
+data_25272-ICSD
+_database_code_ICSD 25272
+_audit_creation_date 2021-08-01
+_chemical_name_common 'Barium diiron trisulfide'
+_chemical_formula_structural 'Ba Fe2 S3'
+_chemical_formula_sum 'Ba1 Fe2 S3'
+_exptl_crystal_density_diffrn 4.47
+_citation_title
+
+;
+Gradual enhancement of stripe-type antiferromagnetism in the spin-ladder
+material BaFe$_2$S$_3$ under pressure
+;
+loop_
+_citation_id
+_citation_journal_full
+_citation_year
+_citation_journal_volume
+_citation_page_first
+_citation_page_last
+_citation_journal_id_ASTM
+primary 'Physical Review B' 2018 98 '' '' PRBHB7
+loop_
+_citation_author_citation_id
+_citation_author_name
+primary 'Zheng, Liangliang'
+primary 'Frandsen, Benjamin A.'
+primary 'Wu, Changwei'
+primary 'Yi, Ming'
+primary 'Wu, Shan'
+primary 'Huang, Qingzhen'
+primary 'Bourret-Courchesne, Edith'
+primary 'Simutis, G.'
+primary 'Khasanov, R.'
+primary 'Yao, Dao-Xin'
+primary 'Wang, Meng'
+primary 'Birgeneau, Robert J.'
+_cell_length_a 8.7248(2)
+_cell_length_b 11.1643(3)
+_cell_length_c 5.2618(1)
+_cell_angle_alpha 90.
+_cell_angle_beta 90.
+_cell_angle_gamma 90.
+_cell_volume 512.53
+_cell_formula_units_Z 4
+_space_group_name_H-M_alt 'C m c m'
+_space_group_IT_number 63
+loop_
+_space_group_symop_id
+_space_group_symop_operation_xyz
+1 '-x, y, -z+1/2'
+2 '-x, -y, z+1/2'
+3 '-x, y, z'
+4 '-x, -y, -z'
+5 'x, -y, z+1/2'
+6 'x, y, -z+1/2'
+7 'x, -y, -z'
+8 'x, y, z'
+9 '-x+1/2, y+1/2, -z+1/2'
+10 '-x+1/2, -y+1/2, z+1/2'
+11 '-x+1/2, y+1/2, z'
+12 '-x+1/2, -y+1/2, -z'
+13 'x+1/2, -y+1/2, z+1/2'
+14 'x+1/2, y+1/2, -z+1/2'
+15 'x+1/2, -y+1/2, -z'
+16 'x+1/2, y+1/2, z'
+loop_
+_atom_type_symbol
+_atom_type_oxidation_number
+Ba2+ 2
+Fe2+ 2
+S2- -2
+loop_
+_atom_site_label
+_atom_site_type_symbol
+_atom_site_symmetry_multiplicity
+_atom_site_Wyckoff_symbol
+_atom_site_fract_x
+_atom_site_fract_y
+_atom_site_fract_z
+_atom_site_B_iso_or_equiv
+_atom_site_occupancy
+Ba1 Ba2+ 4 c 0.5 0.1871(5) 0.25 . 1
+Fe1 Fe2+ 8 e 0.3450(2) 0.5 0 . 1.053(1)
+S1 S2- 4 c 0.5 0.60951 0.25 . 1.026(13)
+S2 S2- 8 g 0.2058(6) 0.375 0.25 . 1.005(16)
+#End of TTdata_25272-ICSD

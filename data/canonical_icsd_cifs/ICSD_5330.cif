@@ -1,0 +1,146 @@
+
+#(C) 2026 by FIZ Karlsruhe - Leibniz Institute for Information Infrastructure.  All rights reserved.
+data_5330-ICSD
+_database_code_ICSD 5330
+_audit_creation_date 2015-08-01
+_audit_update_record 2016-02-01
+_chemical_name_common
+
+;
+Strontium lanthanum lead sodium uranium cerium yttrium iron titanium chromium
+oxide *
+;
+_chemical_formula_structural
+
+;
+(Sr0.53 La0.18 Pb0.10 Na0.03 Ca0.03) (U0.41 Ce0.10 Y0.21 Mn0.07) Fe2 (Ti12.42
+Fe3.35 Cr1.62 V0.126) O38
+;
+_chemical_formula_sum
+
+;
+Ca0.03 Ce0.1 Cr1.62 Fe5.35 La0.18 Mn0.07 Na0.03 O38 Pb0.1 Sr0.53 Ti12.42 U0.41
+V0.126 Y0.21
+;
+_chemical_name_mineral Mapiquiroite
+_exptl_crystal_density_diffrn 4.66
+_citation_title
+
+;
+Mapiquiroite, (Sr,Pb)(U,Y)Fe2(Ti,Fe3+)18O38, a new member of the crichtonite
+group from the Apuan Alps, Tuscany, Italy
+;
+loop_
+_citation_id
+_citation_journal_full
+_citation_year
+_citation_journal_volume
+_citation_page_first
+_citation_page_last
+_citation_journal_id_ASTM
+primary 'European Journal of Mineralogy' 2014 26 427 437 EJMIER
+loop_
+_citation_author_citation_id
+_citation_author_name
+primary 'Biagioni, c.'
+primary 'Orlandi, P.'
+primary 'Pasero, M.'
+primary 'Nestola, F.'
+primary 'Bindi, L.'
+_cell_length_a 10.3719(7)
+_cell_length_b 10.3719(7)
+_cell_length_c 20.875(1)
+_cell_angle_alpha 90.
+_cell_angle_beta 90.
+_cell_angle_gamma 120.
+_cell_volume 1944.79
+_cell_formula_units_Z 3
+_space_group_name_H-M_alt 'R -3 H'
+_space_group_IT_number 148
+loop_
+_space_group_symop_id
+_space_group_symop_operation_xyz
+1 'x-y, x, -z'
+2 'y, -x+y, -z'
+3 '-x, -y, -z'
+4 '-x+y, -x, z'
+5 '-y, x-y, z'
+6 'x, y, z'
+7 'x-y+2/3, x+1/3, -z+1/3'
+8 'y+2/3, -x+y+1/3, -z+1/3'
+9 '-x+2/3, -y+1/3, -z+1/3'
+10 '-x+y+2/3, -x+1/3, z+1/3'
+11 '-y+2/3, x-y+1/3, z+1/3'
+12 'x+2/3, y+1/3, z+1/3'
+13 'x-y+1/3, x+2/3, -z+2/3'
+14 'y+1/3, -x+y+2/3, -z+2/3'
+15 '-x+1/3, -y+2/3, -z+2/3'
+16 '-x+y+1/3, -x+2/3, z+2/3'
+17 '-y+1/3, x-y+2/3, z+2/3'
+18 'x+1/3, y+2/3, z+2/3'
+loop_
+_atom_type_symbol
+_atom_type_oxidation_number
+Sr2+ 2
+La3+ 3
+Pb4+ 4
+U6+ 6
+Ce3+ 3
+Fe3+ 2.5
+Ti4+ 4
+Fe3+ 3
+Cr3+ 3
+V5+ 5
+Ti4+ 4
+Fe3+ 3
+Cr3+ 3
+V5+ 5
+Ti4+ 4
+Fe3+ 3
+Cr3+ 3
+V5+ 5
+Na1+ 1
+Ca2+ 2
+Y3+ 3
+Mn2+ 2
+O2- -2
+loop_
+_atom_site_label
+_atom_site_type_symbol
+_atom_site_symmetry_multiplicity
+_atom_site_Wyckoff_symbol
+_atom_site_fract_x
+_atom_site_fract_y
+_atom_site_fract_z
+_atom_site_U_iso_or_equiv
+_atom_site_occupancy
+Sr1 Sr2+ 3 a 0 0 0 0.0218 0.53
+La1 La3+ 3 a 0 0 0 0.0218 0.18
+Pb1 Pb4+ 3 a 0 0 0 0.0218 0.1
+U1 U6+ 3 b 0 0 0.5 0.0071 0.41
+Ce1 Ce3+ 3 b 0 0 0.5 0.0071 0.1
+Fe1 Fe3+ 6 c 0 0 0.30924 0.007 1.
+Ti1 Ti4+ 18 f 0.18354 0.03965 0.16506 0.0075 0.69
+Fe2 Fe3+ 18 f 0.18354 0.03965 0.16506 0.0075 0.19
+Cr1 Cr3+ 18 f 0.18354 0.03965 0.16506 0.0075 0.09
+V1 V5+ 18 f 0.18354 0.03965 0.16506 0.0075 0.007
+Ti2 Ti4+ 18 f 0.08388 0.33058 0.60827 0.0101 0.69
+Fe3 Fe3+ 18 f 0.08388 0.33058 0.60827 0.0101 0.19
+Cr2 Cr3+ 18 f 0.08388 0.33058 0.60827 0.0101 0.09
+V2 V5+ 18 f 0.08388 0.33058 0.60827 0.0101 0.007
+Ti3 Ti4+ 18 f 0.07587 0.31937 0.39877 0.0089 0.69
+Fe4 Fe3+ 18 f 0.07587 0.31937 0.39877 0.0089 0.19
+Cr3 Cr3+ 18 f 0.07587 0.31937 0.39877 0.0071 0.09
+V3 V5+ 18 f 0.07587 0.31937 0.39877 0.0071 0.007
+Na1 Na1+ 3 a 0 0 0 0.0218 0.03
+Ca1 Ca2+ 3 a 0 0 0 0.0218 0.03
+Y1 Y3+ 3 b 0 0 0.5 0.0071 0.21
+Mn1 Mn2+ 3 b 0 0 0.5 0.0071 0.07
+O1 O2- 18 f 0.133 0.1904 0.56244 0.0112 1.
+O2 O2- 18 f 0.7106 0.206 0.44345 0.0102 1.
+O3 O2- 18 f 0.3596 0.1013 0.55931 0.0089 1.
+O4 O2- 18 f 0.5918 0.0321 0.55013 0.0098 1.
+O5 O2- 18 f 0.0519 0.856 0.33592 0.0094 1.
+O6 O2- 18 f 0.3666 0.099 0.33085 0.0094 1.
+O7 O2- 6 c 0 0 0.2155 0.0095 1.
+#End of TTdata_5330-ICSD

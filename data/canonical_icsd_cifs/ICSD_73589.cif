@@ -1,0 +1,75 @@
+
+#(C) 2026 by FIZ Karlsruhe - Leibniz Institute for Information Infrastructure.  All rights reserved.
+data_73589-ICSD
+_database_code_ICSD 73589
+_audit_creation_date 1994-06-30
+_audit_update_record 2003-04-01
+_chemical_name_common 'Potassium manganese(III) fluoride'
+_chemical_formula_structural 'K Mn F4'
+_chemical_formula_sum 'F4 K1 Mn1'
+_chemical_name_structure_type KMnF4
+_exptl_crystal_density_diffrn 3.31
+_diffrn_ambient_temperature 291.
+_citation_title
+
+;
+Crystal and magnetic structures of Rb Mn F4 and K Mn F4 investigated by
+neutron powder diffraction: the relationship between structure and magnetic
+properties in the Mn3+ layered perovskites A Mn F4 (A= Na, K, Rb, Cs)
+;
+loop_
+_citation_id
+_citation_journal_full
+_citation_year
+_citation_journal_volume
+_citation_page_first
+_citation_page_last
+_citation_journal_id_ASTM
+primary 'Journal of Physics: Condensed Matter' 1993 5 4909 4928 JCOMEL
+loop_
+_citation_author_citation_id
+_citation_author_name
+primary 'Moron, M.C.'
+primary 'Palacio, F.'
+primary 'Rodriguez Carvajal, J.'
+_cell_length_a 7.7062(2)
+_cell_length_b 7.6568(2)
+_cell_length_c 5.7889(1)
+_cell_angle_alpha 90.
+_cell_angle_beta 90.432(2)
+_cell_angle_gamma 90.
+_cell_volume 341.56
+_cell_formula_units_Z 4
+_space_group_name_H-M_alt 'P 1 21/a 1'
+_space_group_IT_number 14
+loop_
+_space_group_symop_id
+_space_group_symop_operation_xyz
+1 'x+1/2, -y+1/2, z'
+2 '-x, -y, -z'
+3 '-x+1/2, y+1/2, -z'
+4 'x, y, z'
+loop_
+_atom_type_symbol
+_atom_type_oxidation_number
+Mn3+ 3
+F1- -1
+K1+ 1
+loop_
+_atom_site_label
+_atom_site_type_symbol
+_atom_site_symmetry_multiplicity
+_atom_site_Wyckoff_symbol
+_atom_site_fract_x
+_atom_site_fract_y
+_atom_site_fract_z
+_atom_site_B_iso_or_equiv
+_atom_site_occupancy
+Mn1 Mn3+ 2 a 0 0 0 1.12(7) 1.
+Mn2 Mn3+ 2 c 0 0.5 0 1.25(7) 1.
+F1 F1- 4 e 0.0034(3) 0.2361(3) 0.1150(3) 2.02(4) 1.
+F2 F1- 4 e 0.2625(3) 0.0193(2) -0.0948(3) 2.12(4) 1.
+F3 F1- 4 e 0.0554(2) -0.0761(3) 0.2884(3) 1.49(4) 1.
+F4 F1- 4 e -0.0641(2) 0.5614(3) 0.2883(4) 1.92(4) 1.
+K1 K1+ 4 e 0.7458(6) 0.3024(3) 0.4886(4) 1.90(5) 1.
+#End of TTdata_73589-ICSD

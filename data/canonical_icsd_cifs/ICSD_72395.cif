@@ -1,0 +1,84 @@
+
+#(C) 2026 by FIZ Karlsruhe - Leibniz Institute for Information Infrastructure.  All rights reserved.
+data_72395-ICSD
+_database_code_ICSD 72395
+_audit_creation_date 1994-01-19
+_chemical_name_common 'Rubidium phyllo-tetrafluoromanganate(III)'
+_chemical_formula_structural 'Rb (Mn F4)'
+_chemical_formula_sum 'F4 Mn1 Rb1'
+_chemical_name_structure_type KMnF4
+_exptl_crystal_density_diffrn 3.91
+_citation_title
+'Die Kristallstrukturen der Tetrafluoromanganate(III) AMnF4 (A=K, Rb, Cs)'
+loop_
+_citation_id
+_citation_journal_full
+_citation_year
+_citation_journal_volume
+_citation_page_first
+_citation_page_last
+_citation_journal_id_ASTM
+primary 'Zeitschrift fuer Naturforschung, B: A Journal of Chemical Sciences'
+1992 47 783 788 ZNBSEN
+loop_
+_citation_author_citation_id
+_citation_author_name
+primary 'Molinier, M.'
+primary 'Massa, W.'
+_cell_length_a 7.822(5)
+_cell_length_b 7.777(3)
+_cell_length_c 6.050(2)
+_cell_angle_alpha 90.
+_cell_angle_beta 90.83(4)
+_cell_angle_gamma 90.
+_cell_volume 367.99
+_cell_formula_units_Z 4
+_space_group_name_H-M_alt 'P 1 21/a 1'
+_space_group_IT_number 14
+loop_
+_space_group_symop_id
+_space_group_symop_operation_xyz
+1 'x+1/2, -y+1/2, z'
+2 '-x, -y, -z'
+3 '-x+1/2, y+1/2, -z'
+4 'x, y, z'
+loop_
+_atom_type_symbol
+_atom_type_oxidation_number
+Rb1+ 1
+Mn3+ 3
+F1- -1
+loop_
+_atom_site_label
+_atom_site_type_symbol
+_atom_site_symmetry_multiplicity
+_atom_site_Wyckoff_symbol
+_atom_site_fract_x
+_atom_site_fract_y
+_atom_site_fract_z
+_atom_site_B_iso_or_equiv
+_atom_site_occupancy
+Rb1 Rb1+ 4 e 0.2466(4) 0.2894(2) 0.4806(4) . 1.
+Mn1 Mn3+ 2 a 0 0 0 . 1.
+Mn2 Mn3+ 2 c 0.5 0 0 . 1.
+F1 F1- 4 e 0.2306(13) -0.0149(14) 0.0774(18) . 1.
+F2 F1- 4 e -0.0526(15) -0.0494(13) 0.2829(17) . 1.
+F3 F1- 4 e 0.5030(14) 0.2343(13) 0.0910(17) . 1.
+F4 F1- 4 e 0.5426(14) -0.0619(12) 0.2825(16) . 1.
+loop_
+_atom_site_aniso_label
+_atom_site_aniso_type_symbol
+_atom_site_aniso_U_11
+_atom_site_aniso_U_22
+_atom_site_aniso_U_33
+_atom_site_aniso_U_12
+_atom_site_aniso_U_13
+_atom_site_aniso_U_23
+Rb1 Rb1+ 0.0205(11) 0.0162(7) 0.0282(13) -0.0019(15) -0.015(9) 0.0076(11)
+Mn1 Mn3+ 0.009(3) 0.004(3) 0.019(3) 0.000(2) 0.002(2) -0.001(2)
+Mn2 Mn3+ 0.017(3) 0.008(3) 0.013(3) -0.001(3) 0.002(2) -0.001(2)
+F1 F1- 0.008(5) 0.022(5) 0.035(7) 0.001(5) 0.001(5) 0.005(5)
+F2 F1- 0.038(7) 0.013(5) 0.014(6) 0.004(5) 0.006(5) 0.004(4)
+F3 F1- 0.020(5) 0.010(5) 0.032(6) 0.004(5) 0.004(5) 0.003(5)
+F4 F1- 0.028(7) 0.007(5) 0.020(6) -0.003(5) -0.009(5) 0.005(4)
+#End of TTdata_72395-ICSD

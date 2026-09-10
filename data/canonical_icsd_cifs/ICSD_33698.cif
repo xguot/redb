@@ -1,0 +1,83 @@
+
+#(C) 2026 by FIZ Karlsruhe - Leibniz Institute for Information Infrastructure.  All rights reserved.
+data_33698-ICSD
+_database_code_ICSD 33698
+_audit_creation_date 2022-02-01
+_chemical_name_common 'Dilithium manganite'
+_chemical_formula_structural 'Li2 Mn O3'
+_chemical_formula_sum 'Li2 Mn1 O3'
+_chemical_name_structure_type Li2MnO3
+_exptl_crystal_density_diffrn 3.89
+_citation_title
+
+;
+Optimizing the electrochemical performance of Li$_2$MnO$_3$ cathode materials
+for Li-ion battery using solution combustion synthesis. Higher temperature and
+longer syntheses improves performance
+;
+loop_
+_citation_id
+_citation_journal_full
+_citation_year
+_citation_journal_volume
+_citation_page_first
+_citation_page_last
+_citation_journal_id_ASTM
+primary 'Journal of Alloys and Compounds' 2021 861 '' '' JALCEU
+loop_
+_citation_author_citation_id
+_citation_author_name
+primary 'Ehi-Eromosele, Cyril O.'
+primary 'Ajayi, Samuel O.'
+primary 'Onwucha, Chizoom N.'
+_cell_length_a 4.9309(1)
+_cell_length_b 8.5369(1)
+_cell_length_c 5.0239(1)
+_cell_angle_alpha 90.
+_cell_angle_beta 109.228(1)
+_cell_angle_gamma 90.
+_cell_volume 199.68
+_cell_formula_units_Z 4
+_space_group_name_H-M_alt 'C 1 2/m 1'
+_space_group_IT_number 12
+loop_
+_space_group_symop_id
+_space_group_symop_operation_xyz
+1 '-x, y, -z'
+2 '-x, -y, -z'
+3 'x, -y, z'
+4 'x, y, z'
+5 '-x+1/2, y+1/2, -z'
+6 '-x+1/2, -y+1/2, -z'
+7 'x+1/2, -y+1/2, z'
+8 'x+1/2, y+1/2, z'
+loop_
+_atom_type_symbol
+_atom_type_oxidation_number
+Li1+ 1
+Mn4+ 4
+Li1+ 1
+Mn4+ 4
+Li1+ 1
+Mn4+ 4
+O2- -2
+loop_
+_atom_site_label
+_atom_site_type_symbol
+_atom_site_symmetry_multiplicity
+_atom_site_Wyckoff_symbol
+_atom_site_fract_x
+_atom_site_fract_y
+_atom_site_fract_z
+_atom_site_B_iso_or_equiv
+_atom_site_occupancy
+Li1 Li1+ 2 b 0 0.5 0 . 0.612(4)
+Mn1 Mn4+ 2 b 0 0.5 0 . 0.388(4)
+Li2 Li1+ 2 c 0 0 0.5 . 1
+Li3 Li1+ 4 h 0 0.706(2) 0.5 . 0.986(0)
+Mn2 Mn4+ 4 h 0 0.706(2) 0.5 . 0.014(0)
+Li4 Li1+ 4 g 0 0.168(4) 0 . 0.234(8)
+Mn3 Mn4+ 4 g 0 0.168(4) 0 . 0.766(8)
+O1 O2- 4 i 0.218(2) 0 0.229(2) . 1
+O2 O2- 8 j 0.249(1) 0.317(9) 0.223(1) . 1
+#End of TTdata_33698-ICSD

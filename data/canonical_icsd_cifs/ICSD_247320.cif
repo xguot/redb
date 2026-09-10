@@ -1,0 +1,74 @@
+
+#(C) 2026 by FIZ Karlsruhe - Leibniz Institute for Information Infrastructure.  All rights reserved.
+data_247320-ICSD
+_database_code_ICSD 247320
+_audit_creation_date 2011-02-01
+_chemical_name_common 'Bismuth manganate(III)'
+_chemical_formula_structural 'Bi (Mn O3.03)'
+_chemical_formula_sum 'Bi1 Mn1 O3.03'
+_chemical_name_structure_type ScBiO3
+_exptl_crystal_density_diffrn 8.48
+_diffrn_ambient_temperature 290.
+_citation_title 'Crystal and magnetic structures and properties of Bi Mn O(3+d)'
+loop_
+_citation_id
+_citation_journal_full
+_citation_year
+_citation_journal_volume
+_citation_page_first
+_citation_page_last
+_citation_journal_id_ASTM
+primary 'Journal of the American Chemical Society' 2010 132 8137 8144 JACSAT
+loop_
+_citation_author_citation_id
+_citation_author_name
+primary 'Belik, A.A.'
+primary 'Kodama, K.'
+primary 'Igawa, N.'
+primary 'Shamoto, S.'
+primary 'Kosuda, K.'
+primary 'Takayama Muromachi, E.'
+_cell_length_a 9.5313(3)
+_cell_length_b 5.57791(17)
+_cell_length_c 9.7375(4)
+_cell_angle_alpha 90
+_cell_angle_beta 108.951(2)
+_cell_angle_gamma 90
+_cell_volume 489.63
+_cell_formula_units_Z 8
+_space_group_name_H-M_alt 'C 1 2/c 1'
+_space_group_IT_number 15
+loop_
+_space_group_symop_id
+_space_group_symop_operation_xyz
+1 'x, -y, z+1/2'
+2 '-x, -y, -z'
+3 '-x, y, -z+1/2'
+4 'x, y, z'
+5 'x+1/2, -y+1/2, z+1/2'
+6 '-x+1/2, -y+1/2, -z'
+7 '-x+1/2, y+1/2, -z+1/2'
+8 'x+1/2, y+1/2, z'
+loop_
+_atom_type_symbol
+_atom_type_oxidation_number
+Bi3+ 3
+Mn3+ 3.06
+O2- -2
+loop_
+_atom_site_label
+_atom_site_type_symbol
+_atom_site_symmetry_multiplicity
+_atom_site_Wyckoff_symbol
+_atom_site_fract_x
+_atom_site_fract_y
+_atom_site_fract_z
+_atom_site_B_iso_or_equiv
+_atom_site_occupancy
+Bi1 Bi3+ 8 f 0.13347(14) 0.2155(2) 0.12775(20) 1.03(3) 0.99
+Mn1 Mn3+ 4 e 0 0.2264(7) 0.75 0.11(10) 0.99
+Mn2 Mn3+ 4 d 0.25 0.25 0.5 0.32(10) 0.99
+O1 O2- 8 f 0.0898(2) 0.1837(4) 0.5874(2) 1.15(4) 1.
+O2 O2- 8 f 0.1539(2) 0.5549(4) 0.3708(3) 1.68(5) 1.
+O3 O2- 8 f 0.3543(2) 0.5472(4) 0.1593(2) 1.42(5) 1.
+#End of TTdata_247320-ICSD

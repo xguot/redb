@@ -1,0 +1,319 @@
+% RareEarth Database
+\documentclass[11pt]{article}
+
+\newcommand{\coursecode}{CS4750}
+\newcommand{\instructorname}{Prof. Praphamontripong}
+\newcommand{\collabs}{Tommy Guo (mhn4xq), Issac You (ada7at)}
+
+\usepackage[a4paper,margin=0.9in]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage[version=4]{mhchem}
+\usepackage{siunitx}
+\DeclareSIUnit\angstrom{\text{\AA}}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{tabularx}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{listings}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{caption}
+\usepackage{fancyhdr}
+\usepackage{microtype}
+\usepackage[colorlinks=true,
+            linkcolor=blue!55!black,
+            citecolor=blue!55!black,
+            urlcolor=blue!55!black,
+            pdftitle={RareEarth Database Project Proposal},
+            pdfauthor={\collabs},
+            bookmarksnumbered=true]{hyperref}
+
+\captionsetup{font=small,labelfont=bf,skip=2pt}
+\setlength{\parskip}{2pt}
+\setlength{\textfloatsep}{4pt}
+\setlength{\intextsep}{3pt}
+\setlength{\emergencystretch}{2em}
+\pagestyle{fancy}
+\fancyhead[L]{\small RareEarth Database Project Proposal}
+\fancyhead[R]{\small \thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+
+% Code listing styles
+\definecolor{codebg}{gray}{0.96}
+\definecolor{codeframe}{gray}{0.75}
+
+\lstdefinelanguage{json}{
+  keywords={true,false,null},
+  keywordstyle=\color{violet!70!black}\bfseries,
+  sensitive=false,
+  morestring=[b]",
+  stringstyle=\color{teal!60!black},
+  comment=[l]{//},
+  commentstyle=\color{black!50}\itshape
+}
+
+\lstdefinestyle{jsonstyle}{
+  language=json,
+  basicstyle=\ttfamily\footnotesize,
+  numbers=none,
+  frame=single,
+  rulecolor=\color{codeframe},
+  backgroundcolor=\color{codebg},
+  breaklines=true,
+  columns=fullflexible,
+  keepspaces=true,
+  showstringspaces=false,
+  aboveskip=3pt,
+  belowskip=3pt
+}
+
+\title{\textbf{RareEarth Database}\\[0.15em]}
+\author{\collabs}
+\date{}
+
+\begin{document}
+
+\maketitle
+\thispagestyle{fancy}
+
+\begin{center}
+\begin{tabular}{@{}ll@{}}
+\toprule
+\textbf{Course} & \coursecode\ \\
+\textbf{Instructor} & \instructorname \\
+\textbf{Collaborators} & \collabs \\
+\textbf{Date} & \today \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\section{Project Concept}\label{sec:concept}
+
+Permanent magnets, magnetic refrigeration, and spintronics depend on the
+magnetic anisotropy, exchange, and ordering of rare-earth and actinide
+compounds; the data, however, are scattered across thousands of papers in
+heterogeneous units (e.g., \si{\mega\joule\per\cubic\metre},
+$\mathrm{erg/cm^3}$, MGOe). RareEarth \emph{catalogs} such observations into
+one citation-complete repository, \emph{curates} them through a reproducible
+quality-grading workflow, and lets researchers \emph{query} them by
+composition, space group, and property thresholds. For example, a user can
+query for specific actinide compounds like \ce{UFe2} and instantly aggregate
+its crystal structure parameters and Curie temperature across multiple
+experimental observations, rather than manually parsing through literature.
+
+Two constraints are first-class design requirements. \emph{Academic
+licensing:} structural schemas derive from licensed ICSD and PCD CIF files
+\cite{icsd,villars}, so raw structure files stay private, public pages show
+only metadata and normalized properties, and exports never contain raw CIF
+content. \emph{Multi-user isolation:} every write requires a login;
+credentials are Argon2id password hashes, sessions persist server-side in a
+MySQL session table, and a \texttt{submitted\_by} foreign key enforces
+row-level ownership inside the SQL itself.
+
+\section{Dataset Details}\label{sec:dataset}
+
+The domain is computational materials science and condensed-matter physics.
+The initial corpus, \texttt{magnetic\_anisotropy\_4648.csv}, holds
+\textbf{\num{4648} curated experimental magnetic observations}, each carrying
+a curated quality grade (Table~\ref{tab:grades}): grades A/B define the
+benchmark subset, A/B/C the exploratory search set, and ``Not usable''
+records (reason codes \#01--\#11, e.g., \#07 ``no acceptable CIF'') are
+retained for provenance but hidden by default.
+
+\begin{table}[htbp]
+\centering
+\caption{Quality-grade distribution of the \num{4648}-record snapshot.}
+\label{tab:grades}
+\begin{tabular}{lcl}
+\toprule
+\textbf{Grade} & \textbf{Count} & \textbf{Role} \\
+\midrule
+A & 25 & benchmark (validated) \\
+B & 338 & benchmark \\
+C & 1268 & exploratory \\
+Not usable & 3017 & provenance only; hidden by default \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Table~\ref{tab:attrs} summarizes the key attributes. Ten source columns
+encode nested property dictionaries with more than 220 distinct unit
+variants, motivating the native JSON columns of the MySQL schema
+(Section~\ref{sec:architecture}).
+
+\begin{table}[htbp]
+\centering
+\caption{Key attribute groups of the curated dataset.}
+\label{tab:attrs}
+\begin{tabularx}{\textwidth}{>{\bfseries}l >{\raggedright\arraybackslash}X}
+\toprule
+Attribute group & Representative attributes \\
+\midrule
+Composition & canonical formula (\ce{MnBi}, \ce{SmCo5}, \ce{Cr5Te8}),
+reported name, provisional phase id \\
+Crystal structure & space group (Hermann--Mauguin symbol, International
+Tables number), prototype, Pearson symbol, crystal system \\
+Lattice parameters & $a$, $b$, $c$, $\alpha$, $\beta$, $\gamma$, cell
+volume, formula units $Z$ \\
+Magnetic properties & $K_1$, $K_2$, magnetic anisotropy energy (MAE),
+anisotropy field, coercivity, Curie temperature $T_{\mathrm{C}}$, N\'eel
+temperature, saturation magnetization \\
+Specimen & material type (bulk, thin film), substrate, thickness \\
+Provenance & DOI, CIF path and ICSD code, grade, reason code, source row
+indices \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Functionalities}\label{sec:functionality}
+
+All features are delivered through the web application interface.
+
+\begin{itemize}[itemsep=1pt,topsep=2pt]
+  \item \textbf{Retrieve.} Material pages display composition, crystal structure details , and magnetic properties. SQL views are used to cleanly separate benchmark (A/B grades) from exploratory (C grade) data.
+
+  \item \textbf{Add.} Researchers who are logged in can submit new measurements through a structured web form. To ensure data integrity, the form uses unit dropdowns and numeric constraints. After server-side validation, the record is inserted, linked to the user's ID, and marked as pending review, with properties safely stored under a \texttt{JSON\_VALID} check.
+
+  \item \textbf{Update.} Users can edit their own submissions, which automatically updates the \texttt{updated\_at} timestamp. Quality grades can only be changed by curators.
+
+  \item \textbf{Delete.} Users can only delete records they originally submitted, which is enforced via a \texttt{WHERE} clause check on their user ID. Before a deletion is finalized, the system prompts for confirmation and saves a backup snapshot.
+
+  \item \textbf{Search and filter.} Users can query the database by chemical elements, space groups, and numeric property thresholds (e.g., $K_1 > \qty{1}{\mega\joule\per\cubic\metre}$). To prevent SQL injection, all search filters are executed using PDO prepared statements.
+
+  \item \textbf{Export.} With one click, users can download their search results as a CSV or JSON file. To comply with licensing requirements, these generated exports contain only the metadata and DOI citations.
+
+  \item \textbf{Multi-user functionality.} The platform supports concurrent user sessions backed by a MySQL \texttt{sessions} table. Accounts are assigned specific roles (researcher, curator, or admin) which dictate their permissions.
+\end{itemize}
+
+\section{UI Design and Justification}\label{sec:ui}
+
+\subsection{Homepage}
+
+\begin{figure}[H]
+\centering
+\begin{minipage}[t]{0.52\textwidth}
+A home page for presenting database statistics and quick searching.
+One hero crystal lattice structure is showcased on the top right side.
+\end{minipage}\hfill
+\begin{minipage}[t]{0.44\textwidth}
+\vspace{0.4em}
+\includegraphics[width=\linewidth]{assets/homepage.png}
+\end{minipage}
+\label{fig:homepage}
+\end{figure}
+
+\subsection{Search Dashboard}
+
+\begin{figure}[H]
+\centering
+\begin{minipage}[t]{0.52\textwidth}
+A slim periodic table with search and filter function sits at the middle.
+The rail gives full query power without crowding the scan path,
+and the results table stays stable while filters update.
+\end{minipage}\hfill
+\begin{minipage}[t]{0.44\textwidth}
+\vspace{0.4em}
+\includegraphics[width=\linewidth]{assets/search.png}
+\end{minipage}
+\label{fig:search}
+\end{figure}
+
+\subsection{Material Detail View}
+
+\begin{figure}[H]
+\centering
+\begin{minipage}[t]{0.52\textwidth}
+The detailed view showcases a three D visulizatoin of the crystal lattice structure.
+\end{minipage}\hfill
+\begin{minipage}[t]{0.44\textwidth}
+\vspace{0.4em}
+\includegraphics[width=\linewidth]{assets/materials_visual.png}
+\end{minipage}
+\label{fig:materials}
+\end{figure}
+
+\subsection{Supporting screens}
+
+The tutorials page onboards users and exhibit documentations.
+The contact page routes corrections and disputes to the curator queue.
+
+\begin{figure}[H]
+\centering
+\begin{minipage}[t]{0.43\textwidth}
+\centering
+\includegraphics[width=\linewidth]{assets/tutorials.png}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.43\textwidth}
+\centering
+\includegraphics[width=\linewidth]{assets/contact_us.png}
+\end{minipage}
+\label{fig:support}
+\end{figure}
+
+\section{Technical Architecture}\label{sec:architecture}
+
+For the technical stack, we plan to build a three-tier web application. The frontend will be built with Astro and React, communicating with a Python (FastAPI) backend. The database will be a \textbf{normalized MySQL 8.0 relational schema} hosted on Google Cloud. It consists of four core tables: \texttt{users}, \texttt{structures}, \texttt{measurements}, and \texttt{publications}. Because magnetic properties are naturally nested and vary heavily in their reported units, we will use MySQL's \textbf{native JSON column type} in the \texttt{measurements} table rather than creating dozens of sparse, nullable columns.
+
+\begin{table}[htbp]
+\centering
+\caption{Core MySQL tables for the project.}
+\label{tab:schema}
+\begin{tabularx}{\textwidth}{>{\bfseries}l >{\raggedright\arraybackslash}X}
+\toprule
+Table & Key columns and constraints \\
+\midrule
+users & \texttt{user\_id} PK; unique \texttt{username}, \texttt{email};
+Argon2id \texttt{password\_hash}; \texttt{role} (researcher/curator/admin) \\
+structures & \texttt{structure\_id} PK; \texttt{source\_database} (ICSD/PCD)
++ \texttt{source\_code}; \texttt{canonical\_formula};
+\texttt{space\_group\_hm}, \texttt{space\_group\_it\_number}; prototype,
+Pearson symbol; lattice $a$--$c$, $\alpha$--$\gamma$, volume, $Z$; private
+\texttt{cif\_path} \\
+measurements & \texttt{measurement\_id} PK; FKs \texttt{structure\_id},
+\texttt{publication\_id}, \texttt{submitted\_by} (owner);
+\texttt{canonical\_formula}; \texttt{match\_index\_4648};
+\texttt{raw\_properties} \textbf{JSON}, \texttt{normalized\_properties}
+\textbf{JSON} (\texttt{JSON\_VALID} CHECKs); \texttt{grade};
+\texttt{not\_usable\_reason\_code} \\
+publications & \texttt{publication\_id} PK; unique \texttt{doi};
+\texttt{title}, \texttt{journal}, \texttt{volume}, \texttt{page\_first},
+\texttt{year}; \texttt{authors} JSON array \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+In terms of relationships, the \texttt{users} table has a 1:N relationship with \texttt{measurements} to track who uploaded the data. The \texttt{structures} and \texttt{publications} tables also link to \texttt{measurements} to provide crystal data and citation sources.
+
+Listing~\ref{lst:json} shows an example of how the raw data looks for a \ce{UFe2} record. We will also store a \texttt{normalized\_properties} version with converted SI units for easier querying.
+
+\begin{lstlisting}[style=jsonstyle, caption={Example raw\_properties JSON for a UFe$_2$ record.}, label={lst:json}]
+{
+  "k1": { "value": 23.6, "units": "MJ/m^3", "type": "uniaxial", "temperature": "4.2 K" },
+  "anisotropy_energy": { "value": 1.34, "units": "meV/f.u." },
+  "curie_temperature": { "value": 162,  "units": "K" },
+  "saturation_magnetization": { "value": 0.60, "units": "mu_B/f.u." }
+}
+\end{lstlisting}
+
+To make searching fast, we will set up functional indexes on the JSON columns
+(e.g., \texttt{CREATE INDEX ... ON measurements}
+\texttt{((CAST(normalized\_properties->>'\$.k1\_j\_per\_m3'}
+\texttt{AS DECIMAL(20,6))))}).
+
+Finally, to comply with ICSD and PCD licensing, the application will require user accounts to access sensitive crystallographic data. We will handle authentication securely using standard password hashing (Argon2id) and store active sessions in the database. When users search or export data, the FastAPI backend will use parameterized SQL queries to prevent injection attacks and will only return metadata and citations, keeping the proprietary CIF files securely hidden.
+
+\begin{thebibliography}{9}
+
+\bibitem{icsd}
+Inorganic Crystal Structure Database (ICSD), FIZ Karlsruhe.
+\url{https://icsd.fiz-karlsruhe.de}
+
+\bibitem{villars}
+P.~Villars and K.~Cenzual (Eds.),
+\emph{Pearson's Crystal Data: Crystal Structure Database for Inorganic
+Compounds}, ASM International, Materials Park, OH.
+
+\end{thebibliography}
+
+\end{document}

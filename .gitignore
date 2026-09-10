@@ -1,0 +1,18 @@
+# LaTeX build artifacts (rebuild with `make proposal`)
+*.aux
+*.log
+*.out
+*.toc
+*.fls
+*.fdb_latexmk
+*.synctex.gz
+
+# Emacs / AUCTeX
+.auctex-auto/
+auto/
+
+# CodeWhale agent state
+.codewhale/
+
+# macOS
+.DS_Store

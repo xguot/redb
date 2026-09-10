@@ -1,0 +1,93 @@
+
+#(C) 2026 by FIZ Karlsruhe - Leibniz Institute for Information Infrastructure.  All rights reserved.
+data_16666-ICSD
+_database_code_ICSD 16666
+_audit_creation_date 1980-01-01
+_audit_update_record 2007-08-01
+_chemical_name_common 'Copper diiron(III) oxide'
+_chemical_formula_structural 'Cu Fe2 O4'
+_chemical_formula_sum 'Cu1 Fe2 O4'
+_chemical_name_structure_type Mn3O4
+_chemical_name_mineral Cuprospinel
+_exptl_crystal_density_diffrn 5.4
+_citation_title 'The structure of tetragonal copper ferrite'
+loop_
+_citation_id
+_citation_journal_full
+_citation_year
+_citation_journal_volume
+_citation_page_first
+_citation_page_last
+_citation_journal_id_ASTM
+primary 'Acta Crystallographica' 1956 9 1025 1028 ACCRA9
+loop_
+_citation_author_citation_id
+_citation_author_name
+primary 'Prince, E.'
+primary 'Treuting, R.G.'
+_cell_length_a 5.81
+_cell_length_b 5.81
+_cell_length_c 8.71
+_cell_angle_alpha 90.
+_cell_angle_beta 90.
+_cell_angle_gamma 90.
+_cell_volume 294.02
+_cell_formula_units_Z 4
+_space_group_name_H-M_alt 'I 41/a m d S'
+_space_group_IT_number 141
+loop_
+_space_group_symop_id
+_space_group_symop_operation_xyz
+1 'y, -x+1/2, z+1/4'
+2 '-y, x+1/2, z+1/4'
+3 'y, -x, -z'
+4 '-y, x, -z'
+5 '-y, -x+1/2, z+1/4'
+6 'y, x+1/2, z+1/4'
+7 '-y, -x, -z'
+8 'y, x, -z'
+9 'x, -y+1/2, -z+1/4'
+10 '-x, y+1/2, -z+1/4'
+11 'x, -y, z'
+12 '-x, y, z'
+13 '-x, -y+1/2, -z+1/4'
+14 'x, y+1/2, -z+1/4'
+15 '-x, -y, z'
+16 'x, y, z'
+17 'y+1/2, -x, z+3/4'
+18 '-y+1/2, x, z+3/4'
+19 'y+1/2, -x+1/2, -z+1/2'
+20 '-y+1/2, x+1/2, -z+1/2'
+21 '-y+1/2, -x, z+3/4'
+22 'y+1/2, x, z+3/4'
+23 '-y+1/2, -x+1/2, -z+1/2'
+24 'y+1/2, x+1/2, -z+1/2'
+25 'x+1/2, -y, -z+3/4'
+26 '-x+1/2, y, -z+3/4'
+27 'x+1/2, -y+1/2, z+1/2'
+28 '-x+1/2, y+1/2, z+1/2'
+29 '-x+1/2, -y, -z+3/4'
+30 'x+1/2, y, -z+3/4'
+31 '-x+1/2, -y+1/2, z+1/2'
+32 'x+1/2, y+1/2, z+1/2'
+loop_
+_atom_type_symbol
+_atom_type_oxidation_number
+Fe3+ 3
+Cu2+ 2
+O2- -2
+loop_
+_atom_site_label
+_atom_site_type_symbol
+_atom_site_symmetry_multiplicity
+_atom_site_Wyckoff_symbol
+_atom_site_fract_x
+_atom_site_fract_y
+_atom_site_fract_z
+_atom_site_B_iso_or_equiv
+_atom_site_occupancy
+Fe1 Fe3+ 4 a 0 0 0 . 1.
+Fe2 Fe3+ 8 d 0.5 0.25 0.125 . 0.5
+Cu1 Cu2+ 8 d 0.5 0.25 0.125 . 0.5
+O1 O2- 16 h 0 0.266 0.375 . 1.
+#End of TTdata_16666-ICSD

@@ -1,0 +1,65 @@
+
+#(C) 2026 by FIZ Karlsruhe - Leibniz Institute for Information Infrastructure.  All rights reserved.
+data_30412-ICSD
+_database_code_ICSD 30412
+_audit_creation_date 1980-01-01
+_audit_update_record 2024-08-01
+_chemical_name_common 'Manganese(III) phosphide'
+_chemical_formula_structural 'Mn P'
+_chemical_formula_sum 'Mn1 P1'
+_chemical_name_structure_type MnP
+_exptl_crystal_density_diffrn 5.81
+_citation_title
+'Phosphides and arsenides with modified nickel-arsenide structure'
+loop_
+_citation_id
+_citation_journal_full
+_citation_year
+_citation_journal_volume
+_citation_page_first
+_citation_page_last
+_citation_journal_id_ASTM
+primary 'Arkiv foer Kemi, Mineralogi och Geologi' 1934 11 1 6 AKMGAE
+loop_
+_citation_author_citation_id
+_citation_author_name
+primary 'Fylking, K.-E.'
+_cell_length_a 5.905
+_cell_length_b 5.249
+_cell_length_c 3.167
+_cell_angle_alpha 90.
+_cell_angle_beta 90.
+_cell_angle_gamma 90.
+_cell_volume 98.16
+_cell_formula_units_Z 4
+_space_group_name_H-M_alt 'P b n m'
+_space_group_IT_number 62
+loop_
+_space_group_symop_id
+_space_group_symop_operation_xyz
+1 '-x+1/2, y+1/2, z'
+2 'x, y, -z+1/2'
+3 'x+1/2, -y+1/2, z+1/2'
+4 '-x, -y, -z'
+5 'x+1/2, -y+1/2, -z'
+6 '-x, -y, z+1/2'
+7 '-x+1/2, y+1/2, -z+1/2'
+8 'x, y, z'
+loop_
+_atom_type_symbol
+_atom_type_oxidation_number
+Mn2+ 2
+P2- -2
+loop_
+_atom_site_label
+_atom_site_type_symbol
+_atom_site_symmetry_multiplicity
+_atom_site_Wyckoff_symbol
+_atom_site_fract_x
+_atom_site_fract_y
+_atom_site_fract_z
+_atom_site_B_iso_or_equiv
+_atom_site_occupancy
+Mn1 Mn2+ 4 c 0.2 0.005 0.25 . 1.
+P1 P2- 4 c 0.57 0.19 0.25 . 1.
+#End of TTdata_30412-ICSD

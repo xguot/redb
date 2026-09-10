@@ -1,0 +1,124 @@
+
+#(C) 2026 by FIZ Karlsruhe - Leibniz Institute for Information Infrastructure.  All rights reserved.
+data_15207-ICSD
+_database_code_ICSD 15207
+_audit_creation_date 1980-01-01
+_audit_update_record 2012-02-01
+_chemical_name_common 'Iron diiron(III) tetrakis(sulfate(VI)) tetradecahydrate'
+_chemical_formula_structural 'Fe Fe2 (S O4)4 (H2 O)14'
+_chemical_formula_sum 'H28 Fe3 O30 S4'
+_chemical_name_structure_type Fe3(SO4)4(H2O)14
+_chemical_name_mineral Roemerite
+_exptl_crystal_density_diffrn 2.17
+_citation_title 'The crystal structure of roemerite'
+loop_
+_citation_id
+_citation_journal_full
+_citation_year
+_citation_journal_volume
+_citation_page_first
+_citation_page_last
+_citation_journal_id_ASTM
+primary 'American Mineralogist' 1970 55 78 89 AMMIAY
+loop_
+_citation_author_citation_id
+_citation_author_name
+primary 'Fanfani, L.'
+primary 'Nunzi, A.'
+primary 'Zanazzi, P.F.'
+_cell_length_a 6.463(8)
+_cell_length_b 15.309(18)
+_cell_length_c 6.341(8)
+_cell_angle_alpha 90.53(17)
+_cell_angle_beta 101.08(17)
+_cell_angle_gamma 85.73(17)
+_cell_volume 613.98
+_cell_formula_units_Z 1
+_space_group_name_H-M_alt 'P -1'
+_space_group_IT_number 2
+loop_
+_space_group_symop_id
+_space_group_symop_operation_xyz
+1 '-x, -y, -z'
+2 'x, y, z'
+loop_
+_atom_type_symbol
+_atom_type_oxidation_number
+Fe2+ 2
+Fe3+ 3
+S6+ 6
+O2- -2
+H1+ 1
+loop_
+_atom_site_label
+_atom_site_type_symbol
+_atom_site_symmetry_multiplicity
+_atom_site_Wyckoff_symbol
+_atom_site_fract_x
+_atom_site_fract_y
+_atom_site_fract_z
+_atom_site_B_iso_or_equiv
+_atom_site_occupancy
+Fe1 Fe2+ 1 a 0 0 0 . 1.
+Fe2 Fe3+ 2 i 0.33850(11) 0.32040(5) 0.59415(12) . 1.
+S1 S6+ 2 i 0.59285(20) 0.16794(8) 0.36415(21) . 1.
+S2 S6+ 2 i 0.75980(18) 0.38682(8) 0.90730(21) . 1.
+O1 O2- 2 i 0.43090(68) 0.20817(27) 0.48397(73) . 1.
+O2 O2- 2 i 0.58301(76) 0.21947(32) 0.16464(73) . 1.
+O3 O2- 2 i 0.80677(60) 0.16991(27) 0.4938(7) . 1.
+O4 O2- 2 i 0.53956(72) 0.07819(30) 0.32383(91) . 1.
+O5 O2- 2 i 0.62142(65) 0.33029(29) 0.75584(75) . 1.
+O6 O2- 2 i 0.64356(68) 0.42242(27) 0.06814(72) . 1.
+O7 O2- 2 i 0.82510(67) 0.45660(27) 0.78307(78) . 1.
+O8 O2- 2 i 0.94487(60) 0.33021(27) 0.00778(65) . 1.
+O9 O2- 2 i 0.25089(89) 0.04938(49) -0.1296(10) . 1.
+O10 O2- 2 i 0.11209(77) 0.04923(35) 0.31091(81) . 1.
+O11 O2- 2 i 0.1753(10) -0.11732(35) 0.09135(79) . 1.
+O12 O2- 2 i 0.25760(62) 0.25577(27) 0.84407(64) . 1.
+O13 O2- 2 i 0.03495(59) 0.30719(26) 0.44316(63) . 1.
+O14 O2- 2 i 0.21791(65) 0.43565(26) 0.69570(72) . 1.
+O15 O2- 2 i 0.37811(65) 0.38822(26) 0.33431(69) . 1.
+H1 H1+ 2 i 0.337(18) 0.018(7) -0.175(19) 4.2 1.
+H2 H1+ 2 i 0.276(19) 0.117(7) -0.134(19) 4.2 1.
+H3 H1+ 2 i 0.233(19) 0.063(7) 0.350(19) 3.5 1.
+H4 H1+ 2 i 0.065(19) 0.095(8) 0.358(20) 3.5 1.
+H5 H1+ 2 i 0.170(19) -0.141(7) 0.205(20) 4.3 1.
+H6 H1+ 2 i 0.225(19) -0.147(8) 0.014(20) 4.3 1.
+H7 H1+ 2 i 0.343(19) 0.231(7) 0.935(19) 2.2 1.
+H8 H1+ 2 i 0.160(19) 0.277(7) 0.908(20) 2.2 1.
+H9 H1+ 2 i -0.040(19) 0.259(7) 0.44(2) 2.1 1.
+H10 H1+ 2 i 0.011(19) 0.302(7) 0.311(19) 2.1 1.
+H11 H1+ 2 i 0.300(19) 0.477(7) 0.789(19) 2.4 1.
+H12 H1+ 2 i 0.055(19) 0.431(8) 0.709(20) 2.4 1.
+H13 H1+ 2 i 0.337(18) 0.440(7) 0.315(20) 2.3 1.
+H14 H1+ 2 i 0.460(19) 0.389(8) 0.237(20) 2.3 1.
+loop_
+_atom_site_aniso_label
+_atom_site_aniso_type_symbol
+_atom_site_aniso_beta_11
+_atom_site_aniso_beta_22
+_atom_site_aniso_beta_33
+_atom_site_aniso_beta_12
+_atom_site_aniso_beta_13
+_atom_site_aniso_beta_23
+Fe1 Fe2+ 0.01149(25) 0.00228(5) 0.01122(28) 0.00039(8) 0.00195(26) -0.00044(9)
+Fe2 Fe3+ 0.00569(13) 0.00159(2) 0.00739(15) -0.00029(4) 0.00109(14) -0.00032(5)
+S1 S6+ 0.00801(24) 0.00195(5) 0.00938(28) 0.00002(8) 0.00156(27) -0.00049(9)
+S2 S6+ 0.00610(22) 0.00175(4) 0.00894(27) 0.00013(7) 0.00117(25) -0.00034(8)
+O1 O2- 0.01449(94) 0.00258(17) 0.0182(12) 0.00020(31) 0.0067(10) -0.00159(35)
+O2 O2- 0.0175(12) 0.00433(23) 0.0146(11) 0.00125(41) 0.0032(11) 0.00305(41)
+O3 O2- 0.00897(81) 0.00316(18) 0.0168(11) -0.00031(30) -0.00026(92) 0.00187(35)
+O4 O2- 0.0148(10) 0.00303(19) 0.0315(17) -0.00123(35) 0.0059(12) -0.00421(45)
+O5 O2- 0.01099(89) 0.00353(19) 0.0190(12) -0.00055(33) -0.00141(99) -0.00182(38)
+O6 O2- 0.01530(99) 0.00260(16) 0.0180(11) 0.00006(32) 0.0074(10) -0.00103(34)
+O7 O2- 0.01440(99) 0.00272(17) 0.0219(13) 0.00017(32) 0.0074(11) 0.00206(37)
+O8 O2- 0.00972(83) 0.00329(18) 0.01240(98) 0.00084(30) 0.00177(88) 0.00094(33)
+O9 O2- 0.0261(15) 0.00352(23) 0.0380(19) -0.00260(47) 0.0187(16) -0.00484(54)
+O10 O2- 0.0153(11) 0.00507(26) 0.0207(13) -0.00038(43) 0.0013(12) -0.00401(47)
+O11 O2- 0.0403(19) 0.00439(24) 0.0143(12) 0.00749(55) 0.0095(14) 0.00179(43)
+O12 O2- 0.01071(88) 0.00335(18) 0.01089(95) -0.00005(31) 0.00220(89) 0.00055(32)
+O13 O2- 0.00954(80) 0.00318(17) 0.01019(90) -0.00122(29) 0.00009(84)
+-0.00020(31)
+O14 O2- 0.01343(94) 0.00230(16) 0.0207(12) -0.00061(30) 0.0065(10) 0.00247(34)
+O15 O2- 0.01445(97) 0.00248(16) 0.0167(11) 0.00055(31) 0.0085(10) 0.00157(34)
+#End of TTdata_15207-ICSD

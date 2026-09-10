@@ -1,0 +1,76 @@
+
+#(C) 2026 by FIZ Karlsruhe - Leibniz Institute for Information Infrastructure.  All rights reserved.
+data_4813-ICSD
+_database_code_ICSD 4813
+_audit_creation_date 2019-02-01
+_chemical_name_common 'Cobalt phosphorus sulfide (1/1/3)'
+_chemical_formula_structural 'Co P S3'
+_chemical_formula_sum 'Co1 P1 S3'
+_chemical_name_structure_type FePS3
+_exptl_crystal_density_diffrn 3.26
+_diffrn_ambient_temperature 160.
+_citation_title
+
+;
+The magnetic properties and structure of the quasi-two-dimensional
+antiferromagnet CoPS3
+;
+loop_
+_citation_id
+_citation_journal_full
+_citation_year
+_citation_journal_volume
+_citation_page_first
+_citation_page_last
+_citation_journal_id_ASTM
+primary 'Journal of Physics: Condensed Matter' 2017 29 1 9 JCOMEL
+loop_
+_citation_author_citation_id
+_citation_author_name
+primary 'Wildes, A.R.'
+primary 'Simonet, V.'
+primary 'Ressouche, E.'
+primary 'Ballou, R.'
+primary 'McIntyre, G.J.'
+_cell_length_a 5.895(2)
+_cell_length_b 10.19(1)
+_cell_length_c 6.603(3)
+_cell_angle_alpha 90.
+_cell_angle_beta 107.18(3)
+_cell_angle_gamma 90.
+_cell_volume 378.95
+_cell_formula_units_Z 4
+_space_group_name_H-M_alt 'C 1 2/m 1'
+_space_group_IT_number 12
+loop_
+_space_group_symop_id
+_space_group_symop_operation_xyz
+1 '-x, y, -z'
+2 '-x, -y, -z'
+3 'x, -y, z'
+4 'x, y, z'
+5 '-x+1/2, y+1/2, -z'
+6 '-x+1/2, -y+1/2, -z'
+7 'x+1/2, -y+1/2, z'
+8 'x+1/2, y+1/2, z'
+loop_
+_atom_type_symbol
+_atom_type_oxidation_number
+Co2+ 2
+P4+ 4
+S2- -2
+loop_
+_atom_site_label
+_atom_site_type_symbol
+_atom_site_symmetry_multiplicity
+_atom_site_Wyckoff_symbol
+_atom_site_fract_x
+_atom_site_fract_y
+_atom_site_fract_z
+_atom_site_B_iso_or_equiv
+_atom_site_occupancy
+Co1 Co2+ 4 g 0 0.3314(9) 0 0.21(1) 1.
+P1 P4+ 4 i 0.057(1) 0 0.1690(8) 0.21(1) 1.
+S1 S2- 4 i 0.746(2) 0 0.244(1) 0.21(1) 1.
+S2 S2- 8 j 0.252(2) 0.1690(5) 0.2470(8) 0.21(1) 1.
+#End of TTdata_4813-ICSD

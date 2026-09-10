@@ -1,0 +1,78 @@
+
+#(C) 2026 by FIZ Karlsruhe - Leibniz Institute for Information Infrastructure.  All rights reserved.
+data_27808-ICSD
+_database_code_ICSD 27808
+_audit_creation_date 1980-01-01
+_audit_update_record 2003-10-01
+_chemical_name_common 'Diiron(III) dicalcium oxide'
+_chemical_formula_structural 'Fe2 Ca2 O5'
+_chemical_formula_sum 'Ca2 Fe2 O5'
+_chemical_name_structure_type Ca2AlFeO5
+_chemical_name_mineral Srebrodolskite
+_exptl_crystal_density_diffrn 4.05
+_citation_title
+
+;
+La structure du ferrite dicalcique et de la brownmillerite, aussi bien que
+'Errata'.
+;
+loop_
+_citation_id
+_citation_journal_full
+_citation_year
+_citation_journal_volume
+_citation_page_first
+_citation_page_last
+_citation_journal_id_ASTM
+primary "Comptes Rendus Hebdomadaires des Seances de l'Academie des Sciences"
+1958 246 658 658 COREAF
+loop_
+_citation_author_citation_id
+_citation_author_name
+primary 'Bertaut, F.'
+primary 'Blum, P.'
+primary 'Sagnieres, A.'
+_cell_length_a 5.64
+_cell_length_b 14.68
+_cell_length_c 5.39
+_cell_angle_alpha 90.
+_cell_angle_beta 90.
+_cell_angle_gamma 90.
+_cell_volume 446.27
+_cell_formula_units_Z 4
+_space_group_name_H-M_alt 'P c m n'
+_space_group_IT_number 62
+loop_
+_space_group_symop_id
+_space_group_symop_operation_xyz
+1 '-x+1/2, y, z+1/2'
+2 'x, -y+1/2, z'
+3 'x+1/2, y+1/2, -z+1/2'
+4 '-x, -y, -z'
+5 'x+1/2, -y, -z+1/2'
+6 '-x, y+1/2, -z'
+7 '-x+1/2, -y+1/2, z+1/2'
+8 'x, y, z'
+loop_
+_atom_type_symbol
+_atom_type_oxidation_number
+Fe3+ 3
+Ca2+ 2
+O2- -2
+loop_
+_atom_site_label
+_atom_site_type_symbol
+_atom_site_symmetry_multiplicity
+_atom_site_Wyckoff_symbol
+_atom_site_fract_x
+_atom_site_fract_y
+_atom_site_fract_z
+_atom_site_B_iso_or_equiv
+_atom_site_occupancy
+Fe1 Fe3+ 4 a 0 0 0 . 1.
+Fe2 Fe3+ 4 c -0.072 0.25 -0.055 . 1.
+Ca1 Ca2+ 8 d 0.028 0.112 0.48 . 1.
+O1 O2- 8 d 0.25 -0.015 0.25 . 1.
+O2 O2- 8 d 0.055 0.133 0 . 1.
+O3 O2- 4 c -0.143 0.25 0.63 . 1.
+#End of TTdata_27808-ICSD

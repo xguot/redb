@@ -1,0 +1,98 @@
+
+#(C) 2026 by FIZ Karlsruhe - Leibniz Institute for Information Infrastructure.  All rights reserved.
+data_27321-ICSD
+_database_code_ICSD 27321
+_audit_creation_date 1980-01-01
+_audit_update_record 2007-08-01
+_chemical_name_common
+'Magnesium iron hydroxide carbonate hydrate(2.3/0.8/6/0.4/1.5)'
+_chemical_formula_structural '(Mg6 Fe2 (O H)16 (C O3) (H2 O)4)0.375'
+_chemical_formula_sum 'C0.375 H9 Fe0.75 Mg2.25 O8.625'
+_chemical_name_mineral Pyroaurite
+_exptl_crystal_density_diffrn 2.07
+_citation_title 'The crystal structures of sjoegrenite and pyroaurite'
+loop_
+_citation_id
+_citation_journal_full
+_citation_year
+_citation_journal_volume
+_citation_page_first
+_citation_page_last
+_citation_journal_id_ASTM
+primary 'Mineralogical Magazine and Journal of the Mineralogical Society ' 1967
+36 465 479 MIASA6
+loop_
+_citation_author_citation_id
+_citation_author_name
+primary 'Ingram, L.'
+primary 'Taylor, H.F.W.'
+_cell_length_a 3.13
+_cell_length_b 3.13
+_cell_length_c 23.48999
+_cell_angle_alpha 90.
+_cell_angle_beta 90.
+_cell_angle_gamma 120.
+_cell_volume 199.3
+_cell_formula_units_Z 1
+_space_group_name_H-M_alt 'R 3 m H'
+_space_group_IT_number 160
+loop_
+_space_group_symop_id
+_space_group_symop_operation_xyz
+1 '-x+y, y, z'
+2 'x, x-y, z'
+3 '-y, -x, z'
+4 '-x+y, -x, z'
+5 '-y, x-y, z'
+6 'x, y, z'
+7 '-x+y+2/3, y+1/3, z+1/3'
+8 'x+2/3, x-y+1/3, z+1/3'
+9 '-y+2/3, -x+1/3, z+1/3'
+10 '-x+y+2/3, -x+1/3, z+1/3'
+11 '-y+2/3, x-y+1/3, z+1/3'
+12 'x+2/3, y+1/3, z+1/3'
+13 '-x+y+1/3, y+2/3, z+2/3'
+14 'x+1/3, x-y+2/3, z+2/3'
+15 '-y+1/3, -x+2/3, z+2/3'
+16 '-x+y+1/3, -x+2/3, z+2/3'
+17 '-y+1/3, x-y+2/3, z+2/3'
+18 'x+1/3, y+2/3, z+2/3'
+loop_
+_atom_type_symbol
+_atom_type_oxidation_number
+Mg2+ 2
+Fe3+ 3
+O2- -2
+H1+ 1
+C4+ 4
+H1+ 1
+loop_
+_atom_site_label
+_atom_site_type_symbol
+_atom_site_symmetry_multiplicity
+_atom_site_Wyckoff_symbol
+_atom_site_fract_x
+_atom_site_fract_y
+_atom_site_fract_z
+_atom_site_U_iso_or_equiv
+_atom_site_occupancy
+Mg1 Mg2+ 3 a 0 0 0 0.004(2) 0.75
+Fe1 Fe3+ 3 a 0 0 0 0.004(2) 0.25
+O1 O2- 3 a 0.6667 0.3333 -0.0466 . 1.
+O2 O2- 3 a 0.3333 0.6667 0.0446 . 1.
+O3 O2- 9 b 0.235 -0.235 0.1667 . 0.2917
+H1 H1+ 3 a 0.6667 0.3333 -0.0758 0.02(8) 1.
+H2 H1+ 3 a 0.3333 0.6667 0.0758 0.02(8) 1.
+loop_
+_atom_site_aniso_label
+_atom_site_aniso_type_symbol
+_atom_site_aniso_U_11
+_atom_site_aniso_U_22
+_atom_site_aniso_U_33
+_atom_site_aniso_U_12
+_atom_site_aniso_U_13
+_atom_site_aniso_U_23
+O1 O2- 0.012(4) 0.012(4) 0.016(4) 0.006(2) 0 0
+O2 O2- 0.012(4) 0.012(4) 0.016(4) 0.006(2) 0 0
+O3 O2- 0.052(19) 0.052(19) 0.016(14) 0.042(13) 0 0
+#End of TTdata_27321-ICSD

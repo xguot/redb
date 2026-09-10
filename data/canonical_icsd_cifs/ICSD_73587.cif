@@ -1,0 +1,75 @@
+
+#(C) 2026 by FIZ Karlsruhe - Leibniz Institute for Information Infrastructure.  All rights reserved.
+data_73587-ICSD
+_database_code_ICSD 73587
+_audit_creation_date 1994-06-30
+_audit_update_record 2003-04-01
+_chemical_name_common 'Rubidium manganese(III) fluoride'
+_chemical_formula_structural 'Rb Mn F4'
+_chemical_formula_sum 'F4 Mn1 Rb1'
+_chemical_name_structure_type KMnF4
+_exptl_crystal_density_diffrn 3.91
+_diffrn_ambient_temperature 288.
+_citation_title
+
+;
+Crystal and magnetic structures of Rb Mn F4 and K Mn F4 investigated by
+neutron powder diffraction: the relationship between structure and magnetic
+properties in the Mn3+ layered perovskites A Mn F4 (A= Na, K, Rb, Cs)
+;
+loop_
+_citation_id
+_citation_journal_full
+_citation_year
+_citation_journal_volume
+_citation_page_first
+_citation_page_last
+_citation_journal_id_ASTM
+primary 'Journal of Physics: Condensed Matter' 1993 5 4909 4928 JCOMEL
+loop_
+_citation_author_citation_id
+_citation_author_name
+primary 'Moron, M.C.'
+primary 'Palacio, F.'
+primary 'Rodriguez Carvajal, J.'
+_cell_length_a 7.8119(4)
+_cell_length_b 7.7761(4)
+_cell_length_c 6.0469(3)
+_cell_angle_alpha 90.
+_cell_angle_beta 90.443(4)
+_cell_angle_gamma 90.
+_cell_volume 367.31
+_cell_formula_units_Z 4
+_space_group_name_H-M_alt 'P 1 21/a 1'
+_space_group_IT_number 14
+loop_
+_space_group_symop_id
+_space_group_symop_operation_xyz
+1 'x+1/2, -y+1/2, z'
+2 '-x, -y, -z'
+3 '-x+1/2, y+1/2, -z'
+4 'x, y, z'
+loop_
+_atom_type_symbol
+_atom_type_oxidation_number
+Mn3+ 3
+F1- -1
+Rb1+ 1
+loop_
+_atom_site_label
+_atom_site_type_symbol
+_atom_site_symmetry_multiplicity
+_atom_site_Wyckoff_symbol
+_atom_site_fract_x
+_atom_site_fract_y
+_atom_site_fract_z
+_atom_site_B_iso_or_equiv
+_atom_site_occupancy
+Mn1 Mn3+ 2 a 0 0 0 1.0(1) 1.
+Mn2 Mn3+ 2 c 0 0.5 0 0.8(1) 1.
+F1 F1- 4 e -0.0024(7) 0.2412(7) 0.0932(5) 1.51(6) 1.
+F2 F1- 4 e 0.2587(6) 0.0152(3) -0.0805(6) 2.29(6) 1.
+F3 F1- 4 e 0.0450(4) -0.0600(7) 0.2817(6) 1.37(7) 1.
+F4 F1- 4 e -0.0504(4) 0.5563(7) 0.2868(5) 1.48(7) 1.
+Rb1 Rb1+ 4 e 0.7468(6) 0.2892(3) 0.4811(4) 1.94(5) 1.
+#End of TTdata_73587-ICSD

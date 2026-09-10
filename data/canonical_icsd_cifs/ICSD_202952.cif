@@ -1,0 +1,72 @@
+
+#(C) 2026 by FIZ Karlsruhe - Leibniz Institute for Information Infrastructure.  All rights reserved.
+data_202952-ICSD
+_database_code_ICSD 202952
+_audit_creation_date 1990-06-08
+_audit_update_record 2007-08-01
+_chemical_name_common 'Manganese diantimonate'
+_chemical_formula_structural 'Mn (Sb2 O6)'
+_chemical_formula_sum 'Mn1 O6 Sb2'
+_chemical_name_structure_type Na2SiF6
+_exptl_crystal_density_diffrn 6.2
+_diffrn_ambient_temperature 298.
+_citation_title
+'Crystal structure and magnetism in Mn Sb2 O6: Incommensurate long-range order'
+loop_
+_citation_id
+_citation_journal_full
+_citation_year
+_citation_journal_volume
+_citation_page_first
+_citation_page_last
+_citation_journal_id_ASTM
+primary 'Journal of Solid State Chemistry' 1989 79 263 276 JSSCBI
+loop_
+_citation_author_citation_id
+_citation_author_name
+primary 'Reimers, J.N.'
+primary 'Greedan, J.E.'
+primary 'Subramanian, M.A.'
+_cell_length_a 8.8011(3)
+_cell_length_b 8.8011(3)
+_cell_length_c 4.7241(1)
+_cell_angle_alpha 90.
+_cell_angle_beta 90.
+_cell_angle_gamma 120.
+_cell_volume 316.9
+_cell_formula_units_Z 3
+_space_group_name_H-M_alt 'P 3 2 1'
+_space_group_IT_number 150
+loop_
+_space_group_symop_id
+_space_group_symop_operation_xyz
+1 'x-y, -y, -z'
+2 '-x, -x+y, -z'
+3 'y, x, -z'
+4 '-x+y, -x, z'
+5 '-y, x-y, z'
+6 'x, y, z'
+loop_
+_atom_type_symbol
+_atom_type_oxidation_number
+Mn2+ 2
+Sb5+ 5
+O2- -2
+loop_
+_atom_site_label
+_atom_site_type_symbol
+_atom_site_symmetry_multiplicity
+_atom_site_Wyckoff_symbol
+_atom_site_fract_x
+_atom_site_fract_y
+_atom_site_fract_z
+_atom_site_B_iso_or_equiv
+_atom_site_occupancy
+Mn1 Mn2+ 3 e 0.6329(3) 0 0 0.41(3) 1.
+Sb1 Sb5+ 1 a 0 0 0 0.46(5) 1.
+Sb2 Sb5+ 2 d 0.3333 0.6667 0.5060(6) 0.27(4) 1.
+Sb3 Sb5+ 3 f 0.3045(2) 0 0.5 0.24(3) 1.
+O1 O2- 6 g 0.1049(2) 0.8930(2) 0.7629(2) 0.49(2) 1.
+O2 O2- 6 g 0.4747(2) 0.5892(2) 0.7282(3) 0.44(2) 1.
+O3 O2- 6 g 0.2247(2) 0.7790(2) 0.2818(3) 0.42(2) 1.
+#End of TTdata_202952-ICSD

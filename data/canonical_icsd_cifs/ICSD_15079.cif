@@ -1,0 +1,65 @@
+
+#(C) 2026 by FIZ Karlsruhe - Leibniz Institute for Information Infrastructure.  All rights reserved.
+data_15079-ICSD
+_database_code_ICSD 15079
+_audit_creation_date 1980-01-01
+_audit_update_record 2012-02-01
+_chemical_name_common 'Manganese boride (1/4)'
+_chemical_formula_structural 'Mn B4'
+_chemical_formula_sum 'B4 Mn1'
+_chemical_name_structure_type MnB4
+_exptl_crystal_density_diffrn 4.45
+_citation_title 'The crystal structure of Mn B4'
+loop_
+_citation_id
+_citation_journal_full
+_citation_year
+_citation_journal_volume
+_citation_page_first
+_citation_page_last
+_citation_journal_id_ASTM
+primary 'Acta Chemica Scandinavica ' 1970 24 1791 1799 ACSAA4
+loop_
+_citation_author_citation_id
+_citation_author_name
+primary 'Andersson, S.'
+primary 'Carlsson, J.O.'
+_cell_length_a 5.5029(3)
+_cell_length_b 5.3669(3)
+_cell_length_c 2.9487(2)
+_cell_angle_alpha 90.
+_cell_angle_beta 122.710(5)
+_cell_angle_gamma 90.
+_cell_volume 73.28
+_cell_formula_units_Z 2
+_space_group_name_H-M_alt 'C 1 2/m 1'
+_space_group_IT_number 12
+loop_
+_space_group_symop_id
+_space_group_symop_operation_xyz
+1 '-x, y, -z'
+2 '-x, -y, -z'
+3 'x, -y, z'
+4 'x, y, z'
+5 '-x+1/2, y+1/2, -z'
+6 '-x+1/2, -y+1/2, -z'
+7 'x+1/2, -y+1/2, z'
+8 'x+1/2, y+1/2, z'
+loop_
+_atom_type_symbol
+_atom_type_oxidation_number
+Mn0+ 0
+B0+ 0
+loop_
+_atom_site_label
+_atom_site_type_symbol
+_atom_site_symmetry_multiplicity
+_atom_site_Wyckoff_symbol
+_atom_site_fract_x
+_atom_site_fract_y
+_atom_site_fract_z
+_atom_site_B_iso_or_equiv
+_atom_site_occupancy
+Mn1 Mn0+ 2 a 0 0 0 1.52 1.
+B1 B0+ 8 j 0.1948(57) 0.3429(40) 0.1967(95) 1.67 1.
+#End of TTdata_15079-ICSD

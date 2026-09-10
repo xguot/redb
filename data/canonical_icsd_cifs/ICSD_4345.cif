@@ -1,0 +1,107 @@
+
+#(C) 2026 by FIZ Karlsruhe - Leibniz Institute for Information Infrastructure.  All rights reserved.
+data_4345-ICSD
+_database_code_ICSD 4345
+_audit_creation_date 1980-01-01
+_audit_update_record 1999-11-30
+_chemical_name_common 'Iron iron(III) dicalcium pentasilicate hydroxide'
+_chemical_formula_structural 'Fe2 Ca2 Si5 O14 (O H)'
+_chemical_formula_sum 'H1 Ca2 Fe2 O15 Si5'
+_chemical_name_mineral Babingtonite
+_exptl_crystal_density_diffrn 3.38
+_citation_title 'The structure of babingtonite'
+loop_
+_citation_id
+_citation_journal_full
+_citation_year
+_citation_journal_volume
+_citation_page_first
+_citation_page_last
+_citation_journal_id_ASTM
+primary Kristallografiya 1975 20 730 739 KRISAJ
+loop_
+_citation_author_citation_id
+_citation_author_name
+primary 'Kosoi, A.L.'
+_cell_length_a 12.18(1)
+_cell_length_b 6.68(1)
+_cell_length_c 7.50(1)
+_cell_angle_alpha 93.98(8)
+_cell_angle_beta 112.32(8)
+_cell_angle_gamma 86.05(8)
+_cell_volume 562.54
+_cell_formula_units_Z 2
+_space_group_name_H-M_alt 'P 1'
+_space_group_IT_number 1
+loop_
+_space_group_symop_id
+_space_group_symop_operation_xyz
+1 'x, y, z'
+loop_
+_atom_type_symbol
+_atom_type_oxidation_number
+Fe2+ 2
+Fe3+ 3
+Ca2+ 2
+Si4+ 4
+O2- -2
+H1+ 1
+loop_
+_atom_site_label
+_atom_site_type_symbol
+_atom_site_symmetry_multiplicity
+_atom_site_Wyckoff_symbol
+_atom_site_fract_x
+_atom_site_fract_y
+_atom_site_fract_z
+_atom_site_B_iso_or_equiv
+_atom_site_occupancy
+Fe1 Fe2+ 1 a 0.3563 0.0596 0.4476 0.75(2) 1.
+Fe2 Fe2+ 1 a 0.6434(1) 0.9384(2) 0.5478(2) 0.73(2) 1.
+Fe3 Fe3+ 1 a 0.7653(1) 0.1844(2) 0.3062(2) 0.61(2) 1.
+Fe4 Fe3+ 1 a 0.2364(1) 0.8165(2) 0.6828(2) 0.57(2) 1.
+Ca1 Ca2+ 1 a 0.0571(1) 0.1453(3) 0.3392(3) 0.81(3) 1.
+Ca2 Ca2+ 1 a 0.9404(1) 0.8592(3) 0.6590(3) 0.80(3) 1.
+Ca3 Ca2+ 1 a 0.4804(1) 0.3079(3) 0.2170(3) 0.84(3) 1.
+Ca4 Ca2+ 1 a 0.5217(1) 0.7009(3) 0.7820(3) 0.86(3) 1.
+Si1 Si4+ 1 a 0.3099(2) 0.5768(3) 0.3484(4) 0.42(3) 1.
+Si2 Si4+ 1 a 0.6835(2) 0.4272(3) 0.6431(4) 0.47(3) 1.
+Si3 Si4+ 1 a 0.0546(2) 0.6571(3) 0.2706(4) 0.50(3) 1.
+Si4 Si4+ 1 a 0.9487(2) 0.3382(4) 0.7388(4) 0.55(3) 1.
+Si5 Si4+ 1 a 0.8362(2) 0.8939(3) 0.0095(4) 0.50(3) 1.
+Si6 Si4+ 1 a 0.1651(2) 0.1067(4) 0.9923(4) 0.50(3) 1.
+Si7 Si4+ 1 a 0.7144(2) 0.6886(4) 0.2267(4) 0.51(3) 1.
+Si8 Si4+ 1 a 0.2877(2) 0.3093(4) 0.7739(4) 0.52(3) 1.
+Si9 Si4+ 1 a 0.4443(2) 0.7935(3) 0.1396(4) 0.54(3) 1.
+Si10 Si4+ 1 a 0.5546(2) 0.2125(3) 0.8634(4) 0.44(3) 1.
+O1 O2- 1 a 0.3713(5) 0.626(1) 0.1965(11) 0.69(8) 1.
+O2 O2- 1 a 0.6302(5) 0.3721(10) 0.8145(12) 0.75(9) 1.
+O3 O2- 1 a 0.3813(5) 0.3675(10) 0.4318(12) 0.91(9) 1.
+O4 O2- 1 a 0.6222(5) 0.6384(9) 0.5715(11) 0.57(8) 1.
+O5 O2- 1 a 0.3334(5) 0.7582(9) 0.5225(11) 0.42(8) 1.
+O6 O2- 1 a 0.6570(5) 0.2491(10) 0.4796(12) 0.68(9) 1.
+O7 O2- 1 a 0.1721(5) 0.5619(10) 0.2389(12) 0.75(9) 1.
+O8 O2- 1 a 0.8308(5) 0.4345(10) 0.7635(11) 0.65(9) 1.
+O9 O2- 1 a 0.0755(5) 0.8171(9) 0.4469(11) 0.68(9) 1.
+O10 O2- 1 a 0.9168(5) 0.1854(9) 0.5470(11) 0.44(9) 1.
+O11 O2- 1 a 0.9849(6) 0.4644(10) 0.2869(12) 0.92(9) 1.
+O12 O2- 1 a 0.0108(5) 0.5322(1) 0.7089(12) 0.76(9) 1.
+O13 O2- 1 a 0.7417(5) 0.7453(10) 0.0360(12) 0.80(9) 1.
+O14 O2- 1 a 0.2682(5) 0.2474(10) 0.9681(12) 0.76(9) 1.
+O15 O2- 1 a 0.8577(5) 0.0810(9) 0.1698(12) 0.72(9) 1.
+O16 O2- 1 a 0.1431(5) 0.9173(10) 0.8464(12) 0.72(9) 1.
+O17 O2- 1 a 0.7951(5) 0.9389(10) 0.7852(12) 0.76(9) 1.
+O18 O2- 1 a 0.1996(5) 0.0515(10) 0.2040(12) 0.85(9) 1.
+O19 O2- 1 a 0.7789(5) 0.4764(10) 0.3010(12) 0.71(9) 1.
+O20 O2- 1 a 0.2206(5) 0.5169(9) 0.6974(11) 0.64(9) 1.
+O21 O2- 1 a 0.7581(5) 0.8739(10) 0.3815(12) 0.70(9) 1.
+O22 O2- 1 a 0.2467(5) 0.1262(10) 0.6154(11) 0.82(9) 1.
+O23 O2- 1 a 0.5709(5) 0.6592(10) 0.1474(11) 0.75(9) 1.
+O24 O2- 1 a 0.4343(4) 0.3379(8) 0.8612(10) 0.24(7) 1.
+O25 O2- 1 a 0.4737(5) 0.9658(9) 0.2975(11) 0.54(8) 1.
+O26 O2- 1 a 0.5227(5) 0.0182(9) 0.7028(11) 0.57(8) 1.
+O27 O2- 1 a 0.3878(5) 0.8405(9) 0.9218(11) 0.53(8) 1.
+O28 O2- 1 a 0.6173(5) 0.1562(10) 0.0877(12) 0.72(9) 1.
+O29 O2- 1 a 0.9648(5) 0.7735(10) 0.0748(12) 0.83(9) 1.
+O30 O2- 1 a 0.0301(5) 0.222(1) 0.9326(12) 0.77(9) 1.
+#End of TTdata_4345-ICSD

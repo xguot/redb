@@ -1,0 +1,65 @@
+
+#(C) 2026 by FIZ Karlsruhe - Leibniz Institute for Information Infrastructure.  All rights reserved.
+data_162264-ICSD
+_database_code_ICSD 162264
+_audit_creation_date 2009-08-01
+_chemical_name_common 'Bismuth ferrate(III)'
+_chemical_formula_structural 'Bi (Fe O3)'
+_chemical_formula_sum 'Bi1 Fe1 O3'
+_exptl_crystal_density_diffrn 4.48
+_citation_title
+
+;
+First-principles prediction of coexistence of magnetism and ferroelectricity
+in rhombohedral Bi2 Fe Ti O6
+;
+loop_
+_citation_id
+_citation_journal_full
+_citation_year
+_citation_journal_volume
+_citation_page_first
+_citation_page_last
+_citation_journal_id_ASTM
+primary 'Physics Letters A' 2008 372 1904 1909 PYLAAG
+loop_
+_citation_author_citation_id
+_citation_author_name
+primary 'Feng Hong Jian'
+primary 'Liu Famin'
+_cell_length_a 5.459
+_cell_length_b 5.459
+_cell_length_c 5.459
+_cell_angle_alpha 60.36
+_cell_angle_beta 60.36
+_cell_angle_gamma 60.36
+_cell_volume 115.97
+_cell_formula_units_Z 1
+_space_group_name_H-M_alt 'R 3 R'
+_space_group_IT_number 146
+loop_
+_space_group_symop_id
+_space_group_symop_operation_xyz
+1 'z, x, y'
+2 'y, z, x'
+3 'x, y, z'
+loop_
+_atom_type_symbol
+_atom_type_oxidation_number
+Bi3+ 3
+Fe3+ 3
+O2- -2
+loop_
+_atom_site_label
+_atom_site_type_symbol
+_atom_site_symmetry_multiplicity
+_atom_site_Wyckoff_symbol
+_atom_site_fract_x
+_atom_site_fract_y
+_atom_site_fract_z
+_atom_site_B_iso_or_equiv
+_atom_site_occupancy
+Bi1 Bi3+ 1 a 0 0 0 . 1.
+Fe1 Fe3+ 1 a 0.231 0.231 0.231 . 1.
+O1 O2- 3 b 0.542 0.943 0.398 . 1.
+#End of TTdata_162264-ICSD

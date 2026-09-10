@@ -1,0 +1,86 @@
+
+#(C) 2026 by FIZ Karlsruhe - Leibniz Institute for Information Infrastructure.  All rights reserved.
+data_10116-ICSD
+_database_code_ICSD 10116
+_audit_creation_date 1980-01-01
+_audit_update_record 1998-06-26
+_chemical_name_common 'Iron silicate'
+_chemical_formula_structural 'Fe2 Si O4'
+_chemical_formula_sum 'Fe2 O4 Si1'
+_chemical_name_structure_type Mg2SiO4
+_chemical_name_mineral Fayalite
+_exptl_crystal_density_diffrn 4.38
+_diffrn_ambient_temperature 573.
+_citation_title 'High temperature crystal chemistry of fayalite'
+loop_
+_citation_id
+_citation_journal_full
+_citation_year
+_citation_journal_volume
+_citation_page_first
+_citation_page_last
+_citation_journal_id_ASTM
+primary 'American Mineralogist' 1975 60 1092 1097 AMMIAY
+loop_
+_citation_author_citation_id
+_citation_author_name
+primary 'Smyth, J.R.'
+_cell_length_a 4.825(1)
+_cell_length_b 10.491(2)
+_cell_length_c 6.100(1)
+_cell_angle_alpha 90.
+_cell_angle_beta 90.
+_cell_angle_gamma 90.
+_cell_volume 308.78
+_cell_formula_units_Z 4
+_space_group_name_H-M_alt 'P b n m'
+_space_group_IT_number 62
+loop_
+_space_group_symop_id
+_space_group_symop_operation_xyz
+1 '-x+1/2, y+1/2, z'
+2 'x, y, -z+1/2'
+3 'x+1/2, -y+1/2, z+1/2'
+4 '-x, -y, -z'
+5 'x+1/2, -y+1/2, -z'
+6 '-x, -y, z+1/2'
+7 '-x+1/2, y+1/2, -z+1/2'
+8 'x, y, z'
+loop_
+_atom_type_symbol
+_atom_type_oxidation_number
+Fe2+ 2
+Si4+ 4
+O2- -2
+loop_
+_atom_site_label
+_atom_site_type_symbol
+_atom_site_symmetry_multiplicity
+_atom_site_Wyckoff_symbol
+_atom_site_fract_x
+_atom_site_fract_y
+_atom_site_fract_z
+_atom_site_B_iso_or_equiv
+_atom_site_occupancy
+Fe1 Fe2+ 4 a 0 0 0 . 1.
+Fe2 Fe2+ 4 c 0.9859(3) 0.2803(1) 0.25 . 1.
+Si1 Si4+ 4 c 0.4294(5) 0.0976(3) 0.25 . 1.
+O1 O2- 4 c 0.7672(12) 0.0933(6) 0.25 . 1.
+O2 O2- 4 c 0.2086(10) 0.4529(6) 0.25 . 1.
+O3 O2- 8 d 0.2897(8) 0.1630(4) 0.0395(8) . 1.
+loop_
+_atom_site_aniso_label
+_atom_site_aniso_type_symbol
+_atom_site_aniso_beta_11
+_atom_site_aniso_beta_22
+_atom_site_aniso_beta_33
+_atom_site_aniso_beta_12
+_atom_site_aniso_beta_13
+_atom_site_aniso_beta_23
+Fe1 Fe2+ 0.0075(5) 0.0038(1) 0.0072(3) 0.0005(3) -0.0009(5) -0.0009(2)
+Fe2 Fe2+ 0.0105(6) 0.0026(1) 0.0065(3) 0.0002(2) 0 0
+Si1 Si4+ 0.0040(9) 0.0022(2) 0.0060(8) 0.0005(4) 0 0
+O1 O2- 0.0025(30) 0.0027(7) 0.0081(19) 0.0018(10) 0 0
+O2 O2- 0.0038(25) 0.0033(6) 0.0054(15) -0.0007(10) 0 0
+O3 O2- 0.0072(18) 0.0020(4) 0.0079(14) -0.0010(8) -0.0015(16) 0.0011(6)
+#End of TTdata_10116-ICSD

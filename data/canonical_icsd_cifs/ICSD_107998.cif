@@ -1,0 +1,77 @@
+
+#(C) 2026 by FIZ Karlsruhe - Leibniz Institute for Information Infrastructure.  All rights reserved.
+data_107998-ICSD
+_database_code_ICSD 107998
+_audit_creation_date 2006-10-01
+_audit_update_record 2007-08-01
+_chemical_name_common 'Gold manganese (4/1)'
+_chemical_formula_structural 'Au4 Mn'
+_chemical_formula_sum 'Au4 Mn1'
+_chemical_name_structure_type MoNi4
+_exptl_crystal_density_diffrn 16.7
+_citation_title
+
+;
+Study of the ordered alloys of the Au-Mn system by electron diffraction. II.
+Au4 Mn
+;
+loop_
+_citation_id
+_citation_journal_full
+_citation_year
+_citation_journal_volume
+_citation_page_first
+_citation_page_last
+_citation_journal_id_ASTM
+primary 'Journal of the Physical Society of Japan' 1960 15 1251 1257 JUPSAU
+loop_
+_citation_author_citation_id
+_citation_author_name
+primary 'Watanabe, D.'
+_cell_length_a 6.45
+_cell_length_b 6.45
+_cell_length_c 4.03
+_cell_angle_alpha 90.
+_cell_angle_beta 90.
+_cell_angle_gamma 90.
+_cell_volume 167.66
+_cell_formula_units_Z 2
+_space_group_name_H-M_alt 'I 4/m'
+_space_group_IT_number 87
+loop_
+_space_group_symop_id
+_space_group_symop_operation_xyz
+1 '-y, x, -z'
+2 'y, -x, -z'
+3 'x, y, -z'
+4 '-x, -y, -z'
+5 'y, -x, z'
+6 '-y, x, z'
+7 '-x, -y, z'
+8 'x, y, z'
+9 '-y+1/2, x+1/2, -z+1/2'
+10 'y+1/2, -x+1/2, -z+1/2'
+11 'x+1/2, y+1/2, -z+1/2'
+12 '-x+1/2, -y+1/2, -z+1/2'
+13 'y+1/2, -x+1/2, z+1/2'
+14 '-y+1/2, x+1/2, z+1/2'
+15 '-x+1/2, -y+1/2, z+1/2'
+16 'x+1/2, y+1/2, z+1/2'
+loop_
+_atom_type_symbol
+_atom_type_oxidation_number
+Mn0+ 0
+Au0+ 0
+loop_
+_atom_site_label
+_atom_site_type_symbol
+_atom_site_symmetry_multiplicity
+_atom_site_Wyckoff_symbol
+_atom_site_fract_x
+_atom_site_fract_y
+_atom_site_fract_z
+_atom_site_B_iso_or_equiv
+_atom_site_occupancy
+Mn1 Mn0+ 2 a 0 0 0 . 1.
+Au1 Au0+ 8 h 0.2 0.4 0 . 1.
+#End of TTdata_107998-ICSD

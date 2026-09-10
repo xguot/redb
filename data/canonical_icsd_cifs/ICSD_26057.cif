@@ -1,0 +1,73 @@
+
+#(C) 2026 by FIZ Karlsruhe - Leibniz Institute for Information Infrastructure.  All rights reserved.
+data_26057-ICSD
+_database_code_ICSD 26057
+_audit_creation_date 1986-10-07
+_chemical_name_common 'Cesium nonafluorodiferrate(III)'
+_chemical_formula_structural 'Cs3 Fe2 F9'
+_chemical_formula_sum 'Cs3 F9 Fe2'
+_exptl_crystal_density_diffrn 4.38
+_citation_title
+'Die Kristallstruktur von Cs2 Fe2 F9 : Ein Zweikerniger Fluorokomplex'
+loop_
+_citation_id
+_citation_journal_full
+_citation_year
+_citation_journal_volume
+_citation_page_first
+_citation_page_last
+_citation_journal_id_ASTM
+primary 'Journal of the Less-Common Metals' 1971 25 257 270 JCOMAH
+loop_
+_citation_author_citation_id
+_citation_author_name
+primary 'Wall, F.'
+primary 'Pausewang, G.'
+primary 'Babel, D.'
+_cell_length_a 6.345
+_cell_length_b 6.345
+_cell_length_c 14.82
+_cell_angle_alpha 90.
+_cell_angle_beta 90.
+_cell_angle_gamma 120.
+_cell_volume 516.7
+_cell_formula_units_Z 2
+_space_group_name_H-M_alt 'P -6 2 c'
+_space_group_IT_number 190
+loop_
+_space_group_symop_id
+_space_group_symop_operation_xyz
+1 '-x, -x+y, -z'
+2 'x-y, -y, -z'
+3 'y, x, -z'
+4 '-x, -x+y, z+1/2'
+5 'x-y, -y, z+1/2'
+6 'y, x, z+1/2'
+7 '-x+y, -x, -z+1/2'
+8 '-y, x-y, -z+1/2'
+9 'x, y, -z+1/2'
+10 '-x+y, -x, z'
+11 '-y, x-y, z'
+12 'x, y, z'
+loop_
+_atom_type_symbol
+_atom_type_oxidation_number
+Cs1+ 1
+Fe3+ 3
+F1- -1
+loop_
+_atom_site_label
+_atom_site_type_symbol
+_atom_site_symmetry_multiplicity
+_atom_site_Wyckoff_symbol
+_atom_site_fract_x
+_atom_site_fract_y
+_atom_site_fract_z
+_atom_site_B_iso_or_equiv
+_atom_site_occupancy
+Cs1 Cs1+ 2 c 0.3333 0.6667 0.25 0.815 1.
+Cs2 Cs1+ 4 f 0.3333 0.6667 0.5673(1) 1.435 1.
+Fe1 Fe3+ 4 e 0 0 0.1505(4) 0.497 1.
+F1 F1- 6 h 0.2619(32) 0.1164(83) 0.25 0 1.
+F2 F1- 12 i 0.3005(21) 0.1291(44) 0.5963(9) 1.154 1.
+#End of TTdata_26057-ICSD

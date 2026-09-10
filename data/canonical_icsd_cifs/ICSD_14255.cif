@@ -1,0 +1,83 @@
+
+#(C) 2026 by FIZ Karlsruhe - Leibniz Institute for Information Infrastructure.  All rights reserved.
+data_14255-ICSD
+_database_code_ICSD 14255
+_audit_creation_date 1980-01-01
+_audit_update_record 2022-02-01
+_chemical_name_common 'Copper diiron sulfide'
+_chemical_formula_structural 'Cu Fe2 S3'
+_chemical_formula_sum 'Cu1 Fe2 S3'
+_chemical_name_structure_type CuFe2S3
+_chemical_name_mineral Cubanite
+_exptl_crystal_density_diffrn 4.02
+_citation_title
+'Refinement of the crystal structure of cubanite and polymorphism of Cu Fe2 S3'
+loop_
+_citation_id
+_citation_journal_full
+_citation_year
+_citation_journal_volume
+_citation_page_first
+_citation_page_last
+_citation_journal_id_ASTM
+primary 'Zeitschrift fuer Kristallographie - Crystalline Materials' 1970 132 276
+287 ZKCMAJ
+loop_
+_citation_author_citation_id
+_citation_author_name
+primary 'Fleet, M.E.'
+_cell_length_a 6.4679(5)
+_cell_length_b 11.1201(8)
+_cell_length_c 6.2336(4)
+_cell_angle_alpha 90.
+_cell_angle_beta 90.
+_cell_angle_gamma 90.
+_cell_volume 448.34
+_cell_formula_units_Z 4
+_space_group_name_H-M_alt 'P c m n'
+_space_group_IT_number 62
+loop_
+_space_group_symop_id
+_space_group_symop_operation_xyz
+1 '-x+1/2, y, z+1/2'
+2 'x, -y+1/2, z'
+3 'x+1/2, y+1/2, -z+1/2'
+4 '-x, -y, -z'
+5 'x+1/2, -y, -z+1/2'
+6 '-x, y+1/2, -z'
+7 '-x+1/2, -y+1/2, z+1/2'
+8 'x, y, z'
+loop_
+_atom_type_symbol
+_atom_type_oxidation_number
+S2- -2
+Fe2+ 2
+Cu2+ 2
+loop_
+_atom_site_label
+_atom_site_type_symbol
+_atom_site_symmetry_multiplicity
+_atom_site_Wyckoff_symbol
+_atom_site_fract_x
+_atom_site_fract_y
+_atom_site_fract_z
+_atom_site_B_iso_or_equiv
+_atom_site_occupancy
+S1 S2- 4 c 0.5652(24) 0.25 0.7595(11) . 1.
+S2 S2- 8 d 0.4027(10) 0.4137(9) 0.2667(7) . 1.
+Fe1 Fe2+ 8 d 0.4131(6) 0.4131(3) 0.6372(5) . 1.
+Cu1 Cu2+ 4 c 0.5797(9) 0.25 0.1207(6) . 1.
+loop_
+_atom_site_aniso_label
+_atom_site_aniso_type_symbol
+_atom_site_aniso_B_11
+_atom_site_aniso_B_22
+_atom_site_aniso_B_33
+_atom_site_aniso_B_12
+_atom_site_aniso_B_13
+_atom_site_aniso_B_23
+S1 S2- 0.26(20) 0.83(12) 0.99(10) 0 0 0
+S2 S2- 0.26(20) 0.83(12) 0.99(10) 0 0 0
+Fe1 Fe2+ 0.987(96) 0.56(11) 0.857(81) 0 0 0
+Cu1 Cu2+ 1.32(15) 1.24(17) 1.06(14) 0 0 0
+#End of TTdata_14255-ICSD

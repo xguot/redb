@@ -1,0 +1,88 @@
+
+#(C) 2026 by FIZ Karlsruhe - Leibniz Institute for Information Infrastructure.  All rights reserved.
+data_219526-ICSD
+_database_code_ICSD 219526
+_audit_creation_date 2026-02-01
+_chemical_name_common 'Dilead cobalt hexaoxotellurate'
+_chemical_formula_structural 'Pb2 Co Te O6'
+_chemical_formula_sum 'Co1 O6 Pb2 Te1'
+_chemical_name_structure_type La2NiMnO6
+_exptl_crystal_density_diffrn 8.96
+_diffrn_ambient_pressure 100.
+_citation_title
+
+;
+Pressure tuning of octahedral tilt in the ordered double perovskite
+Pb\(_2\)CoTeO\(_6\)
+;
+loop_
+_citation_id
+_citation_journal_full
+_citation_year
+_citation_journal_volume
+_citation_page_first
+_citation_page_last
+_citation_journal_id_ASTM
+primary 'Journal of Alloys and Compounds' 2019 801 310 317 JALCEU
+loop_
+_citation_author_citation_id
+_citation_author_name
+primary 'Liu, Lei'
+primary 'Ivanov, Sergey'
+primary 'Mathieu, Roland'
+primary 'Weil, Matthias'
+primary 'Li, Xiaodong'
+primary 'Lazor, Peter'
+_cell_length_a 5.67522(23)
+_cell_length_b 5.67522(23)
+_cell_length_c 13.88214(37)
+_cell_angle_alpha 90.
+_cell_angle_beta 90.
+_cell_angle_gamma 120.
+_cell_volume 387.22
+_cell_formula_units_Z 3
+_space_group_name_H-M_alt 'R -3 H'
+_space_group_IT_number 148
+loop_
+_space_group_symop_id
+_space_group_symop_operation_xyz
+1 'x-y, x, -z'
+2 'y, -x+y, -z'
+3 '-x, -y, -z'
+4 '-x+y, -x, z'
+5 '-y, x-y, z'
+6 'x, y, z'
+7 'x-y+2/3, x+1/3, -z+1/3'
+8 'y+2/3, -x+y+1/3, -z+1/3'
+9 '-x+2/3, -y+1/3, -z+1/3'
+10 '-x+y+2/3, -x+1/3, z+1/3'
+11 '-y+2/3, x-y+1/3, z+1/3'
+12 'x+2/3, y+1/3, z+1/3'
+13 'x-y+1/3, x+2/3, -z+2/3'
+14 'y+1/3, -x+y+2/3, -z+2/3'
+15 '-x+1/3, -y+2/3, -z+2/3'
+16 '-x+y+1/3, -x+2/3, z+2/3'
+17 '-y+1/3, x-y+2/3, z+2/3'
+18 'x+1/3, y+2/3, z+2/3'
+loop_
+_atom_type_symbol
+_atom_type_oxidation_number
+Pb2+ 2
+Co2+ 2
+Te6+ 6
+O2- -2
+loop_
+_atom_site_label
+_atom_site_type_symbol
+_atom_site_symmetry_multiplicity
+_atom_site_Wyckoff_symbol
+_atom_site_fract_x
+_atom_site_fract_y
+_atom_site_fract_z
+_atom_site_B_iso_or_equiv
+_atom_site_occupancy
+Pb1 Pb2+ 6 c 0 0 0.25462(73) 0.507(29) 1.
+Co1 Co2+ 3 a 0 0 0 0.357(133) 1.
+Te1 Te6+ 3 b 0 0 0.5 0.243(58) 1.
+O1 O2- 18 f 0.32717(51) 0.13052(29) 0.41636(53) 0.779(46) 1.
+#End of TTdata_219526-ICSD

@@ -1,0 +1,71 @@
+
+#(C) 2026 by FIZ Karlsruhe - Leibniz Institute for Information Infrastructure.  All rights reserved.
+data_6149-ICSD
+_database_code_ICSD 6149
+_audit_creation_date 1980-01-01
+_audit_update_record 2012-02-01
+_chemical_name_common 'Hexapotassium diferrate(III)'
+_chemical_formula_structural 'K6 (Fe2 O6)'
+_chemical_formula_sum 'Fe2 K6 O6'
+_chemical_name_structure_type K6Fe2O6
+_exptl_crystal_density_diffrn 2.9
+_citation_title 'Das erste Oxoferrat(III) mit diskretem Anion: K6 (Fe2 O6)'
+loop_
+_citation_id
+_citation_journal_full
+_citation_year
+_citation_journal_volume
+_citation_page_first
+_citation_page_last
+_citation_journal_id_ASTM
+primary 'Zeitschrift fuer Anorganische und Allgemeine Chemie (1950) (DE)' 1974
+408 151 166 ZAACAB
+loop_
+_citation_author_citation_id
+_citation_author_name
+primary 'Rieck, H.'
+primary 'Hoppe, R.'
+_cell_length_a 7.132
+_cell_length_b 11.155
+_cell_length_c 6.51
+_cell_angle_alpha 90.
+_cell_angle_beta 102.
+_cell_angle_gamma 90.
+_cell_volume 506.6
+_cell_formula_units_Z 2
+_space_group_name_H-M_alt 'C 1 2/m 1'
+_space_group_IT_number 12
+loop_
+_space_group_symop_id
+_space_group_symop_operation_xyz
+1 '-x, y, -z'
+2 '-x, -y, -z'
+3 'x, -y, z'
+4 'x, y, z'
+5 '-x+1/2, y+1/2, -z'
+6 '-x+1/2, -y+1/2, -z'
+7 'x+1/2, -y+1/2, z'
+8 'x+1/2, y+1/2, z'
+loop_
+_atom_type_symbol
+_atom_type_oxidation_number
+K1+ 1
+Fe3+ 3
+O2- -2
+loop_
+_atom_site_label
+_atom_site_type_symbol
+_atom_site_symmetry_multiplicity
+_atom_site_Wyckoff_symbol
+_atom_site_fract_x
+_atom_site_fract_y
+_atom_site_fract_z
+_atom_site_B_iso_or_equiv
+_atom_site_occupancy
+K1 K1+ 4 g 0 0.2621(1) 0 1.67 1.
+K2 K1+ 4 h 0 0.1894(1) 0.5 1.41 1.
+K3 K1+ 4 i 0.3735(1) 0 0.6468(2) 1.69 1.
+Fe1 Fe3+ 4 i 0.1682(1) 0 0.1440(1) 0.77 1.
+O1 O2- 4 i 0.9001(4) 0 0.1628(5) 1.53 1.
+O2 O2- 8 j 0.2921(3) 0.1366(2) 0.2650(3) 1.45 1.
+#End of TTdata_6149-ICSD

@@ -1,0 +1,80 @@
+
+#(C) 2026 by FIZ Karlsruhe - Leibniz Institute for Information Infrastructure.  All rights reserved.
+data_19256-ICSD
+_database_code_ICSD 19256
+_audit_creation_date 2021-08-01
+_chemical_name_common 'Tetranickel diniobate(V) (4/2/9)'
+_chemical_formula_structural 'Ni4 Nb2 O9'
+_chemical_formula_sum 'Nb2 Ni4 O9'
+_chemical_name_structure_type MgNi3Nb2O9
+_exptl_crystal_density_diffrn 5.93
+_citation_title
+
+;
+Lack of linear magnetoelectric effect in ferrimagnetic distorted honeycomb
+Ni$_4$Nb$_2$O$_9$
+;
+loop_
+_citation_id
+_citation_journal_full
+_citation_year
+_citation_journal_volume
+_citation_page_first
+_citation_page_last
+_citation_journal_id_ASTM
+primary 'Journal of Applied Physics (Melville, NY, United States)' 2020 127 1 8
+JAPIAU
+loop_
+_citation_author_citation_id
+_citation_author_name
+primary 'Tailleur, Elodie'
+primary 'Martin, Christine'
+primary 'Damay, Francoise'
+primary 'Fauth, FranÃ§ois'
+primary 'Maignan, Antoine'
+_cell_length_a 8.718(2)
+_cell_length_b 5.074(1)
+_cell_length_c 14.299(2)
+_cell_angle_alpha 90.
+_cell_angle_beta 90.
+_cell_angle_gamma 90.
+_cell_volume 632.52
+_cell_formula_units_Z 4
+_space_group_name_H-M_alt 'P b c n'
+_space_group_IT_number 60
+loop_
+_space_group_symop_id
+_space_group_symop_operation_xyz
+1 'x, -y, z+1/2'
+2 '-x+1/2, y+1/2, z'
+3 'x+1/2, y+1/2, -z+1/2'
+4 '-x, -y, -z'
+5 '-x, y, -z+1/2'
+6 'x+1/2, -y+1/2, -z'
+7 '-x+1/2, -y+1/2, z+1/2'
+8 'x, y, z'
+loop_
+_atom_type_symbol
+_atom_type_oxidation_number
+Ni2+ 2
+Nb5+ 5
+O2- -2
+loop_
+_atom_site_label
+_atom_site_type_symbol
+_atom_site_symmetry_multiplicity
+_atom_site_Wyckoff_symbol
+_atom_site_fract_x
+_atom_site_fract_y
+_atom_site_fract_z
+_atom_site_B_iso_or_equiv
+_atom_site_occupancy
+Ni1 Ni2+ 8 d 0.3352(2) 0.9933(7) 0.5014(1) 0.46(2) 1.
+Ni2 Ni2+ 8 d 0.3365(2) -0.0028(7) 0.6873(1) 0.46(2) 1.
+Nb1 Nb5+ 8 d 0.0280(1) -0.0041(5) 0.8550(1) 0.16(2) 1.
+O1 O2- 4 c 0 0.282(3) 0.75 0.11(6) 1.
+O2 O2- 8 d 0.170(1) 0.169(2) 0.9260(6) 0.11(6) 1.
+O3 O2- 8 d 0.165(1) 0.165(2) 0.5956(6) 0.11(6) 1.
+O4 O2- 8 d 0.147(1) 0.148(2) 0.2521(6) 0.11(6) 1.
+O5 O2- 8 d 0.504(1) 0.167(2) 0.9141(6) 0.11(6) 1.
+#End of TTdata_19256-ICSD

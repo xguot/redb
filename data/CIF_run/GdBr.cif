@@ -1,0 +1,179 @@
+##############################################################################
+#                                                                            #
+# Cu-Gd            # CuGd                                          # 1013014 #
+#                                                                            #
+##############################################################################
+#                                                                            #
+#    Copyright (c) 2007 ASM International & Material Phases Data System.     #
+#                           All rights reserved.                             #
+#    This copy of Pearson's Crystal Data is licensed to:                     #
+#    Iowa State University, Ames Laboratory                                  #
+#                                                                            #
+##############################################################################
+
+data_1013014
+_audit_creation_date                     2024-08-21
+_audit_creation_method
+;
+Pearson's Crystal Data browser
+;
+#_database_code_PCD                      1013014
+
+# Entry summary
+
+_chemical_formula_structural             GdBr
+_chemical_formula_sum                    BrGd
+_chemical_name_mineral                   ?
+_chemical_compound_source                ?
+_chemical_name_structure_type            CsCl,cP2,221
+_chemical_formula_weight                 220.8
+_chemical_melting_point                  1143
+
+# Bibliographic data
+
+_publ_section_title
+;
+Effect of Cu and Zn on the melting and transformation temperatures of Pr and Gd
+;
+_journal_coden_ASTM                      JALCEU
+_journal_year                            2001
+_journal_volume                          317/318
+_journal_page_first                      503
+_journal_page_last                       512
+_journal_language                        English
+loop_
+ _publ_author_name
+ _publ_author_address
+'Ferro R.'
+;
+Genova University
+Dipartimento di Chimica e Chimica Industriale
+Genova
+Italy
+;
+'Cacciamani G.'
+;
+Genova University
+Dipartimento di Chimica e Chimica Industriale
+Genova
+Italy
+;
+'Delfino S.'
+;
+Genova University
+Dipartimento di Chimica e Chimica Industriale
+Genova
+Italy
+;
+'Cardinale A.M.'
+;
+Genova University
+Dipartimento di Chimica e Chimica Industriale
+Genova
+Italy
+;
+'Saccone A.'
+;
+Genova University
+Dipartimento di Chimica e Chimica Industriale
+Genova
+Italy
+;
+
+# Standardized crystallographic data
+
+_cell_length_a                           3.503
+_cell_length_b                           3.503
+_cell_length_c                           3.503
+_cell_angle_alpha                        90
+_cell_angle_beta                         90
+_cell_angle_gamma                        90
+_cell_volume                             43
+_cell_formula_units_Z                    1
+_symmetry_Int_Tables_number              221
+_symmetry_space_group_name_H-M           Pm-3m
+loop_
+ _symmetry_equiv_pos_site_id
+ _symmetry_equiv_pos_as_xyz
+ 1 'x, y, z'
+ 2 '-x, -y, -z'
+ 3 '-x, -y, z'
+ 4 '-x, -z, -y'
+ 5 '-x, -z, y'
+ 6 '-x, y, -z'
+ 7 '-x, y, z'
+ 8 '-x, z, -y'
+ 9 '-x, z, y'
+ 10 '-y, -x, -z'
+ 11 '-y, -x, z'
+ 12 '-y, -z, -x'
+ 13 '-y, -z, x'
+ 14 '-y, x, -z'
+ 15 '-y, x, z'
+ 16 '-y, z, -x'
+ 17 '-y, z, x'
+ 18 '-z, -x, -y'
+ 19 '-z, -x, y'
+ 20 '-z, -y, -x'
+ 21 '-z, -y, x'
+ 22 '-z, x, -y'
+ 23 '-z, x, y'
+ 24 '-z, y, -x'
+ 25 '-z, y, x'
+ 26 'x, -y, -z'
+ 27 'x, -y, z'
+ 28 'x, -z, -y'
+ 29 'x, -z, y'
+ 30 'x, y, -z'
+ 31 'x, z, -y'
+ 32 'x, z, y'
+ 33 'y, -x, -z'
+ 34 'y, -x, z'
+ 35 'y, -z, -x'
+ 36 'y, -z, x'
+ 37 'y, x, -z'
+ 38 'y, x, z'
+ 39 'y, z, -x'
+ 40 'y, z, x'
+ 41 'z, -x, -y'
+ 42 'z, -x, y'
+ 43 'z, -y, -x'
+ 44 'z, -y, x'
+ 45 'z, x, -y'
+ 46 'z, x, y'
+ 47 'z, y, -x'
+ 48 'z, y, x'
+loop_
+ _atom_site_label
+ _atom_site_type_symbol
+ _atom_site_Wyckoff_symbol
+ _atom_site_symmetry_multiplicity
+ _atom_site_fract_x
+ _atom_site_fract_y
+ _atom_site_fract_z
+ _atom_site_occupancy
+ Br Br b 1 0.5 0.5 0.5 1
+ Gd Gd a 1 0 0 0 1
+
+
+_exptl_crystal_colour                    ?
+_exptl_crystal_density_meas              ?
+_cell_measurement_temperature            ?
+_cell_measurement_radiation              'X-rays, Cu Ka, Fe Ka'
+_cell_measurement_reflns_used            ?
+_diffrn_ambient_temperature              ?
+_diffrn_measurement_device               ?
+_diffrn_measurement_device_type          ?
+_diffrn_radiation_type                   ?
+_diffrn_reflns_number                    ?
+_exptl_absorpt_coefficient_mu            ?
+_exptl_absorpt_correction_type           ?
+_computing_structure_solution            ?
+_refine_ls_number_parameters             ?
+_refine_ls_number_reflns                 ?
+_refine_ls_R_factor_all                  ?
+_refine_ls_wR_factor_all                 ?
+_computing_structure_refinement          ?
+
+# End of data set 1013014
+

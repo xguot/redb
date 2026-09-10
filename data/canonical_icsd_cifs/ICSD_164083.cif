@@ -1,0 +1,74 @@
+
+#(C) 2026 by FIZ Karlsruhe - Leibniz Institute for Information Infrastructure.  All rights reserved.
+data_164083-ICSD
+_database_code_ICSD 164083
+_audit_creation_date 2009-08-01
+_chemical_name_common 'Lanthanum ferrate(III)'
+_chemical_formula_structural 'La (Fe O3)'
+_chemical_formula_sum 'Fe1 La1 O3'
+_chemical_name_structure_type GdFeO3
+_exptl_crystal_density_diffrn 6.64
+_citation_title
+
+;
+Chemical synthesis and structural characterization of the substitution
+compound La Fe1-x Cux O3 (x= 0-0.40)
+;
+loop_
+_citation_id
+_citation_journal_full
+_citation_year
+_citation_journal_volume
+_citation_page_first
+_citation_page_last
+_citation_journal_id_ASTM
+primary 'Materials Chemistry and Physics' 2009 116 645 648 MCHPDR
+loop_
+_citation_author_citation_id
+_citation_author_name
+primary 'Caronna, T.'
+primary 'Fontana, F.'
+primary 'Natali Sora, I.'
+primary 'Pelosato, R.'
+_cell_length_a 5.5680(2)
+_cell_length_b 7.8561(3)
+_cell_length_c 5.5537(2)
+_cell_angle_alpha 90.
+_cell_angle_beta 90.
+_cell_angle_gamma 90.
+_cell_volume 242.93
+_cell_formula_units_Z 4
+_space_group_name_H-M_alt 'P n m a'
+_space_group_IT_number 62
+loop_
+_space_group_symop_id
+_space_group_symop_operation_xyz
+1 'x+1/2, y, -z+1/2'
+2 'x, -y+1/2, z'
+3 '-x+1/2, y+1/2, z+1/2'
+4 '-x, -y, -z'
+5 '-x+1/2, -y, z+1/2'
+6 '-x, y+1/2, -z'
+7 'x+1/2, -y+1/2, -z+1/2'
+8 'x, y, z'
+loop_
+_atom_type_symbol
+_atom_type_oxidation_number
+La3+ 3
+Fe3+ 3
+O2- -2
+loop_
+_atom_site_label
+_atom_site_type_symbol
+_atom_site_symmetry_multiplicity
+_atom_site_Wyckoff_symbol
+_atom_site_fract_x
+_atom_site_fract_y
+_atom_site_fract_z
+_atom_site_B_iso_or_equiv
+_atom_site_occupancy
+La1 La3+ 4 c 0.0274(2) 0.25 -0.0045(6) 0.45(2) 1.
+Fe1 Fe3+ 4 b 0 0 0.5 0.33(5) 1.
+O1 O2- 4 c 0.483(2) 0.25 0.075(3) 0.6(2) 1.
+O2 O2- 8 d 0.275(3) 0.035(1) -0.277(3) 0.6(2) 1.
+#End of TTdata_164083-ICSD

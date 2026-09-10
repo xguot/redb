@@ -1,0 +1,97 @@
+
+#(C) 2026 by FIZ Karlsruhe - Leibniz Institute for Information Infrastructure.  All rights reserved.
+data_118942-ICSD
+_database_code_ICSD 118942
+_audit_creation_date 2024-02-01
+_chemical_name_common 'Gadolinium ruthenium aluminide (3/4/12)'
+_chemical_formula_structural 'Gd3 Ru4 Al12'
+_chemical_formula_sum 'Al12 Gd3 Ru4'
+_chemical_name_structure_type Ce3Ru4Al12
+_exptl_crystal_density_diffrn 6.19
+_citation_title
+
+;
+Structure of Gd$_3$Ru$_4$Al$_{12}$, a new member of the EuMg$_{5.2}$ structure
+family with minority-atom clusters
+;
+loop_
+_citation_id
+_citation_journal_full
+_citation_year
+_citation_journal_volume
+_citation_page_first
+_citation_page_last
+_citation_journal_id_ASTM
+primary 'Acta Crystallographica, Section B: Structural Science' 1993 49 474 478
+ASBSDK
+loop_
+_citation_author_citation_id
+_citation_author_name
+primary 'Gladyshevskii, R.E.'
+primary 'Strusievicz, O.R.'
+primary 'Cenzual, K.'
+primary 'ParthÃ©, E.'
+_cell_length_a 8.8142(6)
+_cell_length_b 8.8142(6)
+_cell_length_c 9.5692(9)
+_cell_angle_alpha 90
+_cell_angle_beta 90
+_cell_angle_gamma 120
+_cell_volume 643.83
+_cell_formula_units_Z 2
+_space_group_name_H-M_alt 'P 63/m m c'
+_space_group_IT_number 194
+loop_
+_space_group_symop_id
+_space_group_symop_operation_xyz
+1 'x, x-y, -z+1/2'
+2 '-x+y, y, -z+1/2'
+3 '-y, -x, -z+1/2'
+4 '-x+y, -x, -z+1/2'
+5 '-y, x-y, -z+1/2'
+6 'x, y, -z+1/2'
+7 '-x, -x+y, z+1/2'
+8 'x-y, -y, z+1/2'
+9 'y, x, z+1/2'
+10 'x-y, x, z+1/2'
+11 'y, -x+y, z+1/2'
+12 '-x, -y, z+1/2'
+13 '-x, -x+y, -z'
+14 'x-y, -y, -z'
+15 'y, x, -z'
+16 'x-y, x, -z'
+17 'y, -x+y, -z'
+18 '-x, -y, -z'
+19 'x, x-y, z'
+20 '-x+y, y, z'
+21 '-y, -x, z'
+22 '-x+y, -x, z'
+23 '-y, x-y, z'
+24 'x, y, z'
+loop_
+_atom_type_symbol
+_atom_type_oxidation_number
+Al0+ 0
+Gd0+ 0
+Al0+ 0
+Ru0+ 0
+Al0+ 0
+Ru0+ 0
+loop_
+_atom_site_label
+_atom_site_type_symbol
+_atom_site_symmetry_multiplicity
+_atom_site_Wyckoff_symbol
+_atom_site_fract_x
+_atom_site_fract_y
+_atom_site_fract_z
+_atom_site_U_iso_or_equiv
+_atom_site_occupancy
+Al1 Al0+ 12 k 0.1622(2) 0.3244 0.5762(3) 0.0093(9) 1.
+Gd1 Gd0+ 6 h 0.19285(5) 0.3857 0.25 0.0078(2) 1.
+Al2 Al0+ 6 h 0.5637(3) 1.1274 0.25 0.0080(10) 1.
+Ru1 Ru0+ 6 g 0.5 0. 0. 0.0068(3) 1.
+Al3 Al0+ 4 f 0.3333 0.6667 0.0116(5) 0.0080(10) 1.
+Al4 Al0+ 2 b 0. 0. 0.25 0.007(2) 1.
+Ru2 Ru0+ 2 a 0. 0. 0. 0.0064(5) 1.
+#End of TTdata_118942-ICSD

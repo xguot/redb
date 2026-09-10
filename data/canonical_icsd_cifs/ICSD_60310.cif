@@ -1,0 +1,73 @@
+
+#(C) 2026 by FIZ Karlsruhe - Leibniz Institute for Information Infrastructure.  All rights reserved.
+data_60310-ICSD
+_database_code_ICSD 60310
+_audit_creation_date 2023-08-01
+_chemical_name_common 'Rhenium dioxide'
+_chemical_formula_structural 'Re O2'
+_chemical_formula_sum 'O2 Re1'
+_chemical_name_structure_type Î±âˆ’PbO2
+_exptl_crystal_density_diffrn 11.62
+_diffrn_ambient_temperature 538.
+_citation_title
+
+;
+1â€‰:â€‰1 Ca\(^{2+}\):Cu\(^{2+}\) A-site order in a ferrimagnetic double double
+perovskite
+;
+loop_
+_citation_id
+_citation_journal_full
+_citation_year
+_citation_journal_volume
+_citation_page_first
+_citation_page_last
+_citation_journal_id_ASTM
+primary 'Angewandte Chemie, International Edition' 2022 61 1 5 ACIEF5
+loop_
+_citation_author_citation_id
+_citation_author_name
+primary 'Solanaâ€�Madruga, Elena'
+primary 'Kearins, Padraig S.'
+primary 'Ritter, Clemens'
+primary 'ArÃ©valoâ€�LÃ³pez, Ã�ngel M.'
+primary 'Attfield, J. Paul'
+_cell_length_a 4.79592
+_cell_length_b 5.63717
+_cell_length_c 4.61309
+_cell_angle_alpha 90.
+_cell_angle_beta 90.
+_cell_angle_gamma 90.
+_cell_volume 124.71
+_cell_formula_units_Z 4
+_space_group_name_H-M_alt 'P b c n'
+_space_group_IT_number 60
+loop_
+_space_group_symop_id
+_space_group_symop_operation_xyz
+1 'x, -y, z+1/2'
+2 '-x+1/2, y+1/2, z'
+3 'x+1/2, y+1/2, -z+1/2'
+4 '-x, -y, -z'
+5 '-x, y, -z+1/2'
+6 'x+1/2, -y+1/2, -z'
+7 '-x+1/2, -y+1/2, z+1/2'
+8 'x, y, z'
+loop_
+_atom_type_symbol
+_atom_type_oxidation_number
+Re4+ 4
+O2- -2
+loop_
+_atom_site_label
+_atom_site_type_symbol
+_atom_site_symmetry_multiplicity
+_atom_site_Wyckoff_symbol
+_atom_site_fract_x
+_atom_site_fract_y
+_atom_site_fract_z
+_atom_site_U_iso_or_equiv
+_atom_site_occupancy
+Re1 Re4+ 4 c 0. 0.1176 0.25 0.00982 1.
+O1 O2- 8 d 0.25 0.37517 0.125 0.01308 1.
+#End of TTdata_60310-ICSD

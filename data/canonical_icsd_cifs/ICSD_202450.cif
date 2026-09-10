@@ -1,0 +1,81 @@
+
+#(C) 2026 by FIZ Karlsruhe - Leibniz Institute for Information Infrastructure.  All rights reserved.
+data_202450-ICSD
+_database_code_ICSD 202450
+_audit_creation_date 1988-05-17
+_audit_update_record 1992-08-19
+_chemical_name_common 'Molybdenum(III) silicophosphate'
+_chemical_formula_structural 'Mo (P3 Si O11)'
+_chemical_formula_sum 'Mo1 O11 P3 Si1'
+_exptl_crystal_density_diffrn 3.19
+_citation_title 'Mo P3 Si O11: A silicophosphate of molybdenum(III)'
+loop_
+_citation_id
+_citation_journal_full
+_citation_year
+_citation_journal_volume
+_citation_page_first
+_citation_page_last
+_citation_journal_id_ASTM
+primary 'Journal of Solid State Chemistry' 1987 71 283 290 JSSCBI
+loop_
+_citation_author_citation_id
+_citation_author_name
+primary 'Leclaire, A.'
+primary 'Raveau, B.'
+_cell_length_a 14.584(2)
+_cell_length_b 8.416(1)
+_cell_length_c 14.180(1)
+_cell_angle_alpha 90.
+_cell_angle_beta 110.05(6)
+_cell_angle_gamma 90.
+_cell_volume 1634.96
+_cell_formula_units_Z 8
+_space_group_name_H-M_alt 'C 1 2/c 1'
+_space_group_IT_number 15
+loop_
+_space_group_symop_id
+_space_group_symop_operation_xyz
+1 'x, -y, z+1/2'
+2 '-x, -y, -z'
+3 '-x, y, -z+1/2'
+4 'x, y, z'
+5 'x+1/2, -y+1/2, z+1/2'
+6 '-x+1/2, -y+1/2, -z'
+7 '-x+1/2, y+1/2, -z+1/2'
+8 'x+1/2, y+1/2, z'
+loop_
+_atom_type_symbol
+_atom_type_oxidation_number
+Mo3+ 3
+P5+ 5
+Si4+ 4
+O2- -2
+loop_
+_atom_site_label
+_atom_site_type_symbol
+_atom_site_symmetry_multiplicity
+_atom_site_Wyckoff_symbol
+_atom_site_fract_x
+_atom_site_fract_y
+_atom_site_fract_z
+_atom_site_B_iso_or_equiv
+_atom_site_occupancy
+Mo1 Mo3+ 8 f 0.09088(1) 0.25000(3) 0.02267(1) 0.39(1) 1.
+P1 P5+ 8 f -0.03788(4) 0.04756(7) 0.14195(5) 0.47(1) 1.
+P2 P5+ 8 f 0.31616(4) 0.09844(7) 0.14196(4) 0.49(1) 1.
+P3 P5+ 8 f 0.38628(4) 0.10398(7) 0.35802(4) 0.47(1) 1.
+Si1 Si4+ 8 f 0.21046(4) 0.25007(2) 0.38147(4) 0.47(1) 1.
+O1 O2- 8 f 0.23377(14) 0.21326(25) 0.11828(16) 0.87(3) 1.
+O2 O2- 8 f 0.08549(15) 0.43527(24) 0.11821(16) 0.85(4) 1.
+O3 O2- 8 f 0.04877(14) 0.10172(26) 0.11823(16) 0.85(4) 1.
+O4 O2- 8 f 0.12876(16) 0.41264(27) -0.07075(16) 0.90(4) 1.
+O5 O2- 8 f 0.10645(15) 0.06507(26) -0.07045(16) 0.89(4) 1.
+O6 O2- 8 f -0.05580(13) 0.27268(23) -0.07059(15) 0.86(4) 1.
+O7 O2- 8 f -0.09733(13) 0.19396(24) 0.15953(15) 0.79(3) 1.
+O8 O2- 4 e 0 -0.03410(31) 0.25 0.68(5) 1.
+O9 O2- 4 d 0.25 0.25 0.5 1.13(5) 1.
+O10 O2- 8 f 0.21861(14) 0.42708(21) 0.34057(15) 0.74(3) 1.
+O11 O2- 8 f 0.27458(13) 0.12886(23) 0.34066(15) 0.73(3) 1.
+O12 O2- 8 f 0.39187(13) 0.14213(24) 0.25005(14) 0.70(3) 1.
+#End of TTdata_202450-ICSD

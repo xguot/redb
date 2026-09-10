@@ -1,0 +1,93 @@
+
+#(C) 2026 by FIZ Karlsruhe - Leibniz Institute for Information Infrastructure.  All rights reserved.
+data_6010-ICSD
+_database_code_ICSD 6010
+_audit_creation_date 1980-01-01
+_audit_update_record 2010-08-01
+_chemical_name_common Nonacarbonyldiiron
+_chemical_formula_structural 'Fe2 (C O)9'
+_chemical_formula_sum 'C9 Fe2 O9'
+_chemical_name_structure_type Fe2(CO)9
+_exptl_crystal_density_diffrn 2.09
+_citation_title
+
+;
+Accurate determination of a classic structure in the metal carbonyl field.
+Nonacarbonyldiiron
+;
+loop_
+_citation_id
+_citation_journal_full
+_citation_year
+_citation_journal_volume
+_citation_page_first
+_citation_page_last
+_citation_journal_id_ASTM
+primary
+'Journal of the Chemical Society, Dalton Transactions: Inorganic Chemistry ' 1974 1974 800 802 JCDTBI
+loop_
+_citation_author_citation_id
+_citation_author_name
+primary 'Cotton, F.A.'
+primary 'Troup, J.M.'
+_cell_length_a 6.436(1)
+_cell_length_b 6.436(1)
+_cell_length_c 16.123(2)
+_cell_angle_alpha 90.
+_cell_angle_beta 90.
+_cell_angle_gamma 120.
+_cell_volume 578.37
+_cell_formula_units_Z 2
+_space_group_name_H-M_alt 'P 63/m'
+_space_group_IT_number 176
+loop_
+_space_group_symop_id
+_space_group_symop_operation_xyz
+1 '-x+y, -x, -z+1/2'
+2 '-y, x-y, -z+1/2'
+3 'x, y, -z+1/2'
+4 'x-y, x, -z'
+5 'y, -x+y, -z'
+6 '-x, -y, -z'
+7 'x-y, x, z+1/2'
+8 'y, -x+y, z+1/2'
+9 '-x, -y, z+1/2'
+10 '-x+y, -x, z'
+11 '-y, x-y, z'
+12 'x, y, z'
+loop_
+_atom_type_symbol
+_atom_type_oxidation_number
+Fe0+ 0
+O2- -2
+C2+ 2
+loop_
+_atom_site_label
+_atom_site_type_symbol
+_atom_site_symmetry_multiplicity
+_atom_site_Wyckoff_symbol
+_atom_site_fract_x
+_atom_site_fract_y
+_atom_site_fract_z
+_atom_site_B_iso_or_equiv
+_atom_site_occupancy
+Fe1 Fe0+ 4 f 0.33333 0.66667 0.17175(3) . 1.
+O1 O2- 6 h 0.3310(7) 0.0895(5) 0.25 . 1.
+O2 O2- 12 i 0.3441(5) 0.2817(5) 0.0747(1) . 1.
+C1 C2+ 6 h 0.3320(8) 0.9098(7) 0.25 . 1.
+C2 C2+ 12 i 0.3380(6) 0.4243(5) 0.1133(2) . 1.
+loop_
+_atom_site_aniso_label
+_atom_site_aniso_type_symbol
+_atom_site_aniso_beta_11
+_atom_site_aniso_beta_22
+_atom_site_aniso_beta_33
+_atom_site_aniso_beta_12
+_atom_site_aniso_beta_13
+_atom_site_aniso_beta_23
+Fe1 Fe0+ 0.0188(2) 0.0188(2) 0.0016(1) 0.0094(1) 0 0
+O1 O2- 0.039(1) 0.019(1) 0.003(1) 0.019(1) 0 0
+O2 O2- 0.050(1) 0.034(1) 0.003(1) 0.028(1) -0.001(1) -0.002(1)
+C1 C2+ 0.019(1) 0.017(1) 0.003(1) 0.009(1) 0 0
+C2 C2+ 0.024(1) 0.024(1) 0.002(1) 0.012(1) 0.000(1) 0.000(1)
+#End of TTdata_6010-ICSD

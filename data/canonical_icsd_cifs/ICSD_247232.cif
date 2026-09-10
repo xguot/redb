@@ -1,0 +1,80 @@
+
+#(C) 2026 by FIZ Karlsruhe - Leibniz Institute for Information Infrastructure.  All rights reserved.
+data_247232-ICSD
+_database_code_ICSD 247232
+_audit_creation_date 2010-08-01
+_chemical_name_common 'Lanthanum strontium cobaltate(III,IV) (0.8/0.2/1)'
+_chemical_formula_structural '(La0.8 Sr0.2) Co O3'
+_chemical_formula_sum 'Co1 La0.8 O3 Sr0.2'
+_chemical_name_structure_type Sr2CoRuO6
+_exptl_crystal_density_diffrn 6.98
+_diffrn_ambient_temperature 293.
+_citation_title
+
+;
+Correlation between the structural distortions and thermoelectric
+characteristics in La(1-x) A(x) Co O3 (A = Ca and Sr)
+;
+loop_
+_citation_id
+_citation_journal_full
+_citation_year
+_citation_journal_volume
+_citation_page_first
+_citation_page_last
+_citation_journal_id_ASTM
+primary 'Inorganic Chemistry' 2010 49 3216 3223 INOCAJ
+loop_
+_citation_author_citation_id
+_citation_author_name
+primary 'Wang Yang'
+primary 'Sui Yu'
+primary 'Ren Peng'
+primary 'Wang Lan'
+primary 'Wang Xianjie'
+primary 'Su Wenhui'
+primary 'Fan Hong Jin'
+_cell_length_a 5.3881(3)
+_cell_length_b 5.4365(4)
+_cell_length_c 7.6543(5)
+_cell_angle_alpha 90
+_cell_angle_beta 90.6715(8)
+_cell_angle_gamma 90
+_cell_volume 224.2
+_cell_formula_units_Z 4
+_space_group_name_H-M_alt 'I 1 2/a 1'
+_space_group_IT_number 15
+loop_
+_space_group_symop_id
+_space_group_symop_operation_xyz
+1 'x+1/2, -y, z'
+2 '-x, -y, -z'
+3 '-x+1/2, y, -z'
+4 'x, y, z'
+5 'x, -y+1/2, z+1/2'
+6 '-x+1/2, -y+1/2, -z+1/2'
+7 '-x, y+1/2, -z+1/2'
+8 'x+1/2, y+1/2, z+1/2'
+loop_
+_atom_type_symbol
+_atom_type_oxidation_number
+La3+ 3
+Sr2+ 2
+Co3+ 3.2
+O2- -2
+loop_
+_atom_site_label
+_atom_site_type_symbol
+_atom_site_symmetry_multiplicity
+_atom_site_Wyckoff_symbol
+_atom_site_fract_x
+_atom_site_fract_y
+_atom_site_fract_z
+_atom_site_B_iso_or_equiv
+_atom_site_occupancy
+La1 La3+ 4 e 0.25 0.24993(12) 0 0.16(2) 0.8
+Sr1 Sr2+ 4 e 0.25 0.24993(12) 0 0.16(2) 0.2
+Co1 Co3+ 4 c 0.75 0.25 0.25 0.40(4) 1.
+O1 O2- 4 e 0.25 -0.28365(18) 0 0.56(4) 1.
+O2 O2- 8 f 0.02036(15) 0.03766(12) 0.23011(17) 0.63(4) 1.
+#End of TTdata_247232-ICSD

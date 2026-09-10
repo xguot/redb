@@ -1,0 +1,73 @@
+
+#(C) 2026 by FIZ Karlsruhe - Leibniz Institute for Information Infrastructure.  All rights reserved.
+data_56842-ICSD
+_database_code_ICSD 56842
+_audit_creation_date 2003-04-01
+_audit_update_record 2010-02-01
+_chemical_name_common 'Bismuth manganate(III)'
+_chemical_formula_structural 'Bi (Mn O3)'
+_chemical_formula_sum 'Bi1 Mn1 O3'
+_chemical_name_structure_type ScBiO3
+_exptl_crystal_density_diffrn 8.41
+_citation_title 'Structure determination of ferromagnetic perovskite Bi Mn O3'
+loop_
+_citation_id
+_citation_journal_full
+_citation_year
+_citation_journal_volume
+_citation_page_first
+_citation_page_last
+_citation_journal_id_ASTM
+primary 'Journal of Solid State Chemistry' 1999 145 639 642 JSSCBI
+loop_
+_citation_author_citation_id
+_citation_author_name
+primary 'Atou, T.'
+primary 'Chiba, H.'
+primary 'Ohoyama, K.'
+primary 'Yamaguchi, Y.'
+primary 'Syono, Y.'
+_cell_length_a 9.5323(6)
+_cell_length_b 5.6064(3)
+_cell_length_c 9.8536(7)
+_cell_angle_alpha 90.
+_cell_angle_beta 110.667(5)
+_cell_angle_gamma 90.
+_cell_volume 492.71
+_cell_formula_units_Z 8
+_space_group_name_H-M_alt 'C 1 2/c 1'
+_space_group_IT_number 15
+loop_
+_space_group_symop_id
+_space_group_symop_operation_xyz
+1 'x, -y, z+1/2'
+2 '-x, -y, -z'
+3 '-x, y, -z+1/2'
+4 'x, y, z'
+5 'x+1/2, -y+1/2, z+1/2'
+6 '-x+1/2, -y+1/2, -z'
+7 '-x+1/2, y+1/2, -z+1/2'
+8 'x+1/2, y+1/2, z'
+loop_
+_atom_type_symbol
+_atom_type_oxidation_number
+O2- -2
+Bi3+ 3
+Mn3+ 3
+loop_
+_atom_site_label
+_atom_site_type_symbol
+_atom_site_symmetry_multiplicity
+_atom_site_Wyckoff_symbol
+_atom_site_fract_x
+_atom_site_fract_y
+_atom_site_fract_z
+_atom_site_B_iso_or_equiv
+_atom_site_occupancy
+O1 O2- 8 f 0.100(2) 0.173(5) 0.583(1) 0.65 1.
+O2 O2- 8 f 0.147(2) 0.574(4) 0.368(2) 1.35 1.
+O3 O2- 8 f 0.356(2) 0.544(5) 0.165(2) 0.8 1.
+Bi1 Bi3+ 8 f 0.138(1) 0.218(4) 0.129(1) 0.6 1.
+Mn1 Mn3+ 4 e 0 0.202 0.75 0.35 1.
+Mn2 Mn3+ 4 d 0.25 0.25 0.5 0.2 1.
+#End of TTdata_56842-ICSD

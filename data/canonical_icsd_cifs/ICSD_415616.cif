@@ -1,0 +1,105 @@
+
+#(C) 2026 by FIZ Karlsruhe - Leibniz Institute for Information Infrastructure.  All rights reserved.
+data_415616-ICSD
+_database_code_ICSD 415616
+_audit_creation_date 2007-04-01
+_chemical_name_common 'Triiron germanium ditelluride'
+_chemical_formula_structural 'Fe3 Ge Te2'
+_chemical_formula_sum 'Fe3 Ge1 Te2'
+_chemical_name_structure_type Fe3GeTe2
+_exptl_crystal_density_diffrn 7.3
+_citation_title
+
+;
+Fe3 Ge Te2 and Ni3 Ge Te2: Two new layered transition-metal  compounds.
+Crystal structures, HRTEM investigations, and magnetic and electrical
+properties
+;
+loop_
+_citation_id
+_citation_journal_full
+_citation_year
+_citation_journal_volume
+_citation_page_first
+_citation_page_last
+_citation_journal_id_ASTM
+primary 'European Journal of Inorganic Chemistry' 2006 2006 1561 1567 EJICFO
+loop_
+_citation_author_citation_id
+_citation_author_name
+primary 'Deiseroth, H.J.'
+primary 'Aleksandrov, K.'
+primary 'Reiner, C.'
+primary 'Kienle, L.'
+primary 'Kremer, R.K.'
+_cell_length_a 3.9910(10)
+_cell_length_b 3.9910(10)
+_cell_length_c 16.336(3)
+_cell_angle_alpha 90.
+_cell_angle_beta 90.
+_cell_angle_gamma 120.
+_cell_volume 225.34
+_cell_formula_units_Z 2
+_space_group_name_H-M_alt 'P 63/m m c'
+_space_group_IT_number 194
+loop_
+_space_group_symop_id
+_space_group_symop_operation_xyz
+1 'x, x-y, -z+1/2'
+2 '-x+y, y, -z+1/2'
+3 '-y, -x, -z+1/2'
+4 '-x+y, -x, -z+1/2'
+5 '-y, x-y, -z+1/2'
+6 'x, y, -z+1/2'
+7 '-x, -x+y, z+1/2'
+8 'x-y, -y, z+1/2'
+9 'y, x, z+1/2'
+10 'x-y, x, z+1/2'
+11 'y, -x+y, z+1/2'
+12 '-x, -y, z+1/2'
+13 '-x, -x+y, -z'
+14 'x-y, -y, -z'
+15 'y, x, -z'
+16 'x-y, x, -z'
+17 'y, -x+y, -z'
+18 '-x, -y, -z'
+19 'x, x-y, z'
+20 '-x+y, y, z'
+21 '-y, -x, z'
+22 '-x+y, -x, z'
+23 '-y, x-y, z'
+24 'x, y, z'
+loop_
+_atom_type_symbol
+_atom_type_oxidation_number
+Te0+ 0
+Ge0+ 0
+Fe0+ 0
+loop_
+_atom_site_label
+_atom_site_type_symbol
+_atom_site_symmetry_multiplicity
+_atom_site_Wyckoff_symbol
+_atom_site_fract_x
+_atom_site_fract_y
+_atom_site_fract_z
+_atom_site_U_iso_or_equiv
+_atom_site_occupancy
+Te1 Te0+ 4 f 0.6667 0.3333 0.59018(6) 0.0096(7) 1
+Ge1 Ge0+ 2 d 1.3333 -0.3333 0.75 0.0210(14) 0.989(18)
+Fe1 Fe0+ 4 e 1. 0. 0.67183(13) 0.0086(10) 0.997(14)
+Fe2 Fe0+ 2 c 0.6667 0.3333 0.75 0.0077(16) 0.83(2)
+loop_
+_atom_site_aniso_label
+_atom_site_aniso_type_symbol
+_atom_site_aniso_U_11
+_atom_site_aniso_U_22
+_atom_site_aniso_U_33
+_atom_site_aniso_U_12
+_atom_site_aniso_U_13
+_atom_site_aniso_U_23
+Te1 Te0+ 0.0105(7) 0.0105(7) 0.0078(8) 0.0052(4) 0. 0.
+Ge1 Ge0+ 0.0248(17) 0.0248(17) 0.0132(17) 0.0124(8) 0. 0.
+Fe1 Fe0+ 0.0087(12) 0.0087(12) 0.0084(15) 0.0044(6) 0. 0.
+Fe2 Fe0+ 0.0082(19) 0.0082(19) 0.007(2) 0.0041(9) 0. 0.
+#End of TTdata_415616-ICSD

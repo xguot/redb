@@ -1,0 +1,66 @@
+
+#(C) 2026 by FIZ Karlsruhe - Leibniz Institute for Information Infrastructure.  All rights reserved.
+data_151412-ICSD
+_database_code_ICSD 151412
+_audit_creation_date 2006-10-01
+_audit_update_record 2008-02-01
+_chemical_name_common 'Rhenium(IV) oxide - alpha'
+_chemical_formula_structural 'Re O2'
+_chemical_formula_sum 'O2 Re1'
+_exptl_crystal_density_diffrn 11.2
+_citation_title
+'Refinement of monoclinic Re O2 structure from XRD by Rietveld method'
+loop_
+_citation_id
+_citation_journal_full
+_citation_year
+_citation_journal_volume
+_citation_page_first
+_citation_page_last
+_citation_journal_id_ASTM
+primary 'Brazilian Journal of Physics' 2004 34 1208 1210 BJPHE6
+loop_
+_citation_author_citation_id
+_citation_author_name
+primary 'Correa, H.P.S.'
+primary 'Cavalcante, I.P.'
+primary 'Martinez, L.G.'
+primary 'Orlando, C.G.P.'
+primary 'Orlando, M.T.D.'
+_cell_length_a 5.615(3)
+_cell_length_b 4.782(2)
+_cell_length_c 5.574(2)
+_cell_angle_alpha 90.
+_cell_angle_beta 120.13(1)
+_cell_angle_gamma 90.
+_cell_volume 129.45
+_cell_formula_units_Z 4
+_space_group_name_H-M_alt 'P 1 21/c 1'
+_space_group_IT_number 14
+loop_
+_space_group_symop_id
+_space_group_symop_operation_xyz
+1 'x, -y+1/2, z+1/2'
+2 '-x, -y, -z'
+3 '-x, y+1/2, -z+1/2'
+4 'x, y, z'
+loop_
+_atom_type_symbol
+_atom_type_oxidation_number
+Re4+ 4
+O2- -2
+loop_
+_atom_site_label
+_atom_site_type_symbol
+_atom_site_symmetry_multiplicity
+_atom_site_Wyckoff_symbol
+_atom_site_fract_x
+_atom_site_fract_y
+_atom_site_fract_z
+_atom_site_B_iso_or_equiv
+_atom_site_occupancy
+Re1 Re4+ 2 a 0 0 0 . 1.
+Re2 Re4+ 4 e 0.467(1) 0 0 . 0.5
+O1 O2- 4 e 0.346(3) 0.248(2) 0.192(2) . 1.
+O2 O2- 4 e 0.133(1) 0.754(3) 0.302(2) . 1.
+#End of TTdata_151412-ICSD

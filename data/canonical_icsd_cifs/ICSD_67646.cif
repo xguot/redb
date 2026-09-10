@@ -1,0 +1,75 @@
+
+#(C) 2026 by FIZ Karlsruhe - Leibniz Institute for Information Infrastructure.  All rights reserved.
+data_67646-ICSD
+_database_code_ICSD 67646
+_audit_creation_date 1994-01-19
+_audit_update_record 2012-02-01
+_chemical_name_common 'Potassium tetrafluoromanganate(III)'
+_chemical_formula_structural 'K (Mn F4)'
+_chemical_formula_sum 'F4 K1 Mn1'
+_chemical_name_structure_type KMnF4
+_exptl_crystal_density_diffrn 3.31
+_diffrn_ambient_temperature 290.
+_citation_title
+
+;
+Neutron powder diffraction experiments on A Mn F4 (A= K, Rb): nuclear and
+magnetic structures
+;
+loop_
+_citation_id
+_citation_journal_full
+_citation_year
+_citation_journal_volume
+_citation_page_first
+_citation_page_last
+_citation_journal_id_ASTM
+primary 'Physica B: Condensed Matter (Amsterdam, Netherlands)' 1992 180 125 127
+PHYBE3
+loop_
+_citation_author_citation_id
+_citation_author_name
+primary 'Moron, M.C.'
+primary 'Palacio, F.'
+primary 'Rodriguez Carvajal, J.'
+_cell_length_a 7.7063(4)
+_cell_length_b 7.6568(3)
+_cell_length_c 5.7889(2)
+_cell_angle_alpha 90.
+_cell_angle_beta 90.434(3)
+_cell_angle_gamma 90.
+_cell_volume 341.57
+_cell_formula_units_Z 4
+_space_group_name_H-M_alt 'P 1 21/a 1'
+_space_group_IT_number 14
+loop_
+_space_group_symop_id
+_space_group_symop_operation_xyz
+1 'x+1/2, -y+1/2, z'
+2 '-x, -y, -z'
+3 '-x+1/2, y+1/2, -z'
+4 'x, y, z'
+loop_
+_atom_type_symbol
+_atom_type_oxidation_number
+Mn3+ 3
+F1- -1
+K1+ 1
+loop_
+_atom_site_label
+_atom_site_type_symbol
+_atom_site_symmetry_multiplicity
+_atom_site_Wyckoff_symbol
+_atom_site_fract_x
+_atom_site_fract_y
+_atom_site_fract_z
+_atom_site_B_iso_or_equiv
+_atom_site_occupancy
+Mn1 Mn3+ 2 a 0 0 0 1.1(1) 1.
+Mn2 Mn3+ 2 c 0.5 0 0 1.3(1) 1.
+F1 F1- 4 e 0.0033(6) 0.2359(6) 0.1150(6) 2.10(6) 1.
+F2 F1- 4 e -0.2630(5) -0.0193(3) 0.0952(6) 2.24(6) 1.
+F3 F1- 4 e 0.0554(4) -0.0761(5) 0.2884(6) 1.49(6) 1.
+F4 F1- 4 e -0.0638(4) 0.5611(5) 0.2883(7) 1.99(7) 1.
+K1 K1+ 4 e 0.7458(9) 0.3023(5) 0.4885(7) 1.98(8) 1.
+#End of TTdata_67646-ICSD

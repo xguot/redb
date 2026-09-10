@@ -1,0 +1,76 @@
+
+#(C) 2026 by FIZ Karlsruhe - Leibniz Institute for Information Infrastructure.  All rights reserved.
+data_222576-ICSD
+_database_code_ICSD 222576
+_audit_creation_date 2026-02-01
+_chemical_name_common 'Trisodium dinickel hexaoxoantimonate'
+_chemical_formula_structural 'Na3 Ni2 Sb O6'
+_chemical_formula_sum 'Na3 Ni2 O6 Sb1'
+_chemical_name_structure_type Li5ReO6
+_exptl_crystal_density_diffrn 5.15
+_citation_title
+
+;
+A honeycomb-layered oxide cathode for sodium-ion batteries with suppressed
+P3â€“O1 phase transition
+;
+loop_
+_citation_id
+_citation_journal_full
+_citation_year
+_citation_journal_volume
+_citation_page_first
+_citation_page_last
+_citation_journal_id_ASTM
+primary 'Advanced Energy Materials' 2017 7 1 7 ADEMBC
+loop_
+_citation_author_citation_id
+_citation_author_name
+primary 'You, Ya'
+primary 'Kim, Sang Ok'
+primary 'Manthiram, Arumugam'
+_cell_length_a 5.30232
+_cell_length_b 9.18028
+_cell_length_c 5.63753
+_cell_angle_alpha 90.
+_cell_angle_beta 108.4
+_cell_angle_gamma 90.
+_cell_volume 260.39
+_cell_formula_units_Z 2
+_space_group_name_H-M_alt 'C 1 2/m 1'
+_space_group_IT_number 12
+loop_
+_space_group_symop_id
+_space_group_symop_operation_xyz
+1 '-x, y, -z'
+2 '-x, -y, -z'
+3 'x, -y, z'
+4 'x, y, z'
+5 '-x+1/2, y+1/2, -z'
+6 '-x+1/2, -y+1/2, -z'
+7 'x+1/2, -y+1/2, z'
+8 'x+1/2, y+1/2, z'
+loop_
+_atom_type_symbol
+_atom_type_oxidation_number
+Ni2+ 2
+Sb5+ 5
+Na1+ 1
+O2- -2
+loop_
+_atom_site_label
+_atom_site_type_symbol
+_atom_site_symmetry_multiplicity
+_atom_site_Wyckoff_symbol
+_atom_site_fract_x
+_atom_site_fract_y
+_atom_site_fract_z
+_atom_site_B_iso_or_equiv
+_atom_site_occupancy
+Ni1 Ni2+ 4 g 0 0.67253 0 . 1.084
+Sb1 Sb5+ 2 a 0 0 0 . 1
+Na1 Na1+ 2 d 0 0.5 0.5 . 1.112
+Na2 Na1+ 4 h 0.5 0.35585 0.5 . 0.882
+O1 O2- 8 j 0.25648 0.34458 0.80521 . 0.879
+O2 O2- 4 i 0.23578 0.5 0.22234 . 1.082
+#End of TTdata_222576-ICSD

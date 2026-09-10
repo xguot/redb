@@ -1,0 +1,87 @@
+
+#(C) 2026 by FIZ Karlsruhe - Leibniz Institute for Information Infrastructure.  All rights reserved.
+data_633984-ICSD
+_database_code_ICSD 633984
+_audit_creation_date 2010-02-01
+_audit_update_record 2019-08-01
+_chemical_name_common 'Thulium iron (2/17)'
+_chemical_formula_structural 'Tm2 Fe17'
+_chemical_formula_sum 'Fe17 Tm2'
+_chemical_name_structure_type Th2Ni17
+_exptl_crystal_density_diffrn 8.43
+_citation_title 'Crystal growth and structure of Ho2Fe17 and Ho2Co17'
+_publ_section_comment 'Cell and Type only determined'
+loop_
+_citation_id
+_citation_journal_full
+_citation_year
+_citation_journal_volume
+_citation_page_first
+_citation_page_last
+_citation_journal_id_ASTM
+primary 'Acta Chemica Scandinavica, Series A: Physical and Inorganic Chemistry'
+1980 34 455 459 ACAPCT
+loop_
+_citation_author_citation_id
+_citation_author_name
+primary 'Christensen, A. Noerlund'
+primary 'Hazell, R.G.'
+_cell_length_a 8.412(2)
+_cell_length_b 8.412(2)
+_cell_length_c 8.278(2)
+_cell_angle_alpha 90.
+_cell_angle_beta 90.
+_cell_angle_gamma 120.
+_cell_volume 507.29
+_cell_formula_units_Z 2
+_space_group_name_H-M_alt 'P 63/m m c'
+_space_group_IT_number 194
+loop_
+_space_group_symop_id
+_space_group_symop_operation_xyz
+1 'x, x-y, -z+1/2'
+2 '-x+y, y, -z+1/2'
+3 '-y, -x, -z+1/2'
+4 '-x+y, -x, -z+1/2'
+5 '-y, x-y, -z+1/2'
+6 'x, y, -z+1/2'
+7 '-x, -x+y, z+1/2'
+8 'x-y, -y, z+1/2'
+9 'y, x, z+1/2'
+10 'x-y, x, z+1/2'
+11 'y, -x+y, z+1/2'
+12 '-x, -y, z+1/2'
+13 '-x, -x+y, -z'
+14 'x-y, -y, -z'
+15 'y, x, -z'
+16 'x-y, x, -z'
+17 'y, -x+y, -z'
+18 '-x, -y, -z'
+19 'x, x-y, z'
+20 '-x+y, y, z'
+21 '-y, -x, z'
+22 '-x+y, -x, z'
+23 '-y, x-y, z'
+24 'x, y, z'
+loop_
+_atom_type_symbol
+_atom_type_oxidation_number
+Fe0+ 0
+Tm0+ 0
+loop_
+_atom_site_label
+_atom_site_type_symbol
+_atom_site_symmetry_multiplicity
+_atom_site_Wyckoff_symbol
+_atom_site_fract_x
+_atom_site_fract_y
+_atom_site_fract_z
+_atom_site_B_iso_or_equiv
+_atom_site_occupancy
+Fe1 Fe0+ 4 f 0.3333 0.6667 0.109 . 1.
+Fe2 Fe0+ 6 g 0.5 0 0 . 1.
+Fe3 Fe0+ 12 j 0.323 -0.037 0.25 . 1.
+Fe4 Fe0+ 12 k 0.164 0.328 -0.013 . 1.
+Tm1 Tm0+ 2 b 0 0 0.25 . 1.
+Tm2 Tm0+ 2 d 0.3333 0.6667 0.75 . 1.
+#End of TTdata_633984-ICSD

@@ -1,0 +1,79 @@
+
+#(C) 2026 by FIZ Karlsruhe - Leibniz Institute for Information Infrastructure.  All rights reserved.
+data_252880-ICSD
+_database_code_ICSD 252880
+_audit_creation_date 2017-08-01
+_chemical_name_common 'Lithium chromium telluride (1/1/2)'
+_chemical_formula_structural 'Li Cr Te2'
+_chemical_formula_sum 'Cr1 Li1 Te2'
+_chemical_name_structure_type CdTlS2
+_exptl_crystal_density_diffrn 5.73
+_diffrn_ambient_temperature 295.
+_citation_title
+
+;
+Competition between the direct exchange interaction and superexchange
+interaction in layered compounds LiCrSe2, LiCrTe2, and NaCrTe2 with a
+triangular lattice
+;
+loop_
+_citation_id
+_citation_journal_full
+_citation_year
+_citation_journal_volume
+_citation_page_first
+_citation_page_last
+_citation_journal_id_ASTM
+primary 'Inorganic Chemistry' 2016 55 7407 7413 INOCAJ
+loop_
+_citation_author_citation_id
+_citation_author_name
+primary 'Kobayashi, Shintaro'
+primary 'Ueda, Hiroaki'
+primary 'Michioka, Chishiro'
+primary 'Yoshimura, Kazuyoshi'
+_cell_length_a 3.9596(4)
+_cell_length_b 3.9596(4)
+_cell_length_c 6.6990(3)
+_cell_angle_alpha 90.
+_cell_angle_beta 90.
+_cell_angle_gamma 120.
+_cell_volume 90.96
+_cell_formula_units_Z 1
+_space_group_name_H-M_alt 'P -3 m 1'
+_space_group_IT_number 164
+loop_
+_space_group_symop_id
+_space_group_symop_operation_xyz
+1 'x-y, -y, -z'
+2 '-x, -x+y, -z'
+3 'y, x, -z'
+4 'x-y, x, -z'
+5 'y, -x+y, -z'
+6 '-x, -y, -z'
+7 '-x+y, y, z'
+8 'x, x-y, z'
+9 '-y, -x, z'
+10 '-x+y, -x, z'
+11 '-y, x-y, z'
+12 'x, y, z'
+loop_
+_atom_type_symbol
+_atom_type_oxidation_number
+Li1+ 1
+Cr3+ 3
+Te2- -2
+loop_
+_atom_site_label
+_atom_site_type_symbol
+_atom_site_symmetry_multiplicity
+_atom_site_Wyckoff_symbol
+_atom_site_fract_x
+_atom_site_fract_y
+_atom_site_fract_z
+_atom_site_U_iso_or_equiv
+_atom_site_occupancy
+Li1 Li1+ 1 b 0 0 0.5 0.02 1.
+Cr1 Cr3+ 1 a 0 0 0 0.0146(8) 1.
+Te1 Te2- 2 d 0.3333 0.6667 0.2275(2) 0.0146(8) 1.
+#End of TTdata_252880-ICSD

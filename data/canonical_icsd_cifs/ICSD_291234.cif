@@ -1,0 +1,95 @@
+
+#(C) 2026 by FIZ Karlsruhe - Leibniz Institute for Information Infrastructure.  All rights reserved.
+data_291234-ICSD
+_database_code_ICSD 291234
+_audit_creation_date 2015-08-01
+_chemical_name_common 'Manganese(II) diantimonate(V)'
+_chemical_formula_structural 'Mn Sb2 O6'
+_chemical_formula_sum 'Mn1 O6 Sb2'
+_chemical_name_structure_type PbSb2O6
+_exptl_crystal_density_diffrn 5.98
+_diffrn_ambient_temperature 298.
+_citation_title
+
+;
+New phase of Mn Sb2 O6 prepared by ion exchange: structural, magnetic, and
+thermodynamic properties
+;
+loop_
+_citation_id
+_citation_journal_full
+_citation_year
+_citation_journal_volume
+_citation_page_first
+_citation_page_last
+_citation_journal_id_ASTM
+primary 'Inorganic Chemistry' 2015 54 1705 1711 INOCAJ
+loop_
+_citation_author_citation_id
+_citation_author_name
+primary 'Nalbandyan, Vladimir B.'
+primary 'Zvereva, Elena A.'
+primary 'Nikulin, Alexey Yu.'
+primary 'Shukaev, Igor L.'
+primary 'Whangbo, Myung-Hwan'
+primary 'Koo, Hyun-Joo'
+primary 'Abdel-Hafiez, Mahmoud'
+primary 'Chen, Xiao-Jia'
+primary 'Koo, Changhyun'
+primary 'Vasiliev, Alexander N.'
+primary 'Klingeler, Ruediger'
+_cell_length_a 5.20649(9)
+_cell_length_b 5.20649(9)
+_cell_length_c 4.66276(15)
+_cell_angle_alpha 90.
+_cell_angle_beta 90.
+_cell_angle_gamma 120.
+_cell_volume 109.46
+_cell_formula_units_Z 1
+_space_group_name_H-M_alt 'P -3 1 m'
+_space_group_IT_number 162
+loop_
+_space_group_symop_id
+_space_group_symop_operation_xyz
+1 '-x+y, y, -z'
+2 'x, x-y, -z'
+3 '-y, -x, -z'
+4 'x-y, x, -z'
+5 'y, -x+y, -z'
+6 '-x, -y, -z'
+7 'x-y, -y, z'
+8 '-x, -x+y, z'
+9 'y, x, z'
+10 '-x+y, -x, z'
+11 '-y, x-y, z'
+12 'x, y, z'
+loop_
+_atom_type_symbol
+_atom_type_oxidation_number
+Mn2+ 2
+Sb5+ 5
+O2- -2
+loop_
+_atom_site_label
+_atom_site_type_symbol
+_atom_site_symmetry_multiplicity
+_atom_site_Wyckoff_symbol
+_atom_site_fract_x
+_atom_site_fract_y
+_atom_site_fract_z
+_atom_site_U_iso_or_equiv
+_atom_site_occupancy
+Mn1 Mn2+ 1 a 0. 0. 0. 0.0101(7) 1.
+Sb1 Sb5+ 2 d 0.33333 0.66667 0.5 0.00999 1.
+O1 O2- 6 k 0.3565(10) 0. 0.2677(8) 0.0219(16) 1.
+loop_
+_atom_site_aniso_label
+_atom_site_aniso_type_symbol
+_atom_site_aniso_U_11
+_atom_site_aniso_U_22
+_atom_site_aniso_U_33
+_atom_site_aniso_U_12
+_atom_site_aniso_U_13
+_atom_site_aniso_U_23
+Sb1 Sb5+ 0.01065(20) 0.01065(20) 0.0087(4) 0.00533(10) 0. 0.
+#End of TTdata_291234-ICSD

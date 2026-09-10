@@ -1,0 +1,76 @@
+
+#(C) 2026 by FIZ Karlsruhe - Leibniz Institute for Information Infrastructure.  All rights reserved.
+data_204377-ICSD
+_database_code_ICSD 204377
+_audit_creation_date 2025-08-01
+_chemical_name_common 'Iron(II,III) selenide (3/4)'
+_chemical_formula_structural 'Fe3 Se4'
+_chemical_formula_sum 'Fe3 Se4'
+_chemical_name_structure_type Cr3S4
+_exptl_crystal_density_diffrn 6.42
+_citation_title
+
+;
+Magnetocrystalline anisotropy and giant spontaneous magnetostriction in iron
+selenide Fe\(_3\)Se\(_4\) studied on single crystals
+;
+loop_
+_citation_id
+_citation_journal_full
+_citation_year
+_citation_journal_volume
+_citation_page_first
+_citation_page_last
+_citation_journal_id_ASTM
+primary 'Solid State Sciences' 2024 158 '' '' SSSCFJ
+loop_
+_citation_author_citation_id
+_citation_author_name
+primary 'Komarova, V.A.'
+primary 'Kazantsev, V.A.'
+primary 'Mozgovykh, S.N.'
+primary 'Volegov, A.S.'
+primary 'Selezneva, N.V.'
+primary 'Baranov, N.V.'
+_cell_length_a 6.211(9)
+_cell_length_b 3.540(8)
+_cell_length_c 11.374(1)
+_cell_angle_alpha 90.
+_cell_angle_beta 91.59(6)
+_cell_angle_gamma 90.
+_cell_volume 249.98
+_cell_formula_units_Z 2
+_space_group_name_H-M_alt 'I 1 2/m 1'
+_space_group_IT_number 12
+loop_
+_space_group_symop_id
+_space_group_symop_operation_xyz
+1 'x, -y, z'
+2 '-x, -y, -z'
+3 '-x, y, -z'
+4 'x, y, z'
+5 'x+1/2, -y+1/2, z+1/2'
+6 '-x+1/2, -y+1/2, -z+1/2'
+7 '-x+1/2, y+1/2, -z+1/2'
+8 'x+1/2, y+1/2, z+1/2'
+loop_
+_atom_type_symbol
+_atom_type_oxidation_number
+Fe2+ 2
+Fe3+ 3
+Se2- -2
+loop_
+_atom_site_label
+_atom_site_type_symbol
+_atom_site_symmetry_multiplicity
+_atom_site_Wyckoff_symbol
+_atom_site_fract_x
+_atom_site_fract_y
+_atom_site_fract_z
+_atom_site_B_iso_or_equiv
+_atom_site_occupancy
+Fe1 Fe2+ 2 a 0 0 0 0.057(4) 1.04(6)
+Fe2 Fe3+ 4 i -0.038(2) 0 0.259(1) 0.422(3) 1.
+Se1 Se2- 4 i 0.337(7) 0 0.365(4) 0.027(8) 1.
+Se2 Se2- 4 i 0.340(3) 0 0.884(9) 0.027(8) 1.
+#End of TTdata_204377-ICSD

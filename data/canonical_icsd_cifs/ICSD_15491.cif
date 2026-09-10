@@ -1,0 +1,86 @@
+
+#(C) 2026 by FIZ Karlsruhe - Leibniz Institute for Information Infrastructure.  All rights reserved.
+data_15491-ICSD
+_database_code_ICSD 15491
+_audit_creation_date 1980-01-01
+_audit_update_record 2014-08-01
+_chemical_name_common 'Lead diiron(III) bis(arsenate(V)) dihydroxide'
+_chemical_formula_structural 'Pb Fe2 (As O4)2 (O H)2'
+_chemical_formula_sum 'H2 As2 Fe2 O10 Pb1'
+_chemical_name_structure_type PbFe2(AsO4)2(OH)2
+_chemical_name_mineral Carminite
+_exptl_crystal_density_diffrn 5.42
+_citation_title 'The crystal structure of carminite'
+loop_
+_citation_id
+_citation_journal_full
+_citation_year
+_citation_journal_volume
+_citation_page_first
+_citation_page_last
+_citation_journal_id_ASTM
+primary 'American Mineralogist' 1963 48 1 13 AMMIAY
+loop_
+_citation_author_citation_id
+_citation_author_name
+primary 'Finney, J.J.'
+_cell_length_a 16.5950(50)
+_cell_length_b 7.580(5)
+_cell_length_c 12.295(5)
+_cell_angle_alpha 90.
+_cell_angle_beta 90.
+_cell_angle_gamma 90.
+_cell_volume 1546.59
+_cell_formula_units_Z 8
+_space_group_name_H-M_alt 'C c c m'
+_space_group_IT_number 66
+loop_
+_space_group_symop_id
+_space_group_symop_operation_xyz
+1 '-x, y, z+1/2'
+2 'x, -y, z+1/2'
+3 'x, y, -z'
+4 '-x, -y, -z'
+5 'x, -y, -z+1/2'
+6 '-x, y, -z+1/2'
+7 '-x, -y, z'
+8 'x, y, z'
+9 '-x+1/2, y+1/2, z+1/2'
+10 'x+1/2, -y+1/2, z+1/2'
+11 'x+1/2, y+1/2, -z'
+12 '-x+1/2, -y+1/2, -z'
+13 'x+1/2, -y+1/2, -z+1/2'
+14 '-x+1/2, y+1/2, -z+1/2'
+15 '-x+1/2, -y+1/2, z'
+16 'x+1/2, y+1/2, z'
+loop_
+_atom_type_symbol
+_atom_type_oxidation_number
+Pb2+ 2
+As5+ 5
+Fe3+ 3
+O2- -2
+H1+ 1
+loop_
+_atom_site_label
+_atom_site_type_symbol
+_atom_site_symmetry_multiplicity
+_atom_site_Wyckoff_symbol
+_atom_site_fract_x
+_atom_site_fract_y
+_atom_site_fract_z
+_atom_site_B_iso_or_equiv
+_atom_site_occupancy
+Pb1 Pb2+ 4 a 0 0 0.25 0.71(9) 1.
+Pb2 Pb2+ 4 f 0.25 0.75 0 0.36(8) 1.
+As1 As5+ 8 l 0.0427(6) 0.7403(29) 0 1.68(21) 1.
+As2 As5+ 8 g 0.2111(5) 0 0.25 0.70(15) 1.
+Fe1 Fe3+ 16 m 0.3778(5) 0.1309(21) 0.1360(6) 0.40(11) 1.
+O1 O2- 16 m 0.0182(26) 0.2404(98) 0.1153(31) 0.92(66) 1.
+O2 O2- 16 m 0.1525(23) 0.174(10) 0.2411(35) 0.79(69) 1.
+O3 O2- 8 l 0.0949(31) 0.532(12) 0 2.240(10) 1.
+O4 O2- 8 l 0.1136(24) -0.106(11) 0 0.0(6) 1.
+O5 O2- 16 m 0.2721(22) -0.0129(86) 0.145(3) 0.58(56) 1.
+O6 O2- 8 l 0.1656(23) 0.259(12) 0 0.00(55) 1.
+O7 O2- 8 g 0.4303(31) 0 0.25 0.90(97) 1.
+#End of TTdata_15491-ICSD

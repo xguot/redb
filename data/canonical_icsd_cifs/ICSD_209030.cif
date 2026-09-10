@@ -1,0 +1,90 @@
+
+#(C) 2026 by FIZ Karlsruhe - Leibniz Institute for Information Infrastructure.  All rights reserved.
+data_209030-ICSD
+_database_code_ICSD 209030
+_audit_creation_date 2025-08-01
+_chemical_name_common 'Chromium(III) oxide'
+_chemical_formula_structural 'Cr2 O3'
+_chemical_formula_sum 'Cr2 O3'
+_chemical_name_structure_type Rh2S3
+_exptl_crystal_density_diffrn 6.17
+_diffrn_ambient_temperature 293.
+_diffrn_ambient_pressure 52000000000
+_citation_title
+
+;
+Cr\(^{3+}\)-containing carbonates and Cr\(_2\)O\(_3\)-Pbcn at extreme
+conditions
+;
+loop_
+_citation_id
+_citation_journal_full
+_citation_year
+_citation_journal_volume
+_citation_page_first
+_citation_page_last
+_citation_journal_id_ASTM
+primary 'Inorganic Chemistry' 2025 64 4996 5003 INOCAJ
+loop_
+_citation_author_citation_id
+_citation_author_name
+primary 'Wang, Yu'
+primary 'Bayarjargal, Lkhamsuren'
+primary 'Bykov, Maxim'
+primary 'Bykova, Elena'
+primary 'Spahr, Dominik'
+primary 'Glazyrin, Konstantin'
+primary 'Milman, Victor'
+primary 'Winkler, Bjoern'
+_cell_length_a 6.823(4)
+_cell_length_b 4.7845(7)
+_cell_length_c 5.0102(7)
+_cell_angle_alpha 90
+_cell_angle_beta 90
+_cell_angle_gamma 90
+_cell_volume 163.55
+_cell_formula_units_Z 4
+_space_group_name_H-M_alt 'P b c n'
+_space_group_IT_number 60
+loop_
+_space_group_symop_id
+_space_group_symop_operation_xyz
+1 'x, -y, z+1/2'
+2 '-x+1/2, y+1/2, z'
+3 'x+1/2, y+1/2, -z+1/2'
+4 '-x, -y, -z'
+5 '-x, y, -z+1/2'
+6 'x+1/2, -y+1/2, -z'
+7 '-x+1/2, -y+1/2, z+1/2'
+8 'x, y, z'
+loop_
+_atom_type_symbol
+_atom_type_oxidation_number
+Cr3+ 3
+O2- -2
+loop_
+_atom_site_label
+_atom_site_type_symbol
+_atom_site_symmetry_multiplicity
+_atom_site_Wyckoff_symbol
+_atom_site_fract_x
+_atom_site_fract_y
+_atom_site_fract_z
+_atom_site_U_iso_or_equiv
+_atom_site_occupancy
+Cr1 Cr3+ 8 d 0.60714(7) 0.74879(5) 0.54103(5) 0.0049(2) 1
+O1 O2- 4 c 0.5 0.4398(3) 0.75 0.0053(6) 1
+O2 O2- 8 d 0.6550(3) 1.1066(3) 0.3953(2) 0.0056(4) 1
+loop_
+_atom_site_aniso_label
+_atom_site_aniso_type_symbol
+_atom_site_aniso_U_11
+_atom_site_aniso_U_22
+_atom_site_aniso_U_33
+_atom_site_aniso_U_12
+_atom_site_aniso_U_13
+_atom_site_aniso_U_23
+Cr1 Cr3+ 0.0058(6) 0.00464(16) 0.00426(19) 0.00037(10) 0.00009(8) -0.00027(6)
+O1 O2- 0.006(2) 0.0060(5) 0.0038(8) 0. -0.0010(6) 0.
+O2 O2- 0.0057(15) 0.0054(4) 0.0056(5) -0.0007(6) -0.0002(5) 0.0006(3)
+#End of TTdata_209030-ICSD

@@ -1,0 +1,83 @@
+
+#(C) 2026 by FIZ Karlsruhe - Leibniz Institute for Information Infrastructure.  All rights reserved.
+data_89981-ICSD
+_database_code_ICSD 89981
+_audit_creation_date 2002-04-01
+_chemical_name_common 'Gallium trivanadium(III) vanadium sulfide - LT'
+_chemical_formula_structural 'Ga V4 S8'
+_chemical_formula_sum 'Ga1 S8 V4'
+_chemical_name_structure_type Mo4GaS8
+_exptl_crystal_density_diffrn 3.93
+_diffrn_ambient_temperature 20.
+_citation_title
+'Electronic and structural instabilities in Ga V4 S8 and Ga Mo4 S8'
+loop_
+_citation_id
+_citation_journal_full
+_citation_year
+_citation_journal_volume
+_citation_page_first
+_citation_page_last
+_citation_journal_id_ASTM
+primary 'Chemistry of Materials' 2000 12 2882 2887 CMATEX
+loop_
+_citation_author_citation_id
+_citation_author_name
+primary 'Pocha, R.'
+primary 'Johrendt, D.'
+primary 'PÃ¶ttgen, R.'
+_cell_length_a 6.799(1)
+_cell_length_b 6.799(1)
+_cell_length_c 16.782(2)
+_cell_angle_alpha 90.
+_cell_angle_beta 90.
+_cell_angle_gamma 120.
+_cell_volume 671.84
+_cell_formula_units_Z 3
+_space_group_name_H-M_alt 'R 3 m H'
+_space_group_IT_number 160
+loop_
+_space_group_symop_id
+_space_group_symop_operation_xyz
+1 '-x+y, y, z'
+2 'x, x-y, z'
+3 '-y, -x, z'
+4 '-x+y, -x, z'
+5 '-y, x-y, z'
+6 'x, y, z'
+7 '-x+y+2/3, y+1/3, z+1/3'
+8 'x+2/3, x-y+1/3, z+1/3'
+9 '-y+2/3, -x+1/3, z+1/3'
+10 '-x+y+2/3, -x+1/3, z+1/3'
+11 '-y+2/3, x-y+1/3, z+1/3'
+12 'x+2/3, y+1/3, z+1/3'
+13 '-x+y+1/3, y+2/3, z+2/3'
+14 'x+1/3, x-y+2/3, z+2/3'
+15 '-y+1/3, -x+2/3, z+2/3'
+16 '-x+y+1/3, -x+2/3, z+2/3'
+17 '-y+1/3, x-y+2/3, z+2/3'
+18 'x+1/3, y+2/3, z+2/3'
+loop_
+_atom_type_symbol
+_atom_type_oxidation_number
+Ga3+ 3
+V3+ 3.25
+S2- -2
+loop_
+_atom_site_label
+_atom_site_type_symbol
+_atom_site_symmetry_multiplicity
+_atom_site_Wyckoff_symbol
+_atom_site_fract_x
+_atom_site_fract_y
+_atom_site_fract_z
+_atom_site_B_iso_or_equiv
+_atom_site_occupancy
+Ga1 Ga3+ 3 a 0 0 0 . 1.
+V1 V3+ 3 a 0 0 0.3903(5) . 1.
+V2 V3+ 9 b 0.1943(5) 0.3886(10) 0.2001(5) . 1.
+S1 S2- 3 a 0 0 0.6285(8) . 1.
+S2 S2- 9 b 0.1686(8) 0.3372(16) 0.4559(8) . 1.
+S3 S2- 9 b 0.1827(7) 0.3654(14) 0.9517(7) . 1.
+S4 S2- 3 a 0 0 0.1384(8) . 1.
+#End of TTdata_89981-ICSD

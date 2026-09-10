@@ -1,0 +1,76 @@
+
+#(C) 2026 by FIZ Karlsruhe - Leibniz Institute for Information Infrastructure.  All rights reserved.
+data_172783-ICSD
+_database_code_ICSD 172783
+_audit_creation_date 2007-08-01
+_chemical_name_common 'Manganese bismuth diselenide bromide'
+_chemical_formula_structural 'Mn Bi Se2 Br'
+_chemical_formula_sum 'Bi1 Br1 Mn1 Se2'
+_exptl_crystal_density_diffrn 6.4
+_citation_title
+
+;
+Synthesis and crystal structures of four new bromo-chalcogenides: Mn Sb S2 Br,
+Mn Bi Se2 Br and two allotropic forms of Mn Sb Se2 Br. Crystal chemistry of
+the Mn Pn Q2 X family (Pn: Sb, Bi; Q: S, Se; X: Cl, Br, I)
+;
+loop_
+_citation_id
+_citation_journal_full
+_citation_year
+_citation_journal_volume
+_citation_page_first
+_citation_page_last
+_citation_journal_id_ASTM
+primary 'Solid State Sciences' 2006 8 652 659 SSSCFJ
+loop_
+_citation_author_citation_id
+_citation_author_name
+primary 'Doussier, C.'
+primary 'Moelo, Y.'
+primary 'Leone, P.'
+_cell_length_a 9.995(2)
+_cell_length_b 4.0275(8)
+_cell_length_c 12.928(3)
+_cell_angle_alpha 90.
+_cell_angle_beta 90.
+_cell_angle_gamma 90.
+_cell_volume 520.41
+_cell_formula_units_Z 4
+_space_group_name_H-M_alt 'P n m a'
+_space_group_IT_number 62
+loop_
+_space_group_symop_id
+_space_group_symop_operation_xyz
+1 'x+1/2, y, -z+1/2'
+2 'x, -y+1/2, z'
+3 '-x+1/2, y+1/2, z+1/2'
+4 '-x, -y, -z'
+5 '-x+1/2, -y, z+1/2'
+6 '-x, y+1/2, -z'
+7 'x+1/2, -y+1/2, -z+1/2'
+8 'x, y, z'
+loop_
+_atom_type_symbol
+_atom_type_oxidation_number
+Bi3+ 3
+Br1- -1
+Se2- -2
+Mn2+ 2
+loop_
+_atom_site_label
+_atom_site_type_symbol
+_atom_site_symmetry_multiplicity
+_atom_site_Wyckoff_symbol
+_atom_site_fract_x
+_atom_site_fract_y
+_atom_site_fract_z
+_atom_site_U_iso_or_equiv
+_atom_site_occupancy
+Bi1 Bi3+ 4 c 0.193(1) 0.25 0.5354(1) 0.0154(1) 0.97
+Bi2 Bi3+ 4 c 0.304(1) 0.25 0.5364(1) 0.0154(1) 0.03
+Br1 Br1- 4 c 0.571(1) 0.25 0.6092(1) 0.0174(2) 1.
+Se1 Se2- 4 c 0.253(1) 0.75 0.6786(1) 0.0127(2) 1.
+Se2 Se2- 4 c 0.946(1) 0.25 0.6194(1) 0.0127(2) 1.
+Mn1 Mn2+ 4 c 0.510(1) 0.75 0.7376(1) 0.0165(3) 1.
+#End of TTdata_172783-ICSD

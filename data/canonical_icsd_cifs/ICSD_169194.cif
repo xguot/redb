@@ -1,0 +1,75 @@
+
+#(C) 2026 by FIZ Karlsruhe - Leibniz Institute for Information Infrastructure.  All rights reserved.
+data_169194-ICSD
+_database_code_ICSD 169194
+_audit_creation_date 2011-02-01
+_audit_update_record 2013-08-01
+_chemical_name_common 'Dilead cobalt tellurate - LT I2/m'
+_chemical_formula_structural 'Pb2 Co Te O6'
+_chemical_formula_sum 'Co1 O6 Pb2 Te1'
+_chemical_name_structure_type Sr2NiTeO6
+_exptl_crystal_density_diffrn 9.
+_diffrn_ambient_temperature 175.
+_citation_title
+'Structural and magnetic properties of the ordered perovskite Pb2 Co Te O6'
+loop_
+_citation_id
+_citation_journal_full
+_citation_year
+_citation_journal_volume
+_citation_page_first
+_citation_page_last
+_citation_journal_id_ASTM
+primary 'Dalton Transactions' 2010 39 11136 11148 DTARAF
+loop_
+_citation_author_citation_id
+_citation_author_name
+primary 'Ivanov, S.A.'
+primary 'Nordblad, P.'
+primary 'Mathieu, R.'
+primary 'Tellgren, R.'
+primary 'Ritter, C.'
+_cell_length_a 5.7034(1)
+_cell_length_b 5.6548(1)
+_cell_length_c 7.9696(2)
+_cell_angle_alpha 90.
+_cell_angle_beta 90.07(1)
+_cell_angle_gamma 90.
+_cell_volume 257.03
+_cell_formula_units_Z 2
+_space_group_name_H-M_alt 'I 1 2/m 1'
+_space_group_IT_number 12
+loop_
+_space_group_symop_id
+_space_group_symop_operation_xyz
+1 'x, -y, z'
+2 '-x, -y, -z'
+3 '-x, y, -z'
+4 'x, y, z'
+5 'x+1/2, -y+1/2, z+1/2'
+6 '-x+1/2, -y+1/2, -z+1/2'
+7 '-x+1/2, y+1/2, -z+1/2'
+8 'x+1/2, y+1/2, z+1/2'
+loop_
+_atom_type_symbol
+_atom_type_oxidation_number
+Pb2+ 2
+Co2+ 2
+Te6+ 6
+O2- -2
+loop_
+_atom_site_label
+_atom_site_type_symbol
+_atom_site_symmetry_multiplicity
+_atom_site_Wyckoff_symbol
+_atom_site_fract_x
+_atom_site_fract_y
+_atom_site_fract_z
+_atom_site_B_iso_or_equiv
+_atom_site_occupancy
+Pb1 Pb2+ 4 i 0.5018(3) 0 0.2476(4) 0.71(3) 1.
+Co1 Co2+ 2 a 0 0 0 0.41(3) 1.
+Te1 Te6+ 2 d 0 0 0.5 0.41(3) 1.
+O1 O2- 8 j 0.2414(2) 0.2612(3) -0.0228(2) 1.21(3) 1.
+O2 O2- 4 i 0.0463 0 0.2598 . 1.
+#End of TTdata_169194-ICSD

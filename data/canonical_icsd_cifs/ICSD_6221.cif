@@ -1,0 +1,82 @@
+
+#(C) 2026 by FIZ Karlsruhe - Leibniz Institute for Information Infrastructure.  All rights reserved.
+data_6221-ICSD
+_database_code_ICSD 6221
+_audit_creation_date 1980-01-01
+_audit_update_record 2010-02-01
+_chemical_name_common 'Diiron(III) tris(sulfate(VI))'
+_chemical_formula_structural 'Fe2 (S O4)3'
+_chemical_formula_sum 'Fe2 O12 S3'
+_chemical_name_structure_type Fe2(SO4)3
+_exptl_crystal_density_diffrn 3.2
+_citation_title
+
+;
+Structural hierarchies among minerals containing octahedrally coordinating
+oxygen
+;
+loop_
+_citation_id
+_citation_journal_full
+_citation_year
+_citation_journal_volume
+_citation_page_first
+_citation_page_last
+_citation_journal_id_ASTM
+primary 'Neues Jahrbuch fuer Mineralogie, Abhandlungen' 1974 121 208 228 NJMIAK
+loop_
+_citation_author_citation_id
+_citation_author_name
+primary 'Moore, P.B.'
+primary 'Araki, T.'
+_cell_length_a 11.665(4)
+_cell_length_b 8.558(4)
+_cell_length_c 8.310(2)
+_cell_angle_alpha 90.
+_cell_angle_beta 90.76(3)
+_cell_angle_gamma 90.
+_cell_volume 829.51
+_cell_formula_units_Z 4
+_space_group_name_H-M_alt 'P 1 21/n 1'
+_space_group_IT_number 14
+loop_
+_space_group_symop_id
+_space_group_symop_operation_xyz
+1 '-x+1/2, y+1/2, -z+1/2'
+2 '-x, -y, -z'
+3 'x+1/2, -y+1/2, z+1/2'
+4 'x, y, z'
+loop_
+_atom_type_symbol
+_atom_type_oxidation_number
+Fe3+ 3
+S6+ 6
+O2- -2
+loop_
+_atom_site_label
+_atom_site_type_symbol
+_atom_site_symmetry_multiplicity
+_atom_site_Wyckoff_symbol
+_atom_site_fract_x
+_atom_site_fract_y
+_atom_site_fract_z
+_atom_site_B_iso_or_equiv
+_atom_site_occupancy
+Fe1 Fe3+ 4 e 0.11570(5) 0.03477(6) 0.24686(7) 0.61 1.
+Fe2 Fe3+ 4 e 0.38354(5) 0.03423(6) 0.75097(7) 0.59 1.
+S1 S6+ 4 e 0.50493(8) 0.24768(11) 0.46166(11) 0.57 1.
+S2 S6+ 4 e 0.15103(7) 0.38119(11) 0.39595(11) 0.57 1.
+S3 S6+ 4 e 0.35413(8) 0.38473(11) 0.89204(11) 0.6 1.
+O1 O2- 4 e 0.59984(25) 0.31151(34) 0.55981(38) 1.01 1.
+O2 O2- 4 e 0.55209(25) 0.17191(35) 0.31902(38) 1. 1.
+O3 O2- 4 e 0.42662(25) 0.37271(36) 0.40997(39) 1.08 1.
+O4 O2- 4 e 0.43788(25) 0.13461(35) 0.55416(39) 1.07 1.
+O5 O2- 4 e 0.17623(25) 0.21412(35) 0.37147(38) 1. 1.
+O6 O2- 4 e 0.02880(26) 0.41170(36) 0.36434(38) 1.02 1.
+O7 O2- 4 e 0.17960(25) 0.41752(35) 0.56464(38) 0.95 1.
+O8 O2- 4 e 0.21942(26) 0.47947(36) 0.28748(40) 1.14 1.
+O9 O2- 4 e 0.31430(24) 0.22754(35) 0.84687(37) 0.97 1.
+O10 O2- 4 e 0.38901(25) 0.38756(36) 0.06219(39) 1.14 1.
+O11 O2- 4 e 0.45148(27) 0.42817(37) 0.7895(4) 1.24 1.
+O12 O2- 4 e 0.26156(25) 0.49813(35) 0.86756(38) 0.99 1.
+#End of TTdata_6221-ICSD

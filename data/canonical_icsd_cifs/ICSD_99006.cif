@@ -1,0 +1,77 @@
+
+#(C) 2026 by FIZ Karlsruhe - Leibniz Institute for Information Infrastructure.  All rights reserved.
+data_99006-ICSD
+_database_code_ICSD 99006
+_audit_creation_date 2005-04-01
+_chemical_name_common 'Iron carbide (3/1)'
+_chemical_formula_structural 'Fe3 C'
+_chemical_formula_sum 'C1 Fe3'
+_chemical_name_structure_type Fe3C
+_chemical_name_mineral Cohenite
+_exptl_crystal_density_diffrn 7.72
+_diffrn_ambient_temperature 80.
+_citation_title
+
+;
+Thermal expansion and crystal structure of cementite, Fe3 C, between 4 and 600
+K determined by time-of-flight neutron powder diffraction
+;
+loop_
+_citation_id
+_citation_journal_full
+_citation_year
+_citation_journal_volume
+_citation_page_first
+_citation_page_last
+_citation_journal_id_ASTM
+primary 'Journal of Applied Crystallography' 2004 37 82 90 JACGAR
+loop_
+_citation_author_citation_id
+_citation_author_name
+primary 'Wood, I.G.'
+primary 'Vocadlo, L.'
+primary 'Knight, K.S.'
+primary 'Dobson, D.P.'
+primary 'Marshall, W.G.'
+primary 'Price, G.D.'
+primary 'Brodholt, J.'
+_cell_length_a 5.0817(2)
+_cell_length_b 6.735(1)
+_cell_length_c 4.5116(3)
+_cell_angle_alpha 90
+_cell_angle_beta 90
+_cell_angle_gamma 90
+_cell_volume 154.41
+_cell_formula_units_Z 4
+_space_group_name_H-M_alt 'P n m a'
+_space_group_IT_number 62
+loop_
+_space_group_symop_id
+_space_group_symop_operation_xyz
+1 'x+1/2, y, -z+1/2'
+2 'x, -y+1/2, z'
+3 '-x+1/2, y+1/2, z+1/2'
+4 '-x, -y, -z'
+5 '-x+1/2, -y, z+1/2'
+6 '-x, y+1/2, -z'
+7 'x+1/2, -y+1/2, -z+1/2'
+8 'x, y, z'
+loop_
+_atom_type_symbol
+_atom_type_oxidation_number
+Fe0+ 0
+C0+ 0
+loop_
+_atom_site_label
+_atom_site_type_symbol
+_atom_site_symmetry_multiplicity
+_atom_site_Wyckoff_symbol
+_atom_site_fract_x
+_atom_site_fract_y
+_atom_site_fract_z
+_atom_site_U_iso_or_equiv
+_atom_site_occupancy
+Fe1 Fe0+ 8 d 0.1842(4) 0.0567(4) 0.3322(5) 0.013(1) 1.
+Fe2 Fe0+ 4 c 0.0336(5) 0.25 0.8410(9) 0.013(1) 1.
+C1 C0+ 4 c 0.8924(10) 0.25 0.4490(9) 0.038(2) 1.
+#End of TTdata_99006-ICSD

@@ -1,0 +1,87 @@
+
+#(C) 2026 by FIZ Karlsruhe - Leibniz Institute for Information Infrastructure.  All rights reserved.
+data_56835-ICSD
+_database_code_ICSD 56835
+_audit_creation_date 2003-04-01
+_chemical_name_common 'Chromium tetrathiophosphate(V)'
+_chemical_formula_structural 'Cr (P S4)'
+_chemical_formula_sum 'Cr1 P1 S4'
+_chemical_name_structure_type CrPS4
+_exptl_crystal_density_diffrn 2.9
+_citation_title 'The crystal structure of chromium thiophosphate, Cr P S4'
+loop_
+_citation_id
+_citation_journal_full
+_citation_year
+_citation_journal_volume
+_citation_page_first
+_citation_page_last
+_citation_journal_id_ASTM
+primary
+
+;
+Acta Crystallographica, Section B: Structural Crystallography and Crystal
+Chemistry
+; 1977 33 1399 1404 ACBCAR
+loop_
+_citation_author_citation_id
+_citation_author_name
+primary 'Diehl, R.'
+primary 'Carpentier, C.D.'
+_cell_length_a 10.871(2)
+_cell_length_b 7.254(2)
+_cell_length_c 6.140(2)
+_cell_angle_alpha 90.
+_cell_angle_beta 91.88(4)
+_cell_angle_gamma 90.
+_cell_volume 483.93
+_cell_formula_units_Z 4
+_space_group_name_H-M_alt 'C 1 2/m 1'
+_space_group_IT_number 12
+loop_
+_space_group_symop_id
+_space_group_symop_operation_xyz
+1 '-x, y, -z'
+2 '-x, -y, -z'
+3 'x, -y, z'
+4 'x, y, z'
+5 '-x+1/2, y+1/2, -z'
+6 '-x+1/2, -y+1/2, -z'
+7 'x+1/2, -y+1/2, z'
+8 'x+1/2, y+1/2, z'
+loop_
+_atom_type_symbol
+_atom_type_oxidation_number
+Cr3+ 3
+P5+ 5
+S2- -2
+loop_
+_atom_site_label
+_atom_site_type_symbol
+_atom_site_symmetry_multiplicity
+_atom_site_Wyckoff_symbol
+_atom_site_fract_x
+_atom_site_fract_y
+_atom_site_fract_z
+_atom_site_B_iso_or_equiv
+_atom_site_occupancy
+Cr1 Cr3+ 4 g 0 0.2548(1) 0 . 1.
+P1 P5+ 4 i 0.2971(1) 0 0.1655(1) . 1.
+S1 S2- 8 j 0.1341(3) 0.2666(6) 0.7000(5) . 1.
+S2 S2- 4 i 0.1062(1) 0 0.1934(1) . 1.
+S3 S2- 4 i 0.1303(1) 0.5 0.1452(1) . 1.
+loop_
+_atom_site_aniso_label
+_atom_site_aniso_type_symbol
+_atom_site_aniso_U_11
+_atom_site_aniso_U_22
+_atom_site_aniso_U_33
+_atom_site_aniso_U_12
+_atom_site_aniso_U_13
+_atom_site_aniso_U_23
+Cr1 Cr3+ 0.0068(10) 0.0084(9) 0.0126(11) 0 0.0009(8) 0
+P1 P5+ 0.0064(3) 0.0100(3) 0.0118(3) 0.0017(12) 0.0002(2) 0.0030(11)
+S1 S2- 0.0118(13) 0.0131(9) 0.0152(14) 0.0030(10) 0.0028(9) 0.0038(9)
+S2 S2- 0.0064(3) 0.0105(3) 0.0132(3) 0.0032(13) 0.0003(2) -0.0022(13)
+S3 S2- 0.0080(3) 0.0110(3) 0.0108(3) 0.0016(13) 0.0004(2) -0.0017(12)
+#End of TTdata_56835-ICSD

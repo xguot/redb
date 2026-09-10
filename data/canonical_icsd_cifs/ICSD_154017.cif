@@ -1,0 +1,80 @@
+
+#(C) 2026 by FIZ Karlsruhe - Leibniz Institute for Information Infrastructure.  All rights reserved.
+data_154017-ICSD
+_database_code_ICSD 154017
+_audit_creation_date 2007-04-01
+_chemical_name_common 'Gadolinium barium cobalt oxide (1/1/2/5.5)'
+_chemical_formula_structural 'Gd Ba Co2 O5.5'
+_chemical_formula_sum 'Ba1 Co2 Gd1 O5.5'
+_chemical_name_structure_type NdBaCo2O6-x
+_exptl_crystal_density_diffrn 7.23
+_diffrn_ambient_temperature 340.
+_citation_title
+'Selective spin-state switch and metal-insulator transition in Gd Ba Co2 O5.5'
+loop_
+_citation_id
+_citation_journal_full
+_citation_year
+_citation_journal_volume
+_citation_page_first
+_citation_page_last
+_citation_journal_id_ASTM
+primary 'Physical Review B: Condensed Matter and Materials Physics' 2002 65 1 4
+PRBMDO
+loop_
+_citation_author_citation_id
+_citation_author_name
+primary 'Frontera, C.'
+primary 'Garcia Munoz, J.L.'
+primary 'Llobet, A.'
+primary 'Aranda, M.A.G.'
+_cell_length_a 3.876(4)
+_cell_length_b 7.848(8)
+_cell_length_c 7.552(8)
+_cell_angle_alpha 90.
+_cell_angle_beta 90.
+_cell_angle_gamma 90.
+_cell_volume 229.72
+_cell_formula_units_Z 2
+_space_group_name_H-M_alt 'P m m m'
+_space_group_IT_number 47
+loop_
+_space_group_symop_id
+_space_group_symop_operation_xyz
+1 'x, -y, z'
+2 '-x, y, z'
+3 'x, y, -z'
+4 '-x, -y, -z'
+5 '-x, y, -z'
+6 'x, -y, -z'
+7 '-x, -y, z'
+8 'x, y, z'
+loop_
+_atom_type_symbol
+_atom_type_oxidation_number
+Ba2+ 2
+Gd3+ 3
+Co3+ 3
+O2- -2
+loop_
+_atom_site_label
+_atom_site_type_symbol
+_atom_site_symmetry_multiplicity
+_atom_site_Wyckoff_symbol
+_atom_site_fract_x
+_atom_site_fract_y
+_atom_site_fract_z
+_atom_site_B_iso_or_equiv
+_atom_site_occupancy
+Ba1 Ba2+ 2 o 0.5 0.2496(2) 0 . 1.
+Gd1 Gd3+ 2 p 0.5 0.2708(2) 0.5 . 1.
+Co1 Co3+ 2 r 0 0.5 0.2517(5) . 1.
+Co2 Co3+ 2 q 0 0 0.2558(4) . 1.
+O1 O2- 1 a 0 0 0 . 1.
+O2 O2- 1 e 0 0.5 0 . 1.
+O3 O2- 1 g 0 0.5 0.5 . 0.99(2)
+O4 O2- 1 c 0 0 0.5 . 0.08(2)
+O5 O2- 2 s 0.5 0 0.3131(15) . 1.
+O6 O2- 2 t 0.5 0.5 0.2744(17) . 1.
+O7 O2- 4 u 0 0.2434(11) 0.2940(10) . 1.
+#End of TTdata_154017-ICSD

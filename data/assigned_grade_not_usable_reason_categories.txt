@@ -1,0 +1,17 @@
+﻿NOT-USABLE REASON-CODE CATALOG
+Dataset: magnetic anisotropy 4,648-record grading snapshot
+Rule: A/B/C rows have a blank reason code. Each Not-usable row receives one code.
+Assignment precedence follows numeric order when multiple limitations apply.
+
+Code	Category	Current count	Definition
+#01	DUPLICATE_SOURCE	5	Exact duplicate source row; only the designated keeper is retained.
+#02	DUPLICATE_OBSERVATION	91	Repeated normalized property observation; not an independent datapoint.
+#03	NO_ANISOTROPY_EVIDENCE	780	No usable K1, MAE, easy-axis/plane, hard-magnet, or orientation evidence.
+#04	PROPERTY_UNRESOLVED	0	Anisotropy value, sign, unit, or label is irrecoverably malformed or contradictory.
+#05	COMPOSITION_UNRESOLVED	0	Formula, doping, vacancy, or alloy composition cannot be matched reliably.
+#06	ICSD_ZERO_HIT	139	Completed ICSD search returned no structure for the composition.
+#07	NO_ACCEPTABLE_CIF	1946	No acceptable composition-compatible CIF is available after structure screening.
+#08	CROSS_COMPOSITION_ONLY	6	Only a different-composition prototype or surrogate CIF is available.
+#09	INVALID_STRUCTURE	0	CIF is corrupted, unparsable, or crystallographically invalid.
+#10	NO_3D_SITE	50	Structure exists but contains no qualifying Cr-Ni 3d transition-metal site.
+#11	MOTIF_FAILURE	0	A 3d structure exists, but reliable local motif descriptors cannot be extracted.

@@ -1,0 +1,93 @@
+
+#(C) 2026 by FIZ Karlsruhe - Leibniz Institute for Information Infrastructure.  All rights reserved.
+data_251996-ICSD
+_database_code_ICSD 251996
+_audit_creation_date 2016-02-01
+_chemical_name_common 'Manganese phosphide (1/4) - gamma'
+_chemical_formula_structural 'Mn P4'
+_chemical_formula_sum 'Mn1 P4'
+_exptl_crystal_density_diffrn 4.07
+_diffrn_ambient_temperature 293.
+_citation_title
+'Discovery of gamma-MnP4 and the polymorphism of manganese tetraphosphide'
+loop_
+_citation_id
+_citation_journal_full
+_citation_year
+_citation_journal_volume
+_citation_page_first
+_citation_page_last
+_citation_journal_id_ASTM
+primary 'Inorganic Chemistry' 2015 54 8761 8768 INOCAJ
+loop_
+_citation_author_citation_id
+_citation_author_name
+primary 'Henge, Dennis B.'
+primary 'Hermus, Martin'
+primary 'Litterscheid, Christian F.'
+primary 'Wagner, Norbert'
+primary 'Beck, Johannes'
+primary 'Albert, Barbara'
+primary 'Brgoch, Jakoah'
+_cell_length_a 5.1049(8)
+_cell_length_b 10.5401(17)
+_cell_length_c 10.8751(19)
+_cell_angle_alpha 90.
+_cell_angle_beta 93.804(14)
+_cell_angle_gamma 90.
+_cell_volume 583.85
+_cell_formula_units_Z 8
+_space_group_name_H-M_alt 'C 1 c 1'
+_space_group_IT_number 9
+loop_
+_space_group_symop_id
+_space_group_symop_operation_xyz
+1 'x, -y, z+1/2'
+2 'x, y, z'
+3 'x+1/2, -y+1/2, z+1/2'
+4 'x+1/2, y+1/2, z'
+loop_
+_atom_type_symbol
+_atom_type_oxidation_number
+Mn2+ 2
+P0+ -0.5
+loop_
+_atom_site_label
+_atom_site_type_symbol
+_atom_site_symmetry_multiplicity
+_atom_site_Wyckoff_symbol
+_atom_site_fract_x
+_atom_site_fract_y
+_atom_site_fract_z
+_atom_site_U_iso_or_equiv
+_atom_site_occupancy
+Mn1 Mn2+ 4 a 0.28727(14) 0.27186(6) 0.52338(6) 0.00455(16) 1
+Mn2 Mn2+ 4 a 0.00653(14) 0.10030(6) 0.24665(7) 0.00380(15) 1
+P1 P0+ 4 a 0.3109(3) 0.25366(14) 0.30474(11) 0.0056(3) 1
+P2 P0+ 4 a 0.7012(2) 0.25414(14) 0.22601(10) 0.0046(2) 1
+P3 P0+ 4 a 0.2166(2) 0.44431(12) 0.22398(10) 0.0048(2) 1
+P4 P0+ 4 a 0.8193(2) 0.44949(12) 0.28864(9) 0.0056(3) 1
+P5 P0+ 4 a 0.0828(2) 0.07161(15) 0.04876(10) 0.0057(3) 1
+P6 P0+ 4 a 0.9866(3) 0.11476(11) 0.45896(12) 0.0050(2) 1
+P7 P0+ 4 a 0.0931(2) 0.38042(12) 0.03409(11) 0.0054(2) 1
+P8 P0+ 4 a 0.9758(2) 0.41840(14) 0.48321(10) 0.0055(3) 1
+loop_
+_atom_site_aniso_label
+_atom_site_aniso_type_symbol
+_atom_site_aniso_U_11
+_atom_site_aniso_U_22
+_atom_site_aniso_U_33
+_atom_site_aniso_U_12
+_atom_site_aniso_U_13
+_atom_site_aniso_U_23
+Mn1 Mn2+ 0.0038(3) 0.0048(3) 0.0051(3) -0.0003(2) 0.0009(2) -0.0003(2)
+Mn2 Mn2+ 0.0021(3) 0.0045(3) 0.0050(3) 0.0001(2) 0.0009(2) 0.00014(19)
+P1 P0+ 0.0039(6) 0.0059(5) 0.0071(5) 0.0001(5) 0.0017(5) -0.0007(5)
+P2 P0+ 0.0033(6) 0.0046(5) 0.0060(5) 0.0009(5) 0.0015(4) 0.0000(4)
+P3 P0+ 0.0037(6) 0.0046(5) 0.0061(4) -0.0015(4) 0.0008(4) 0.0001(4)
+P4 P0+ 0.0040(6) 0.0056(5) 0.0073(5) 0.0001(4) 0.0015(4) 0.0002(3)
+P5 P0+ 0.0040(6) 0.0060(5) 0.0074(5) -0.0003(5) 0.0021(4) -0.0006(4)
+P6 P0+ 0.0046(6) 0.0051(5) 0.0053(5) -0.0003(4) 0.0013(4) 0.0003(4)
+P7 P0+ 0.0036(6) 0.0064(5) 0.0064(5) 0.0004(4) 0.0019(4) -0.0004(4)
+P8 P0+ 0.0045(6) 0.0057(6) 0.0063(5) 0.0010(4) 0.0009(4) -0.0002(4)
+#End of TTdata_251996-ICSD

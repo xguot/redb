@@ -1,0 +1,98 @@
+
+#(C) 2026 by FIZ Karlsruhe - Leibniz Institute for Information Infrastructure.  All rights reserved.
+data_6205-ICSD
+_database_code_ICSD 6205
+_audit_creation_date 1980-01-01
+_audit_update_record 2022-02-01
+_chemical_name_common
+
+;
+Calcium manganese dimagnesium diiron(III) dihydroxide tetrakis(phosphate(V))
+octahydrate
+;
+_chemical_formula_structural 'Ca Mn Mg2 Fe2 (O H)2 (P O4)4 (H2 O)8'
+_chemical_formula_sum 'H18 Ca1 Fe2 Mg2 Mn1 O26 P4'
+_chemical_name_structure_type CaMnMgFe2(OH)2(PO4)4(H2O)8
+_chemical_name_mineral Jahnsite-(CaMnMg)
+_exptl_crystal_density_diffrn 2.72
+_citation_title
+
+;
+Jahnsite, Ca Mn Mg2 (H2 O)8 Fe2 (O H)2 (P O4)4. A novel stereoisomerism of
+ligands about octahedral corner-chains
+;
+loop_
+_citation_id
+_citation_journal_full
+_citation_year
+_citation_journal_volume
+_citation_page_first
+_citation_page_last
+_citation_journal_id_ASTM
+primary 'American Mineralogist' 1974 59 964 973 AMMIAY
+loop_
+_citation_author_citation_id
+_citation_author_name
+primary 'Moore, P.B.'
+primary 'Araki, T.'
+_cell_length_a 14.94(2)
+_cell_length_b 7.14(1)
+_cell_length_c 9.93(1)
+_cell_angle_alpha 90.
+_cell_angle_beta 110.16(8)
+_cell_angle_gamma 90.
+_cell_volume 994.35
+_cell_formula_units_Z 2
+_space_group_name_H-M_alt 'P 1 2/a 1'
+_space_group_IT_number 13
+loop_
+_space_group_symop_id
+_space_group_symop_operation_xyz
+1 'x+1/2, -y, z'
+2 '-x, -y, -z'
+3 '-x+1/2, y, -z'
+4 'x, y, z'
+loop_
+_atom_type_symbol
+_atom_type_oxidation_number
+Fe3+ 3
+Mg2+ 2
+Ca2+ 2
+Mn2+ 2
+P5+ 5
+O2- -2
+P5+ 5
+O2- -2
+H1+ 1
+loop_
+_atom_site_label
+_atom_site_type_symbol
+_atom_site_symmetry_multiplicity
+_atom_site_Wyckoff_symbol
+_atom_site_fract_x
+_atom_site_fract_y
+_atom_site_fract_z
+_atom_site_B_iso_or_equiv
+_atom_site_occupancy
+Fe1 Fe3+ 2 a 0 0 0 1.58 1.
+Fe2 Fe3+ 2 c 0 0.5 0 1.7 1.
+Mg1 Mg2+ 2 d 0.5 0 0.5 1.21 1.
+Mg2 Mg2+ 2 f 0.25 0.4963(3) 0.5 0.96 1.
+Ca1 Ca2+ 2 e 0.25 -0.0249(3) 0 1.69 1.
+Mn1 Mn2+ 2 e 0.25 0.4775(2) 0 1.12 1.
+P1 P5+ 4 g 0.1830(1) 0.2615(2) 0.1881(2) 0.92 1.
+O1 O2- 4 g 0.2758(4) 0.2345(7) 0.1512(6) 1.83 1.
+O2 O2- 4 g 0.2041(4) 0.2956(7) 0.3462(6) 1.65 1.
+O3 O2- 4 g 0.1229(4) 0.0827(7) 0.1399(6) 1.57 1.
+O4 O2- 4 g 0.1369(3) 0.4352(6) 0.0941(5) 1.15 1.
+P2 P5+ 4 g 0.0813(1) 0.7476(2) 0.7978(2) 0.87 1.
+O5 O2- 4 g 0.1890(4) 0.6984(7) 0.8553(6) 1.52 1.
+O6 O2- 4 g 0.0497(3) 0.7802(7) 0.6381(5) 1.47 1.
+O7 O2- 4 g 0.0747(3) 0.9203(6) 0.8791(5) 1.29 1.
+O8 O2- 4 g 0.0245(3) 0.5881(6) 0.8314(5) 1.29 1.
+O9 O2- 4 g 0.0256(3) 0.7509(6) 0.0935(5) 1.06 1.
+O10 O2- 4 g 0.2231(4) 0.7185(8) 0.3445(6) 2.09 1.
+O11 O2- 4 g 0.4497(4) 0.2130(8) 0.3452(6) 2.37 1.
+O12 O2- 4 g 0.6307(4) -0.0066(8) 0.4629(6) 2.18 1.
+O13 O2- 4 g 0.3917(4) 0.5131(7) 0.5115(5) 1.72 1.
+#End of TTdata_6205-ICSD

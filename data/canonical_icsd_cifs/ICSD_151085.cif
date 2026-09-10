@@ -1,0 +1,99 @@
+
+#(C) 2026 by FIZ Karlsruhe - Leibniz Institute for Information Infrastructure.  All rights reserved.
+data_151085-ICSD
+_database_code_ICSD 151085
+_audit_creation_date 2025-02-01
+_audit_update_record 2026-02-01
+_chemical_name_common 'Iron germanide (1/1)'
+_chemical_formula_structural 'Fe Ge'
+_chemical_formula_sum 'Fe1 Ge1'
+_exptl_crystal_density_diffrn 7.38
+_diffrn_ambient_temperature 85.
+_citation_title
+
+;
+Discovery of a long-ranged charge order with 1/4 Ge1-dimerization in an
+antiferromagnetic Kagome metal
+;
+loop_
+_citation_id
+_citation_journal_full
+_citation_year
+_citation_journal_volume
+_citation_page_first
+_citation_page_last
+_citation_journal_id_ASTM
+primary 'Nature Communications' 2024 15 1 9 NCAOBW
+loop_
+_citation_author_citation_id
+_citation_author_name
+primary 'Chen, Ziyuan'
+primary 'Wu, Xueliang'
+primary 'Zhou, Shiming'
+primary 'Zhang, Jiakang'
+primary 'Yin, Ruotong'
+primary 'Li, Yuanji'
+primary 'Li, Mingzhe'
+primary 'Gong, Jiashuo'
+primary 'He, Mingquan'
+primary 'Chai, Yisheng'
+primary 'Zhou, Xiaoyuan'
+primary 'Wang, Yilin'
+primary 'Wang, Aifeng'
+primary 'Yan, Ya-Jun'
+primary 'Feng, Dong-Lai'
+_cell_length_a 9.9552(8)
+_cell_length_b 9.9552(8)
+_cell_length_c 8.0817(7)
+_cell_angle_alpha 90.
+_cell_angle_beta 90.
+_cell_angle_gamma 120.
+_cell_volume 693.64
+_cell_formula_units_Z 24
+_space_group_name_H-M_alt 'P -6 m 2'
+_space_group_IT_number 187
+loop_
+_space_group_symop_id
+_space_group_symop_operation_xyz
+1 'x, x-y, -z'
+2 '-x+y, y, -z'
+3 '-y, -x, -z'
+4 'x, x-y, z'
+5 '-x+y, y, z'
+6 '-y, -x, z'
+7 '-x+y, -x, -z'
+8 '-y, x-y, -z'
+9 'x, y, -z'
+10 '-x+y, -x, z'
+11 '-y, x-y, z'
+12 'x, y, z'
+loop_
+_atom_type_symbol
+_atom_type_oxidation_number
+Ge0+ 0
+Fe0+ 0
+Ge0+ 0
+loop_
+_atom_site_label
+_atom_site_type_symbol
+_atom_site_symmetry_multiplicity
+_atom_site_Wyckoff_symbol
+_atom_site_fract_x
+_atom_site_fract_y
+_atom_site_fract_z
+_atom_site_U_iso_or_equiv
+_atom_site_occupancy
+Ge1 Ge0+ 2 i 0.6667 0.3333 0.1656 0.006 1.
+Ge2 Ge0+ 6 n 0.1666 0.3332 0.2526 0.003 1.
+Fe1 Fe0+ 6 n 0.1661 0.083 0.253 0.001 1.
+Fe2 Fe0+ 12 o 0.4161 0.3343 0.2469 0.002 1.
+Fe3 Fe0+ 6 n 0.4171 0.5829 0.253 0.002 1.
+Ge3 Ge0+ 1 b 0 0 0.5 -0.002 1.
+Ge4 Ge0+ 1 d 0.3333 0.6667 0.5 0.005 1.
+Ge5 Ge0+ 3 k 0.344 0.172 0.5 0.006 1.
+Ge6 Ge0+ 3 k 0.5043 0.4957 0.5 -0.002 1.
+Ge7 Ge0+ 1 a 0 0 0 -0.003 1.
+Ge8 Ge0+ 1 c 0.3333 0.6667 0 0.007 1.
+Ge9 Ge0+ 3 j 0.3268 0.1634 0 0.006 1.
+Ge10 Ge0+ 3 j 0.4967 0.5032 0 -0.003 1.
+#End of TTdata_151085-ICSD

@@ -1,0 +1,118 @@
+
+#(C) 2026 by FIZ Karlsruhe - Leibniz Institute for Information Infrastructure.  All rights reserved.
+data_39404-ICSD
+_database_code_ICSD 39404
+_audit_creation_date 1992-01-20
+_audit_update_record 1998-06-26
+_chemical_name_common 'Aluminium manganese silicate oxide hydroxide *'
+_chemical_formula_structural
+
+;
+(Ca0.6 La0.2) (Ce0.5 La0.12 Nd0.15 Dy0.1 Pr0.05 Sm0.02) (Mg0.4 Fe0.15 Cr0.12
+Ti0.12 V0.09 Al0.12) Al Mn (Si O4) (Si2 O7) (O H) (F0.63 O0.37)
+;
+_chemical_formula_sum
+
+;
+H1 Al1.12 Ca0.6 Ce0.5 Cr0.12 Dy0.1 F0.63 Fe0.15 La0.32 Mg0.4 Mn1 Nd0.15 O12.37
+Pr0.05 Si3 Sm0.02 Ti0.12 V0.09
+;
+_chemical_name_mineral Dollaseite-(Ce)
+_exptl_crystal_density_diffrn 4.21
+_citation_title
+'Crystal structure of a new natural manganese silicate from the epidote group.'
+loop_
+_citation_id
+_citation_journal_full
+_citation_year
+_citation_journal_volume
+_citation_page_first
+_citation_page_last
+_citation_journal_id_ASTM
+primary Kristallografiya 1991 36 330 333 KRISAJ
+loop_
+_citation_author_citation_id
+_citation_author_name
+primary 'Sokolova, E.V.'
+primary 'Nadezhina, T.N.'
+primary 'Pautov, L.A.'
+_cell_length_a 8.903(6)
+_cell_length_b 5.748(3)
+_cell_length_c 10.107(7)
+_cell_angle_alpha 90.
+_cell_angle_beta 113.41(5)
+_cell_angle_gamma 90.
+_cell_volume 474.65
+_cell_formula_units_Z 2
+_space_group_name_H-M_alt 'P 1 21/m 1'
+_space_group_IT_number 11
+loop_
+_space_group_symop_id
+_space_group_symop_operation_xyz
+1 'x, -y+1/2, z'
+2 '-x, -y, -z'
+3 '-x, y+1/2, -z'
+4 'x, y, z'
+loop_
+_atom_type_symbol
+_atom_type_oxidation_number
+Ca2+ 2
+La3+ 3
+Ce3+ 3
+La3+ 3
+Nd3+ 3
+Dy3+ 3
+Pr3+ 3
+Sm3+ 3
+Mg2+ 2
+Fe3+ 3
+Cr3+ 3
+Ti4+ 4
+V5+ 5
+Al3+ 3
+Mn2+ 2
+Si4+ 4
+O2- -2
+H1+ 1
+F1- -1
+loop_
+_atom_site_label
+_atom_site_type_symbol
+_atom_site_symmetry_multiplicity
+_atom_site_Wyckoff_symbol
+_atom_site_fract_x
+_atom_site_fract_y
+_atom_site_fract_z
+_atom_site_B_iso_or_equiv
+_atom_site_occupancy
+Ca1 Ca2+ 2 e 0.2387(4) 0.25 0.8476(3) 1.26(7) 0.6
+La1 La3+ 2 e 0.2387(4) 0.25 0.8476(3) 1.26(7) 0.2
+Ce1 Ce3+ 2 e 0.4072(1) 0.25 0.5713(1) 1.13(2) 0.5
+La2 La3+ 2 e 0.4072(1) 0.25 0.5713(1) 1.13(2) 0.12
+Nd1 Nd3+ 2 e 0.4072(1) 0.25 0.5713(1) 1.13(2) 0.15
+Dy1 Dy3+ 2 e 0.4072(1) 0.25 0.5713(1) 1.13(2) 0.1
+Pr1 Pr3+ 2 e 0.4072(1) 0.25 0.5713(1) 1.13(2) 0.05
+Sm1 Sm3+ 2 e 0.4072(1) 0.25 0.5713(1) 1.13(2) 0.02
+Mg1 Mg2+ 2 a 0 0 0 1.2(1) 0.4
+Fe1 Fe3+ 2 a 0 0 0 1.2(1) 0.15
+Cr1 Cr3+ 2 a 0 0 0 1.2(1) 0.12
+Ti1 Ti4+ 2 a 0 0 0 1.2(1) 0.12
+V1 V5+ 2 a 0 0 0 1.2(1) 0.09
+Al1 Al3+ 2 a 0 0 0 1.2(1) 0.12
+Al2 Al3+ 2 c 0 0 0.5 0.4(1) 1.
+Mn1 Mn2+ 2 e 0.3182(4) 0.25 0.2058(3) 1.24(7) 1.
+Si1 Si4+ 2 e 0.6544(6) 0.25 0.9660(5) 0.8(1) 1.
+Si2 Si4+ 2 e 0.6941(6) 0.25 0.2822(5) 0.7(1) 1.
+Si3 Si4+ 2 e 0.8093(5) 0.25 0.6787(4) 0.8(1) 1.
+O1 O2- 4 f 0.2403(9) 0.989(1) 0.0223(7) 1.3(2) 1.
+O2 O2- 4 f 0.313(1) 0.973(1) 0.3586(9) 1.1(2) 1.
+O3 O2- 4 f 0.804(1) 0.008(1) 0.3302(9) 1.1(2) 1.
+O4 O2- 2 e 0.057(1) 0.25 0.137(1) 0.5(3) 1.
+O5 O2- 2 e 0.951(1) 0.25 0.845(1) 1.2(3) 1.
+O6 O2- 2 e 0.919(1) 0.25 0.578(1) 1.0(3) 1.
+O7 O2- 2 e 0.486(1) 0.25 0.823(1) 1.0(3) 1.
+O8 O2- 2 e 0.556(1) 0.25 0.349(1) 1.6(3) 1.
+O9 O2- 2 e 0.602(1) 0.25 0.105(1) 1.2(3) 1.
+O10 O2- 2 e 0.091(1) 0.25 0.432(1) 0.9(3) 1.
+H1 H1+ 2 e 0.094 0.25 0.343 . 1.
+#End of TTdata_39404-ICSD

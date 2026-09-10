@@ -1,0 +1,77 @@
+
+#(C) 2026 by FIZ Karlsruhe - Leibniz Institute for Information Infrastructure.  All rights reserved.
+data_193189-ICSD
+_database_code_ICSD 193189
+_audit_creation_date 2015-08-01
+_chemical_name_common 'Bismuth manganate'
+_chemical_formula_structural 'Bi (Mn O3)'
+_chemical_formula_sum 'Bi1 Mn1 O3'
+_exptl_crystal_density_diffrn 8.34
+_diffrn_ambient_temperature 300.
+_citation_title
+
+;
+Single-crystalline Bi Mn O3 studied by temperature-dependent X-ray diffraction
+and Raman spectroscopy
+;
+loop_
+_citation_id
+_citation_journal_full
+_citation_year
+_citation_journal_volume
+_citation_page_first
+_citation_page_last
+_citation_journal_id_ASTM
+primary 'Physical Review B: Condensed Matter and Materials Physics' 2014 89 1 6
+PRBMDO
+loop_
+_citation_author_citation_id
+_citation_author_name
+primary 'Toulemonde, P.'
+primary 'Bordet, P.'
+primary 'Bouvier, P.'
+primary 'Kreisel, J.'
+_cell_length_a 9.552(1)
+_cell_length_b 5.627(1)
+_cell_length_c 9.878(1)
+_cell_angle_alpha 90.
+_cell_angle_beta 110.70(1)
+_cell_angle_gamma 90.
+_cell_volume 496.66
+_cell_formula_units_Z 8
+_space_group_name_H-M_alt 'C 1 2/c 1'
+_space_group_IT_number 15
+loop_
+_space_group_symop_id
+_space_group_symop_operation_xyz
+1 'x, -y, z+1/2'
+2 '-x, -y, -z'
+3 '-x, y, -z+1/2'
+4 'x, y, z'
+5 'x+1/2, -y+1/2, z+1/2'
+6 '-x+1/2, -y+1/2, -z'
+7 '-x+1/2, y+1/2, -z+1/2'
+8 'x+1/2, y+1/2, z'
+loop_
+_atom_type_symbol
+_atom_type_oxidation_number
+Bi3+ 3
+Mn3+ 3
+O2- -2
+loop_
+_atom_site_label
+_atom_site_type_symbol
+_atom_site_symmetry_multiplicity
+_atom_site_Wyckoff_symbol
+_atom_site_fract_x
+_atom_site_fract_y
+_atom_site_fract_z
+_atom_site_U_iso_or_equiv
+_atom_site_occupancy
+Bi1 Bi3+ 8 f 0.13663(4) -0.21890(7) 0.12656(4) 0.00745(10) 1.
+Mn1 Mn3+ 4 e 0 0.2106(4) 0.25 0.0055(5) 1.
+Mn2 Mn3+ 4 c 0.25 0.25 0 0.0040(5) 1.
+O1 O2- 8 f 0.0993(8) 0.1724(15) 0.0822(9) 0.009(2) 1.
+O2 O2- 8 f 0.3537(8) 0.4519(14) 0.1635(8) 0.0089(19) 1.
+O3 O2- 8 f 0.1444(8) 0.4283(17) 0.3660(9) 0.014(2) 1.
+#End of TTdata_193189-ICSD

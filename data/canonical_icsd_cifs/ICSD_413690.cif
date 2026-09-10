@@ -1,0 +1,88 @@
+
+#(C) 2026 by FIZ Karlsruhe - Leibniz Institute for Information Infrastructure.  All rights reserved.
+data_413690-ICSD
+_database_code_ICSD 413690
+_audit_creation_date 2005-10-01
+_chemical_name_common Molybdenum(III)tribromide
+_chemical_formula_structural 'Mo Br3'
+_chemical_formula_sum 'Br3 Mo1'
+_chemical_name_structure_type MoBr3
+_exptl_crystal_density_diffrn 4.85
+_citation_title
+
+;
+Order-disorder transformation in Ru Br3 and Mo Br3: A two-dimensional Ising
+model
+;
+loop_
+_citation_id
+_citation_journal_full
+_citation_year
+_citation_journal_volume
+_citation_page_first
+_citation_page_last
+_citation_journal_id_ASTM
+primary 'Chemistry of Materials' 2004 16 3895 3903 CMATEX
+loop_
+_citation_author_citation_id
+_citation_author_name
+primary 'Merlino, S.'
+primary 'Labella, L.'
+primary 'Marchetti, F.'
+primary 'Toscani, S.'
+_cell_length_a 6.6046(9)
+_cell_length_b 11.4419(17)
+_cell_length_c 6.0772(7)
+_cell_angle_alpha 90.
+_cell_angle_beta 90.
+_cell_angle_gamma 90.
+_cell_volume 459.25
+_cell_formula_units_Z 4
+_space_group_name_H-M_alt 'P n m m Z'
+_space_group_IT_number 59
+loop_
+_space_group_symop_id
+_space_group_symop_operation_xyz
+1 '-x, y+1/2, z+1/2'
+2 '-x, y+1/2, -z'
+3 '-x, -y, z+1/2'
+4 '-x, -y, -z'
+5 'x, -y+1/2, -z+1/2'
+6 'x, -y+1/2, z'
+7 'x, y, -z+1/2'
+8 'x, y, z'
+loop_
+_atom_type_symbol
+_atom_type_oxidation_number
+Mo3+ 3
+Br1- -1
+loop_
+_atom_site_label
+_atom_site_type_symbol
+_atom_site_symmetry_multiplicity
+_atom_site_Wyckoff_symbol
+_atom_site_fract_x
+_atom_site_fract_y
+_atom_site_fract_z
+_atom_site_U_iso_or_equiv
+_atom_site_occupancy
+Mo1 Mo3+ 4 e 0.2539(3) 0.25 0.0135(3) 0.0219(4) 1
+Br1 Br1- 4 f 0.4082(3) 0.40454(15) -0.25 0.0270(5) 1
+Br2 Br1- 4 f 0.0931(3) 0.41040(16) 0.25 0.0275(5) 1
+Br3 Br1- 2 a 0.5727(4) 0.25 0.25 0.0280(7) 1
+Br4 Br1- 2 b -0.0573(4) 0.25 -0.25 0.0256(7) 1
+loop_
+_atom_site_aniso_label
+_atom_site_aniso_type_symbol
+_atom_site_aniso_U_11
+_atom_site_aniso_U_22
+_atom_site_aniso_U_33
+_atom_site_aniso_U_12
+_atom_site_aniso_U_13
+_atom_site_aniso_U_23
+Mo1 Mo3+ 0.0179(5) 0.0178(5) 0.0299(10) 0. -0.0022(6) 0.
+Br1 Br1- 0.0323(9) 0.0247(10) 0.0239(14) -0.0061(8) 0. 0.
+Br2 Br1- 0.0347(9) 0.0248(10) 0.0231(14) 0.0074(8) 0. 0.
+Br3 Br1- 0.0206(11) 0.0386(15) 0.0249(19) 0. 0. 0.
+Br4 Br1- 0.0193(11) 0.0353(15) 0.0224(18) 0. 0. 0.
+#End of TTdata_413690-ICSD

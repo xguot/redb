@@ -1,0 +1,82 @@
+
+#(C) 2026 by FIZ Karlsruhe - Leibniz Institute for Information Infrastructure.  All rights reserved.
+data_19237-ICSD
+_database_code_ICSD 19237
+_audit_creation_date 2021-08-01
+_chemical_name_common 'Thulium iron silicon carbide (2/2/2/1)'
+_chemical_formula_structural 'Tm2 Fe2 Si2 C'
+_chemical_formula_sum 'C1 Fe2 Si2 Tm2'
+_chemical_name_structure_type Ho2Cr2C3
+_exptl_crystal_density_diffrn 8.25
+_diffrn_ambient_temperature 2.35
+_citation_title
+
+;
+Magnetic structures of R$_2$Fe$_2$Si$_2$C intermetallic compounds: Evolution
+to Er$_2$Fe$_2$Si$_2$C and Tm$_2$Fe$_2$Si$_2$C
+;
+loop_
+_citation_id
+_citation_journal_full
+_citation_year
+_citation_journal_volume
+_citation_page_first
+_citation_page_last
+_citation_journal_id_ASTM
+primary 'Physical Review B' 2019 99 1 12 PRBHB7
+loop_
+_citation_author_citation_id
+_citation_author_name
+primary 'Susilo, R.A.'
+primary 'Rocquefelte, X.'
+primary 'Cadogan, J.M.'
+primary 'Bruyer, E.'
+primary 'Lafargue-Dit-Hauret, W.'
+primary 'Hutchison, W.D.'
+primary 'Avdeev, M.'
+primary 'Ryan, D.H.'
+primary 'Namiki, T.'
+primary 'Campbell, S.J.'
+_cell_length_a 10.458(1)
+_cell_length_b 3.8792(4)
+_cell_length_c 6.6185(6)
+_cell_angle_alpha 90.
+_cell_angle_beta 129.06(1)
+_cell_angle_gamma 90.
+_cell_volume 208.49
+_cell_formula_units_Z 2
+_space_group_name_H-M_alt 'C 1 2/m 1'
+_space_group_IT_number 12
+loop_
+_space_group_symop_id
+_space_group_symop_operation_xyz
+1 '-x, y, -z'
+2 '-x, -y, -z'
+3 'x, -y, z'
+4 'x, y, z'
+5 '-x+1/2, y+1/2, -z'
+6 '-x+1/2, -y+1/2, -z'
+7 'x+1/2, -y+1/2, z'
+8 'x+1/2, y+1/2, z'
+loop_
+_atom_type_symbol
+_atom_type_oxidation_number
+Tm0+ 0
+Fe0+ 0
+Si0+ 0
+C0+ 0
+loop_
+_atom_site_label
+_atom_site_type_symbol
+_atom_site_symmetry_multiplicity
+_atom_site_Wyckoff_symbol
+_atom_site_fract_x
+_atom_site_fract_y
+_atom_site_fract_z
+_atom_site_B_iso_or_equiv
+_atom_site_occupancy
+Tm1 Tm0+ 4 i 0.561(1) 0 0.293(3) . 1.
+Fe1 Fe0+ 4 i 0.206(1) 0 0.098(3) . 1.
+Si1 Si0+ 4 i 0.156(3) 0 0.709(4) . 1.
+C1 C0+ 2 d 0.5 0 0.5 . 1.
+#End of TTdata_19237-ICSD

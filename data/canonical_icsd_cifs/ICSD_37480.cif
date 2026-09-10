@@ -1,0 +1,77 @@
+
+#(C) 2026 by FIZ Karlsruhe - Leibniz Institute for Information Infrastructure.  All rights reserved.
+data_37480-ICSD
+_database_code_ICSD 37480
+_audit_creation_date 2022-08-01
+_chemical_name_common 'Bismuth ferrite'
+_chemical_formula_structural 'Bi Fe O3'
+_chemical_formula_sum 'Bi1 Fe1 O3'
+_chemical_name_structure_type BiFeO3(hR5)
+_exptl_crystal_density_diffrn 8.33
+_citation_title
+'Shape-dependent magnetoelectric coupling in nanoscale BiFeO$_3$'
+loop_
+_citation_id
+_citation_journal_full
+_citation_year
+_citation_journal_volume
+_citation_page_first
+_citation_page_last
+_citation_journal_id_ASTM
+primary 'Journal of Alloys and Compounds' 2019 772 193 198 JALCEU
+loop_
+_citation_author_citation_id
+_citation_author_name
+primary 'Sahoo, Aditi'
+primary 'Bhattacharya, Dipten'
+_cell_length_a 5.5807
+_cell_length_b 5.5807
+_cell_length_c 6.9358
+_cell_angle_alpha 90.
+_cell_angle_beta 90.
+_cell_angle_gamma 120.
+_cell_volume 187.07
+_cell_formula_units_Z 3
+_space_group_name_H-M_alt 'R 3 m H'
+_space_group_IT_number 160
+loop_
+_space_group_symop_id
+_space_group_symop_operation_xyz
+1 '-x+y, y, z'
+2 'x, x-y, z'
+3 '-y, -x, z'
+4 '-x+y, -x, z'
+5 '-y, x-y, z'
+6 'x, y, z'
+7 '-x+y+2/3, y+1/3, z+1/3'
+8 'x+2/3, x-y+1/3, z+1/3'
+9 '-y+2/3, -x+1/3, z+1/3'
+10 '-x+y+2/3, -x+1/3, z+1/3'
+11 '-y+2/3, x-y+1/3, z+1/3'
+12 'x+2/3, y+1/3, z+1/3'
+13 '-x+y+1/3, y+2/3, z+2/3'
+14 'x+1/3, x-y+2/3, z+2/3'
+15 '-y+1/3, -x+2/3, z+2/3'
+16 '-x+y+1/3, -x+2/3, z+2/3'
+17 '-y+1/3, x-y+2/3, z+2/3'
+18 'x+1/3, y+2/3, z+2/3'
+loop_
+_atom_type_symbol
+_atom_type_oxidation_number
+Bi3+ 3
+Fe3+ 3
+O2- -2
+loop_
+_atom_site_label
+_atom_site_type_symbol
+_atom_site_symmetry_multiplicity
+_atom_site_Wyckoff_symbol
+_atom_site_fract_x
+_atom_site_fract_y
+_atom_site_fract_z
+_atom_site_B_iso_or_equiv
+_atom_site_occupancy
+Bi1 Bi3+ 3 a 0 0 0 . 1.
+Fe1 Fe3+ 3 a 0 0 0.4403 . 1.
+O1 O2- 9 b 0.4793 0.5207 -0.063 . 1.
+#End of TTdata_37480-ICSD

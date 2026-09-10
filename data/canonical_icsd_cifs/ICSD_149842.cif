@@ -1,0 +1,116 @@
+
+#(C) 2026 by FIZ Karlsruhe - Leibniz Institute for Information Infrastructure.  All rights reserved.
+data_149842-ICSD
+_database_code_ICSD 149842
+_audit_creation_date 2025-02-01
+_chemical_name_common 'Europium(II) ditin(II) diphosphide'
+_chemical_formula_structural 'Eu Sn2 P2'
+_chemical_formula_sum 'Eu1 P2 Sn2'
+_exptl_crystal_density_diffrn 5.91
+_diffrn_ambient_temperature 293.
+_citation_title
+'A new magnetic topological quantum material candidate by design'
+loop_
+_citation_id
+_citation_journal_full
+_citation_year
+_citation_journal_volume
+_citation_page_first
+_citation_page_last
+_citation_journal_id_ASTM
+primary 'ACS Central Science' 2019 5 900 910 ACSCII
+loop_
+_citation_author_citation_id
+_citation_author_name
+primary 'Gui, Xin'
+primary 'Pletikosic, Ivo'
+primary 'Cao, Huibo'
+primary 'Tien, Hung-Ju'
+primary 'Xu, Xitong'
+primary 'Zhong, Ruidan'
+primary 'Wang, Guangqiang'
+primary 'Jia, Shuang'
+primary 'Valla, Tonica'
+primary 'Xie, Weiwei'
+primary 'Cava, Robert J.'
+_cell_length_a 4.0967(6)
+_cell_length_b 4.0967(6)
+_cell_length_c 26.162(5)
+_cell_angle_alpha 90
+_cell_angle_beta 90
+_cell_angle_gamma 120
+_cell_volume 380.25
+_cell_formula_units_Z 3
+_space_group_name_H-M_alt 'R -3 m H'
+_space_group_IT_number 166
+loop_
+_space_group_symop_id
+_space_group_symop_operation_xyz
+1 'x-y, -y, -z'
+2 '-x, -x+y, -z'
+3 'y, x, -z'
+4 'x-y, x, -z'
+5 'y, -x+y, -z'
+6 '-x, -y, -z'
+7 '-x+y, y, z'
+8 'x, x-y, z'
+9 '-y, -x, z'
+10 '-x+y, -x, z'
+11 '-y, x-y, z'
+12 'x, y, z'
+13 'x-y+2/3, -y+1/3, -z+1/3'
+14 '-x+2/3, -x+y+1/3, -z+1/3'
+15 'y+2/3, x+1/3, -z+1/3'
+16 'x-y+2/3, x+1/3, -z+1/3'
+17 'y+2/3, -x+y+1/3, -z+1/3'
+18 '-x+2/3, -y+1/3, -z+1/3'
+19 '-x+y+2/3, y+1/3, z+1/3'
+20 'x+2/3, x-y+1/3, z+1/3'
+21 '-y+2/3, -x+1/3, z+1/3'
+22 '-x+y+2/3, -x+1/3, z+1/3'
+23 '-y+2/3, x-y+1/3, z+1/3'
+24 'x+2/3, y+1/3, z+1/3'
+25 'x-y+1/3, -y+2/3, -z+2/3'
+26 '-x+1/3, -x+y+2/3, -z+2/3'
+27 'y+1/3, x+2/3, -z+2/3'
+28 'x-y+1/3, x+2/3, -z+2/3'
+29 'y+1/3, -x+y+2/3, -z+2/3'
+30 '-x+1/3, -y+2/3, -z+2/3'
+31 '-x+y+1/3, y+2/3, z+2/3'
+32 'x+1/3, x-y+2/3, z+2/3'
+33 '-y+1/3, -x+2/3, z+2/3'
+34 '-x+y+1/3, -x+2/3, z+2/3'
+35 '-y+1/3, x-y+2/3, z+2/3'
+36 'x+1/3, y+2/3, z+2/3'
+loop_
+_atom_type_symbol
+_atom_type_oxidation_number
+Eu2+ 2
+Sn2+ 2
+P3- -3
+loop_
+_atom_site_label
+_atom_site_type_symbol
+_atom_site_symmetry_multiplicity
+_atom_site_Wyckoff_symbol
+_atom_site_fract_x
+_atom_site_fract_y
+_atom_site_fract_z
+_atom_site_U_iso_or_equiv
+_atom_site_occupancy
+Eu1 Eu2+ 3 a 0. 0. 0. 0.00882(13) 1
+Sn1 Sn2+ 6 c 0. 0. 0.21120(2) 0.01172(14) 1
+P1 P3- 6 c 0. 0. 0.40527(6) 0.0087(3) 1
+loop_
+_atom_site_aniso_label
+_atom_site_aniso_type_symbol
+_atom_site_aniso_U_11
+_atom_site_aniso_U_22
+_atom_site_aniso_U_33
+_atom_site_aniso_U_12
+_atom_site_aniso_U_13
+_atom_site_aniso_U_23
+Eu1 Eu2+ 0.00785(16) 0.00785(16) 0.01075(19) 0.00393(8) 0. 0.
+Sn1 Sn2+ 0.01111(17) 0.01111(17) 0.0129(2) 0.00556(8) 0. 0.
+P1 P3- 0.0087(4) 0.0087(4) 0.0089(5) 0.0043(2) 0. 0.
+#End of TTdata_149842-ICSD
