@@ -1,0 +1,49 @@
+{
+  "composition_count": 102,
+  "crystal_system_counts": {
+    "Cubic": 473,
+    "Hexagonal": 473,
+    "Monoclinic": 473,
+    "Orthorhombic": 473,
+    "Tetragonal": 473,
+    "Triclinic": 473,
+    "Trigonal": 473
+  },
+  "database": "rareeart_demo",
+  "generator_version": 2,
+  "grade_counts": {
+    "A": 775,
+    "B": 775,
+    "C": 2324,
+    "Not usable": 774
+  },
+  "normalized_measurements": 3522,
+  "schema_sha256": "5a0e574294bba3b0d52d3561b6bc6981318072b89c593bed129ec59e1fd6d23e",
+  "seed": 4750,
+  "sql_bytes": 6741454,
+  "sql_sha256": "e0c9ebffaf49b6fb27429739377b3997b737a57a38f466144ac31242001fdf07",
+  "structure_only_compositions": 26,
+  "structure_only_count": 832,
+  "synthetic": true,
+  "table_counts": {
+    "Measurement": 4648,
+    "Publication": 1232,
+    "Publication_Authors": 2464,
+    "Space_Groups": 7,
+    "Structure": 3311,
+    "Symmetry_Combined_A_terms": 192,
+    "Symmetry_Combined_B_terms": 192,
+    "User": 5,
+    "atom_site_data": 14282,
+    "author_data": 6622,
+    "cell_parameters": 3311,
+    "cif_metadata": 3311,
+    "experimental_details": 3311,
+    "point_group_symmetry": 3311,
+    "publication_data": 3311,
+    "refinement_details": 3311,
+    "symmetry_data": 3311,
+    "symmetry_data_combined": 32,
+    "symmetry_positions": 15136
+  }
+}

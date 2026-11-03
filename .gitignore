@@ -1,0 +1,65 @@
+# LaTeX build artifacts (rebuild with `make proposal`)
+*.aux
+*.log
+*.out
+*.toc
+*.fls
+*.fdb_latexmk
+*.synctex.gz
+
+# Emacs / AUCTeX
+.auctex-auto/
+auto/
+
+# CodeWhale agent state
+.codewhale/
+
+# macOS
+.DS_Store
+
+# Milestone 2 regenerable artifacts (rebuild with bash db/mysql/load.sh)
+evidence/
+
+# Only independently generated, reviewed demo data belongs in this repository.
+/data/
+/.local/
+/.aws/
+.env
+.env.*
+!.env.example
+*.cif
+*.CIF
+*.csv
+*.tsv
+*.parquet
+*.h5
+*.hdf5
+*.sqlite
+*.sqlite3
+*.db
+*.dump
+*.bundle
+*.zip
+*.gz
+*.tar
+*.tgz
+*.pdf
+*.png
+*.jpg
+*.jpeg
+*.gif
+*.webp
+*.ppt
+*.pptx
+*.doc
+*.docx
+*.xls
+*.xlsx
+/milestone*.sql
+/rareeart_project.sql
+/db/mysql/02_seed_staging.sql
+/db/mysql/03_seed_curated.sql
+/docs/milestone2/
+/docs/proposal/
+__pycache__/
+*.pyc
