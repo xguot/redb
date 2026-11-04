@@ -23,7 +23,7 @@ from mysql_client import build_command, query_rows, run_sql
 
 ROOT = Path(__file__).resolve().parents[1]
 DEFAULT_MIGRATIONS_DIR = ROOT / "db/migrations"
-FILENAME = re.compile(r"^(\d{4})_([a-z0-9_]+)\.sql$")
+FILENAME = re.compile(r"^(\d{3,4})_([a-z0-9_]+)\.sql$")
 FORBIDDEN = re.compile(r"^\s*(DROP|TRUNCATE|RENAME)\b", re.IGNORECASE)
 
 TRACKING_DDL = (
@@ -42,6 +42,8 @@ def load_migrations(directory):
     found = {}
     for path in sorted(directory.iterdir()):
         match = FILENAME.match(path.name)
+        if not match and path.suffix == '.sql':
+            raise ValueError(f"Invalid migration filename: {path.name}")
         if not match:
             continue
         version = int(match.group(1))
@@ -49,6 +51,8 @@ def load_migrations(directory):
             raise ValueError(f"Duplicate migration version {version:04d}")
         checksum = hashlib.sha256(path.read_bytes()).hexdigest()
         found[version] = (match.group(2), path, checksum)
+    if sorted(found) != list(range(1, len(found) + 1)):
+        raise ValueError("Migration versions must be contiguous starting at 1")
     return [(version, *found[version]) for version in sorted(found)]
 
 
@@ -83,6 +87,11 @@ def plan_migrations(applied, migrations):
     """Split migrations into pending files and applied files with drift."""
     pending = []
     drift = []
+    available = {row[0] for row in migrations}
+    if set(applied) - available:
+        raise ValueError("Database contains unknown migrations")
+    if sorted(applied) != list(range(1, len(applied) + 1)):
+        raise ValueError("Applied migrations have a missing predecessor")
     for version, name, path, checksum in migrations:
         if version in applied:
             recorded = applied[version]
@@ -134,8 +143,12 @@ def main():
     print(f"client: {args.mysql}")
     print(f"server: {version_rows[0][0] if version_rows else 'unknown'}")
 
-    ensure_tracking_table(command)
-    applied = applied_checksums(command)
+    if args.check:
+        exists = query_rows(command, "SELECT COUNT(*) FROM information_schema.tables WHERE table_schema = DATABASE() AND table_name = 'schema_migrations';")
+        applied = applied_checksums(command) if exists and exists[0][0] == '1' else {}
+    else:
+        ensure_tracking_table(command)
+        applied = applied_checksums(command)
     pending, drift = plan_migrations(applied, migrations)
 
     if drift:

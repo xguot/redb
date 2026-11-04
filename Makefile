@@ -1,7 +1,7 @@
 # Synthetic-only checks and optional schema-diagram rendering.
 # Migration targets drive the mysql client; configure MYSQL and DB as needed.
 # Credentials come from the client environment (for example MYSQL_PWD).
-.PHONY: check hooks er migrate verify-db backfill
+.PHONY: check hooks er migrate verify-db backfill setup-demo verify-app
 
 MYSQL ?= mysql
 DB ?= rareeart_demo
@@ -20,6 +20,12 @@ verify-db:
 
 backfill:
 	python3 -B scripts/backfill_app_lookups.py --apply --mysql $(MYSQL) --database $(DB)
+
+setup-demo:
+	python3 -B scripts/setup_demo.py --mysql $(MYSQL) --database $(DB)
+
+verify-app:
+	python3 -B scripts/verify_application_db.py --mysql $(MYSQL) --database $(DB)
 
 hooks:
 	git config core.hooksPath .githooks

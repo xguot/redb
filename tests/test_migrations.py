@@ -14,6 +14,7 @@ import subprocess
 import sys
 import tempfile
 import unittest
+import uuid
 
 ROOT = Path(__file__).resolve().parents[1]
 SCRIPTS = ROOT / "scripts"
@@ -53,7 +54,9 @@ def save_state(state):
     json.dump(state, open(STATE, "w"))
 
 
-if "SELECT VERSION()" in sql:
+if "information_schema.tables" in sql:
+    print('1' if load_state() else '0')
+elif "SELECT VERSION()" in sql:
     print(os.environ.get("FAKE_VERSION", "10.4.28-MariaDB"))
 elif "FROM `schema_migrations`" in sql:
     for version, name, checksum in load_state():
@@ -131,6 +134,18 @@ class ScriptCase(unittest.TestCase):
 
 
 class MigrationLoaderTests(unittest.TestCase):
+    def test_repository_migrations_are_discovered(self):
+        migrations = run_migrations.load_migrations(ROOT / 'db/migrations')
+        self.assertEqual([row[0] for row in migrations], list(range(1, 10)))
+
+    def test_missing_predecessor_is_rejected(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            (Path(tmp) / '003_gap.sql').write_text('SELECT 1;')
+            with self.assertRaises(ValueError):
+                run_migrations.load_migrations(Path(tmp))
+        with self.assertRaises(ValueError):
+            run_migrations.plan_migrations({2: ('gap', 'a'*64)}, [])
+
     def test_load_migrations_orders_and_ignores_other_files(self):
         with tempfile.TemporaryDirectory() as tmp:
             directory = Path(tmp)
@@ -160,7 +175,7 @@ class MigrationLoaderTests(unittest.TestCase):
                 run_migrations.check_additive(migrations)
         with tempfile.TemporaryDirectory() as tmp:
             directory = Path(tmp)
-            (directory / "0002_safe.sql").write_text(
+            (directory / "0001_safe.sql").write_text(
                 "-- DROP TABLE mention inside a comment\nCREATE TABLE t (id INT);"
             )
             migrations = run_migrations.load_migrations(directory)
@@ -377,14 +392,8 @@ class LiveDatabaseTests(unittest.TestCase):
 
     @classmethod
     def setUpClass(cls):
-        cls.database = "migrations_test_demo"
+        cls.database = "migrations_" + uuid.uuid4().hex[:12] + "_demo"
         command = [MYSQL, "--batch", "--skip-column-names"]
-        subprocess.run(
-            command + ["-e", f"DROP DATABASE IF EXISTS `{cls.database}`;"],
-            capture_output=True,
-            text=True,
-            check=True,
-        )
         seed = (ROOT / "db/demo/synthetic_demo.sql").read_text().replace(
             "rareeart_demo", cls.database
         )
@@ -411,11 +420,79 @@ class LiveDatabaseTests(unittest.TestCase):
     def test_seed_migrations_backfill_and_manifest(self):
         result = self.run_script(SCRIPTS / "run_migrations.py")
         self.assertEqual(result.returncode, 0, result.stderr)
-        self.assertIn("applied 8 migration(s)", result.stdout)
+        self.assertIn("applied 9 migration(s)", result.stdout)
         result = self.run_script(SCRIPTS / "run_migrations.py", "--check")
         self.assertEqual(result.returncode, 0, result.stderr)
         result = self.run_script(SCRIPTS / "verify_manifest_sql.py")
         self.assertEqual(result.returncode, 0, result.stderr)
+
+        result = self.run_script(SCRIPTS / 'backfill_app_lookups.py', '--apply')
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+        result = self.run_script(SCRIPTS / 'verify_application_db.py', '--baseline')
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+
+        def sql(text, fail=False):
+            result = subprocess.run([MYSQL, '--database=' + self.database, '--batch', '--skip-column-names'],
+                                    input=text, capture_output=True, text=True)
+            if fail:
+                self.assertNotEqual(result.returncode, 0, text)
+            else:
+                self.assertEqual(result.returncode, 0, result.stderr)
+            return result.stdout.strip()
+
+        for invalid in (
+            "UPDATE Measurement SET raw_properties='{' WHERE measurement_id=1;",
+            "UPDATE Measurement SET structure_id=999999 WHERE measurement_id=1;",
+            "UPDATE Measurement SET grade='Z' WHERE measurement_id=1;",
+            "UPDATE Measurement SET grade='Not usable',not_usable_reason_code=NULL WHERE measurement_id=1;",
+            "UPDATE Measurement SET review_status='approved',grade=NULL WHERE measurement_id=1;",
+            "UPDATE Measurement SET review_status='pending',grade=NULL,not_usable_reason_code='#01' WHERE measurement_id=1;",
+            "UPDATE User SET role='administrator' WHERE user_id=1;",
+        ):
+            sql(invalid, fail=True)
+        before = sql('SELECT revision FROM Dataset_Version;')
+        sql("START TRANSACTION; UPDATE Measurement SET review_status='pending' WHERE measurement_id=1; "
+            "INSERT INTO Audit_Snapshot(table_name,record_id,action,before_state,changed_by) "
+            "SELECT 'Measurement',1,'update',JSON_OBJECT('grade',grade),1 FROM Measurement WHERE measurement_id=1; "
+            "UPDATE Measurement SET structure_id=999999 WHERE measurement_id=1; COMMIT;", fail=True)
+        self.assertEqual(sql('SELECT COUNT(*) FROM Audit_Snapshot;'), '0')
+        self.assertEqual(sql('SELECT revision FROM Dataset_Version;'), before)
+        self.assertEqual(sql("SELECT review_status FROM Measurement WHERE measurement_id=1;"), 'approved')
+
+        # New submissions omit both grade and the original source index.
+        identity = sql("INSERT INTO Measurement(structure_id,publication_id,submitted_by,raw_properties) "
+                       "SELECT 1,1,3,JSON_OBJECT('synthetic',TRUE); SELECT LAST_INSERT_ID();")
+        self.assertEqual(sql('SELECT COUNT(*) FROM usable_magnetic_properties WHERE measurement_id='+identity+';'), '0')
+        sql("INSERT INTO Audit_Snapshot(table_name,record_id,action,before_state,changed_by) "
+            "SELECT 'Measurement',measurement_id,'delete',raw_properties,3 FROM Measurement WHERE measurement_id="+identity+';')
+        # Setup rerun must leave the new submission and original edits untouched.
+        sql("UPDATE Measurement SET raw_properties=JSON_SET(raw_properties,'$.demo_edit',TRUE) WHERE measurement_id=1;")
+        result = self.run_script(SCRIPTS / 'setup_demo.py')
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+        self.assertEqual(sql('SELECT COUNT(*) FROM Measurement WHERE measurement_id='+identity+';'), '1')
+        self.assertEqual(sql("SELECT JSON_EXTRACT(raw_properties,'$.demo_edit') FROM Measurement WHERE measurement_id=1;"), 'true')
+        sql('DELETE FROM Measurement WHERE measurement_id='+identity+';')
+        self.assertEqual(sql('SELECT COUNT(*) FROM Audit_Snapshot;'), '1')
+        self.assertGreater(int(sql('SELECT revision FROM Dataset_Version;')), int(before))
+
+        dump_client = os.environ.get('REDB_TEST_MYSQLDUMP')
+        if dump_client:
+            restore = self.database.replace('_demo', '_restore_demo')
+            exported = subprocess.run([dump_client, '--single-transaction', '--routines', '--triggers',
+                                       '--set-gtid-purged=OFF', '--no-tablespaces', self.database],
+                                      capture_output=True, check=True)
+            try:
+                sql('CREATE DATABASE `'+restore+'`;')
+                restored = subprocess.run([MYSQL, '--database='+restore], input=exported.stdout, capture_output=True)
+                self.assertEqual(restored.returncode, 0, restored.stderr.decode())
+                verify = subprocess.run([sys.executable, '-B', str(SCRIPTS/'verify_application_db.py'),
+                                         '--mysql', MYSQL, '--database', restore, '--baseline'], capture_output=True, text=True)
+                self.assertEqual(verify.returncode, 0, verify.stdout+verify.stderr)
+                audit = subprocess.run([MYSQL, '--database='+restore, '--batch', '--skip-column-names',
+                                        '-e', 'SELECT COUNT(*) FROM Audit_Snapshot;'], capture_output=True, text=True, check=True)
+                self.assertEqual(audit.stdout.strip(), '1')
+            finally:
+                sql('DROP DATABASE IF EXISTS `'+restore+'`;')
         result = self.run_script(SCRIPTS / "backfill_app_lookups.py", "--apply")
         self.assertEqual(result.returncode, 0, result.stderr)
         result = self.run_script(SCRIPTS / "verify_manifest_sql.py")

@@ -16,8 +16,10 @@ def build_command(mysql, database, host, port, user, socket):
         "--batch",
         "--skip-column-names",
         "--default-character-set=utf8mb4",
-        f"--database={database}",
     ]
+    if database:
+        command.append(f"--database={database}")
+    command.extend(["--init-command=SET SESSION sql_mode='STRICT_TRANS_TABLES,ONLY_FULL_GROUP_BY,ERROR_FOR_DIVISION_BY_ZERO,NO_ENGINE_SUBSTITUTION'"])
     if host:
         command.append(f"--host={host}")
     if port:

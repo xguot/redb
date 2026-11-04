@@ -13,6 +13,7 @@ pipe the SQL into the mysql client instead of printing it.
 """
 
 import argparse
+import hashlib
 import importlib.util
 import json
 import re
@@ -157,6 +158,7 @@ def render_backfill(demo, manifest, tables):
         "SET NAMES utf8mb4;",
         "START TRANSACTION;",
         *render_compositions(demo, tables),
+        "UPDATE `Structure` s JOIN `Composition` c ON c.`canonical_formula` = s.`canonical_formula` SET s.`composition_id` = c.`composition_id` WHERE s.`source_database` = 'SYNTHETIC' AND s.`composition_id` IS NULL;",
         *render_normalized_properties(demo, tables),
         *render_dataset_version(demo, manifest),
         "COMMIT;",
@@ -168,6 +170,9 @@ def render_backfill(demo, manifest, tables):
 def verify_determinism(demo, manifest):
     """Rebuild the dataset and compare its summary with the manifest."""
     counts = manifest["table_counts"]
+    actual = (ROOT / 'db/demo/synthetic_demo.sql').read_bytes()
+    if hashlib.sha256(actual).hexdigest() != manifest['sql_sha256']:
+        raise ValueError('Committed seed hash differs from manifest')
     tables, summary = demo.build_dataset(
         counts["Structure"], counts["Measurement"], counts["Publication"],
         manifest["seed"],
@@ -176,6 +181,9 @@ def verify_determinism(demo, manifest):
         raise ValueError("Rebuilt table counts differ from the committed manifest")
     if summary["composition_count"] != manifest["composition_count"]:
         raise ValueError("Rebuilt composition count differs from the committed manifest")
+    regenerated = demo.render_sql(tables, demo.SCHEMA.read_text(), manifest['database'], manifest['seed'])
+    if regenerated != actual:
+        raise ValueError('Regenerated seed differs from committed SQL')
     return tables
 
 
@@ -207,6 +215,13 @@ def main():
         command = build_command(
             args.mysql, args.database, args.host, args.port, args.user, args.socket
         )
+        from mysql_client import query_rows
+        marker = query_rows(command, 'SELECT seed_hash FROM Dataset_Version WHERE version_id = 1;')
+        if marker:
+            if marker[0][0] != manifest['sql_sha256']:
+                raise SystemExit('Existing dataset hash differs; refusing backfill')
+            print('Dataset already initialized; backfill skipped to preserve edits.')
+            return
         run_sql(command, sql, "backfill apply")
         print("Backfill applied.")
         return
