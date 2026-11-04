@@ -32,6 +32,7 @@ jobs:
         image: mysql:8.4
         env:
           MYSQL_ALLOW_EMPTY_PASSWORD: 'yes'
+          MYSQL_ROOT_HOST: '%'
         ports:
           - 3306:3306
         options: >-
@@ -43,6 +44,10 @@ jobs:
         with:
           python-version: '3.12'
       - run: sudo apt-get update && sudo apt-get install -y mysql-client
+      - name: Configure disposable database client
+        run: |
+          umask 077
+          printf '[client]\nuser=root\nhost=127.0.0.1\nprotocol=tcp\n' > "$HOME/.my.cnf"
       - name: Import, migrate, rerun, reject invalid writes, and restore
         env:
           MYSQL_HOST: 127.0.0.1

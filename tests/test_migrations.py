@@ -397,7 +397,9 @@ class LiveDatabaseTests(unittest.TestCase):
         seed = (ROOT / "db/demo/synthetic_demo.sql").read_text().replace(
             "rareeart_demo", cls.database
         )
-        subprocess.run(command, input=seed, capture_output=True, text=True, check=True)
+        imported = subprocess.run(command, input=seed, capture_output=True, text=True)
+        if imported.returncode:
+            raise RuntimeError('Live seed import failed: ' + imported.stderr.strip())
 
     @classmethod
     def tearDownClass(cls):
