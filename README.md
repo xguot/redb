@@ -51,6 +51,12 @@ Do not bypass the hooks or use force-add to introduce ignored source files.
 
 **Demo usage**
 
+For the migrated application, use the controlled `scripts/setup_demo.py`
+command and [database handoff](docs/db_cloud_sql_plan.md). It imports the seed,
+applies versioned migrations, backfills lookups, and safely skips reseeding on
+later runs. [Cloud SQL verification/restore](docs/cloud_sql_verify_restore.md)
+documents the remaining instance-specific execution.
+
 Import into a fresh demo database with a setup account:
 
 ```sh
