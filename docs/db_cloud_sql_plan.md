@@ -1,6 +1,7 @@
 # Database and Cloud SQL plan (issues #2, #3, #4)
 
-Status: draft on branch `db/cloud-sql`. Owner: Tommy Guo (@xguot).
+Status: implemented Phase A and Phase B on branch `db/cloud-sql`; cloud
+steps (Phase C and D) remain procedure-first. Owner: Tommy Guo (@xguot).
 Covers the Database and Cloud SQL workstream from
 [sql_gcp_team_plan.md](sql_gcp_team_plan.md): versioned migrations (#2),
 synthetic Cloud SQL import (#3), and MySQL verification/restore (#4).
@@ -131,5 +132,36 @@ Prerequisite is Isaac's #13 early handoff (not yet provisioned):
 - The course-approved MySQL version (docs say 8.4 planned) needs confirmation
   before final target verification.
 
-Next step: review this plan; implementation starts on approval, beginning with
-Phase A (contract freeze and the migration runner).
+## Implementation notes
+
+Phase A and Phase B are implemented and committed. Contract shapes below are
+working assumptions pending the Day 1 freeze with Roy and Jose.
+
+- Runner `scripts/run_migrations.py` applies `db/migrations/NNNN_name.sql` in
+  order through the mysql client, records each file with its SHA-256 in
+  `schema_migrations`, refuses DROP/TRUNCATE/RENAME statements, refuses drifted
+  files, and supports `--check` for dry runs. Credentials come from MYSQL_PWD.
+- Migrations 001-008 add Composition/Composition_Element, Session, review and
+  timestamp columns on Measurement, Audit_Snapshot, Reason_Code with its 11
+  static rows, Normalized_Property, Dataset_Version, and the nullable
+  submission source index.
+- Assumed contract shapes to confirm in the freeze: session `token_hash`
+  CHAR(64); `review_status` values pending/approved/rejected (separate from
+  grade); audit actions create/update/delete/review; reason codes #01-#11;
+  normalized property names `k1_J_m3`, `k1_abs_J_m3`, `k1_temperature_K`,
+  `k1_volume_per_fu_A3`, `k1_energy_J_per_fu`; dataset version key
+  `synthetic-demo-v2`; `element_count` means total atoms per formula unit.
+- `scripts/backfill_app_lookups.py` rebuilds the dataset deterministically,
+  checks it against the manifest, and emits idempotent INSERT IGNORE
+  statements for the lookup tables; `--apply` pipes them into the client.
+- `scripts/verify_manifest_sql.py` compares live table counts with the
+  manifest. `make migrate`, `make verify-db`, and `make backfill` wrap the
+  three scripts with MYSQL and DB variables.
+- Local rehearsal order on any running MariaDB/MySQL: import the seed, then
+  `make migrate`, `make verify-db`, `make backfill`, `make verify-db` again.
+  `tests/test_migrations.py` covers this flow against a fake client plus a
+  live test gated on REDB_TEST_MYSQL; the sandbox here cannot start XAMPP's
+  server, so the live pass runs on a machine with a reachable server.
+
+Next step: confirm the assumed contract shapes with Roy and Jose, then run the
+rehearsal against a live MariaDB and later the Cloud SQL target (Phase C).
