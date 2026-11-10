@@ -104,6 +104,9 @@ No GCP service is claimed to have been provisioned by these documents.
 
 **Repository layout**
 
+- `frontend/` — [React source handoff for #11](frontend/README.md), Vite config,
+  dependency lockfile, viewer helpers, and attribution; SQL API integration
+  remains tracked in #5–#7 and #11.
 - `db/demo/` — the sole approved generated dataset, manifest, and guide.
 - `db/mysql/01_schema.sql` — schema definitions only; input to the generator.
 - `scripts/build_synthetic_demo.py` — independent deterministic generator.
