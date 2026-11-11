@@ -98,15 +98,23 @@ and the [course-approved supported MySQL version](https://docs.cloud.google.com/
 XAMPP/MariaDB is optional for local development.
 
 The seed has passed an isolated XAMPP MariaDB import/export/restore.
-Target-MySQL verification, application migrations, API/UI integration, usable
-account provisioning, and cloud deployment remain tracked implementation work.
+The FastAPI backend in `backend/` serves the public read API and the React
+build from one origin. See [the API contract](docs/api_contract.md) and
+[backend setup](backend/README.md). Account/CRUD/review routes, usable account
+provisioning, Cloud SQL connection evidence, and cloud deployment remain
+tracked implementation work.
 No GCP service is claimed to have been provisioned by these documents.
 
 **Repository layout**
 
 - `frontend/` — [React source handoff for #11](frontend/README.md), Vite config,
-  dependency lockfile, viewer helpers, and attribution; SQL API integration
-  remains tracked in #5–#7 and #11.
+  dependency lockfile, viewer helpers, and attribution.
+- `backend/` — [FastAPI service](backend/README.md) (#5): SQL repository,
+  search/stats/exports/details routes, health checks, and tests.
+- `Dockerfile`, `.dockerignore` — single Cloud Run image (React build + API)
+  from an allowlisted build context.
+- `docs/api_contract.md` — API routes, IDs, filters, and example responses.
+- `CHANGELOG.md` — record of changes by branch/issue.
 - `db/demo/` — the sole approved generated dataset, manifest, and guide.
 - `db/mysql/01_schema.sql` — schema definitions only; input to the generator.
 - `scripts/build_synthetic_demo.py` — independent deterministic generator.
