@@ -3,7 +3,7 @@
 Notable changes by branch and issue. Newest first. Each entry says what changed, why, and
 how it was verified.
 
-## 2026-11-10 — `api/backend-contract` (#5; partial #6 and #7)
+## 2026-11-10 — `api/backend-contract`, PR #15 (#5; partial #6 and #7)
 
 Branched from `feat/react-ui-handoff`, so it includes the frontend handoff for #11.
 
