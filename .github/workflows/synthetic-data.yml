@@ -56,3 +56,35 @@ jobs:
           REDB_TEST_MYSQL: mysql
           REDB_TEST_MYSQLDUMP: mysqldump
         run: python -B -m unittest discover -s tests -p test_migrations.py -v
+
+  api-mysql-84:
+    runs-on: ubuntu-latest
+    services:
+      mysql:
+        image: mysql:8.4
+        env:
+          MYSQL_ALLOW_EMPTY_PASSWORD: 'yes'
+          MYSQL_ROOT_HOST: '%'
+        ports:
+          - 3306:3306
+        options: >-
+          --health-cmd="mysqladmin ping -h localhost"
+          --health-interval=5s --health-timeout=5s --health-retries=30
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+      - run: sudo apt-get update && sudo apt-get install -y mysql-client
+      - name: Import synthetic seed and apply migrations
+        run: python -B scripts/setup_demo.py --database rareeart_demo --host 127.0.0.1 --user root
+      - name: Install API dependencies
+        run: pip install -r backend/requirements-dev.txt
+      - name: API unit and live MySQL tests
+        working-directory: backend
+        env:
+          DB_HOST: 127.0.0.1
+          DB_USER: root
+          DB_NAME: rareeart_demo
+          REDB_API_TEST_DB: rareeart_demo
+        run: python -B -m unittest discover -s tests -t . -v
