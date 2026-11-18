@@ -316,7 +316,14 @@ function App() {
                 className="button secondary export-button"
                 href={`/api/materials/export.csv?${paramsFor(filters)}`}
               >
-                <Download size={15} /> Export results
+                <Download size={15} /> Export CSV
+              </a>
+              <a
+                className="button secondary export-button"
+                href={`/api/materials/export.json?${paramsFor(filters)}`}
+                download="redb-synthetic-materials.json"
+              >
+                <Download size={15} /> Export JSON
               </a>
             </div>
             <div className="results-layout">
