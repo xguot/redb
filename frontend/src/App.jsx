@@ -20,6 +20,7 @@ import { getJSON, paramsFor, formatNumber, k1Label } from "./lib/api";
 import ThemeControl from "./components/ThemeControl";
 import DatabaseOverview from "./components/DatabaseOverview";
 import PeriodicSearch from "./components/PeriodicSearch";
+import AccountPanel from "./components/AccountPanel";
 const CrystalViewer = lazy(() => import("./components/CrystalViewer"));
 const INITIAL = {
   q: "",
@@ -256,6 +257,7 @@ function App() {
           <strong>Synthetic demonstration data</strong> — Values, structures,
           references, and grades are fictional demo inputs.
         </p>
+        <AccountPanel />
         {tab === "explore" && (
           <DatabaseOverview
             stats={stats}

@@ -2203,6 +2203,48 @@ footer p {
 }
 
 /* The demo provenance stays visible on every main screen. */
+.account-panel {
+  margin: 0 0 16px;
+  padding: 12px 14px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+}
+.account-panel-bar,
+.account-panel-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 14px;
+}
+.account-panel-bar {
+  justify-content: space-between;
+}
+.account-panel-bar strong {
+  margin-inline-end: 8px;
+}
+.account-panel fieldset {
+  display: grid;
+  gap: 8px;
+  max-width: 380px;
+  margin: 12px 0 0;
+  padding: 10px 0 0;
+  border: 0;
+}
+.account-panel label {
+  display: grid;
+  gap: 4px;
+}
+.account-panel input {
+  width: 100%;
+  padding: 8px;
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  background: var(--bg);
+}
+.account-panel .error-box {
+  margin-top: 10px;
+}
 .synthetic-banner {
   margin: 1rem auto;
   padding: 1rem;
