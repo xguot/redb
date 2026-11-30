@@ -110,7 +110,7 @@ On Cloud Run, attach the Cloud SQL instance and set:
 - `DB_PASSWORD`, from Secret Manager
 
 For the readiness check, use `/api/health/ready`. It confirms the database connection, that
-9 migrations are applied, and that the `synthetic-demo` dataset marker is present.
+10 migrations are applied, and that the `synthetic-demo` dataset marker is present.
 
 The container build has not been run yet, because Docker isn't installed on the development
 machine. CI does not build the image either.
@@ -128,10 +128,26 @@ from `backend/`:
 The command prints only the generated password to stdout, so on GCP you can pipe it into
 Secret Manager. See the contract for details.
 
+## Contact form (#22)
+
+Routes, limits and errors are in [../docs/contact_contract.md](../docs/contact_contract.md).
+Anyone can post a message; only curators can read and close them.
+
+| Route | Who |
+| --- | --- |
+| `POST /api/contact` | Anyone. At most 5 messages per email per hour. |
+| `GET /api/review/messages?status=new` | Curators |
+| `POST /api/review/messages/{id}` | Curators. Marks a message handled. |
+
+The table needs migration `010_contact_message.sql`, and the readiness check expects 10
+migrations. The runtime database role needs `INSERT` and `UPDATE` on `Contact_Message`, which
+`db/security/roles.sql` grants.
+
 ## Adding routers (#8–#10)
 
 1. Create `app/routers/<name>.py` with an `APIRouter`.
-2. Include it in `create_app()` before the `/api/{rest:path}` catch-all.
+2. Include it in `create_app()` before the `/api/{rest:path}` catch-all. A router with fixed paths under
+   `/api/review/` must come before `review.router`, whose `GET /api/review/{id}` matches any one segment.
 3. Use `Depends(get_connection)` for reads and `with transaction() as conn:` for writes.
 4. Protect routes with `require_user`, `require_writer` (adds the CSRF check) or
    `require_role(...)` from `app/auth.py`.

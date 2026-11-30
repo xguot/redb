@@ -102,11 +102,16 @@ class DatabaseRoleTests(unittest.TestCase):
             DELETE FROM Normalized_Property WHERE measurement_id = -1;
             INSERT INTO Audit_Snapshot (table_name, record_id, action, after_state)
               VALUES ('Measurement', 1, 'review', JSON_OBJECT());
+            INSERT INTO Contact_Message (name, email, subject, body)
+              VALUES ('Ada', 'ada@example.org', 'Hello', 'A question.');
+            UPDATE Contact_Message SET status = 'handled', handled_by = 3,
+              handled_at = NOW() WHERE email = 'ada@example.org';
             ROLLBACK;
         """)
         for sql in ("UPDATE Audit_Snapshot SET action = 'delete';",
                     "DELETE FROM Audit_Snapshot;",
                     "DELETE FROM `User` WHERE user_id = 5;",
+                    "DELETE FROM Contact_Message;",
                     "UPDATE Publication SET title = 'x' WHERE publication_id = 1;",
                     "DELETE FROM Structure WHERE structure_id = 1;",
                     "CREATE TABLE runtime_scratch (id INT);",

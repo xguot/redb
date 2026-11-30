@@ -375,7 +375,7 @@ def material_detail(connection, material_id):
     }
 
 
-READINESS_MIGRATIONS = 9
+READINESS_MIGRATIONS = 10
 
 
 def readiness(connection):

@@ -136,7 +136,7 @@ class ScriptCase(unittest.TestCase):
 class MigrationLoaderTests(unittest.TestCase):
     def test_repository_migrations_are_discovered(self):
         migrations = run_migrations.load_migrations(ROOT / 'db/migrations')
-        self.assertEqual([row[0] for row in migrations], list(range(1, 10)))
+        self.assertEqual([row[0] for row in migrations], list(range(1, 11)))
 
     def test_missing_predecessor_is_rejected(self):
         with tempfile.TemporaryDirectory() as tmp:
@@ -422,7 +422,7 @@ class LiveDatabaseTests(unittest.TestCase):
     def test_seed_migrations_backfill_and_manifest(self):
         result = self.run_script(SCRIPTS / "run_migrations.py")
         self.assertEqual(result.returncode, 0, result.stderr)
-        self.assertIn("applied 9 migration(s)", result.stdout)
+        self.assertIn("applied 10 migration(s)", result.stdout)
         result = self.run_script(SCRIPTS / "run_migrations.py", "--check")
         self.assertEqual(result.returncode, 0, result.stderr)
         result = self.run_script(SCRIPTS / "verify_manifest_sql.py")

@@ -4,7 +4,7 @@ Implementation on `db/cloud-sql` builds on the existing migrations and scripts.
 Local target-engine validation uses MySQL 8.4.13 in a disposable container.
 The early Cloud SQL instance handoff is available in
 [the Cloud SQL verification guide](cloud_sql_verify_restore.md). The synthetic
-seed import, nine migrations, lookup backfill, and baseline verification passed
+seed import, nine migrations (001–009), lookup backfill, and baseline verification passed
 on Cloud SQL MySQL 8.4.13-google. No Cloud SQL backup/restore rehearsal or
 application deployment is claimed.
 
@@ -23,7 +23,7 @@ All tools accept `--mysql`, `--host`, `--port`, `--user`, and `--socket`.
 Use a protected mysql defaults file or injected environment for credentials.
 Do not put passwords in command-line arguments or Git.
 
-The first setup imports the hash-verified seed, applies migrations 001–009,
+The first setup imports the hash-verified seed, applies migrations 001–010,
 and populates lookups. Subsequent setup checks the dataset marker, applies only
 pending migrations, and skips seed/backfill to preserve submissions and edits.
 An unknown or partially initialized nonempty database is refused: inspect it
@@ -47,12 +47,13 @@ filenames work; the repository's actual files use three digits.
 | Measurement | Auto-increment ID; match_index_4648 and source_index nullable for new submissions. Explicit synthetic=true, review_status pending/approved/rejected, grade nullable while pending. |
 | Review rules | Approved requires grade. Not usable requires #01–#11 reason; other/unassigned grades require NULL reason. Seed examples migrate as approved; future inserts default pending. Grade and review status are separate concepts. |
 | Audit_Snapshot | table_name/record_id, action create/update/delete/review, before_state/after_state JSON, changed_by, changed_at. No FK to deleted measurement; snapshots survive deletion. |
+| Contact_Message | Contact form inbox (#22). message_id, name, email (trimmed, lowercase), subject, body, status new/handled, created_at, optional user_id (signed-in sender) and handled_by (curator), handled_at. Both user FKs are ON DELETE SET NULL, so no CHECK mentions them. CHECKs: non-empty trimmed text, basic email shape, and status/handled_at agree. The runtime role can INSERT and UPDATE but not DELETE. |
 | Reason_Code | Eleven independent synthetic scenario labels. No source reason catalog required. |
 | Normalized_Property | Unique measurement_id/property_name; DOUBLE value and unit. JSON and typed rows must be updated together in the application transaction. |
 | Dataset_Version | Singleton version_id=1; version_key, seed_hash, revision. Measurement insert/update/delete triggers increment revision transactionally. Cache using this shared revision across app instances. |
 | benchmark_magnetic_properties | Approved A/B records only. Baseline 1,550. |
 | usable_magnetic_properties | Approved A/B/C records only. Baseline 3,874. |
-| schema_migrations | Applied filename/version/SHA-256 and applied_at. Nine versions after setup. |
+| schema_migrations | Applied filename/version/SHA-256 and applied_at. Ten versions after setup. |
 
 Normalized property names/units: k1_J_m3 and k1_abs_J_m3 (J/m^3),
 k1_temperature_K (K), k1_volume_per_fu_A3 (A^3), k1_energy_J_per_fu (J).
@@ -76,7 +77,7 @@ REDB_TEST_MYSQL=mysql REDB_TEST_MYSQLDUMP=mysqldump python3 -B -m unittest disco
 
 The live test uses unique temporary databases and deletes only those databases.
 Configure both mysql and mysqldump through defaults/environment for the same
-server. It verifies fresh import, nine migrations, backfill, baseline counts,
+server. It verifies fresh import, ten migrations, backfill, baseline counts,
 setup/migration reruns, retained edits and submissions, invalid JSON/grade/role/
 references, transactional rollback of audit and revision changes, pending
 visibility, durable audit on delete, and independent export/restore including
