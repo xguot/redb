@@ -29,8 +29,16 @@ class LiveAuthTests(unittest.TestCase):
 
     @classmethod
     def tearDownClass(cls):
-        with cls.engine_scope() as engine, engine.begin() as connection:
-            connection.execute(text(r"DELETE FROM `User` WHERE username LIKE 't8\_%'"))
+        from sqlalchemy.exc import OperationalError
+        try:
+            with cls.engine_scope() as engine, engine.begin() as connection:
+                connection.execute(text(r"DELETE FROM `User` WHERE username LIKE 't8\_%'"))
+        except OperationalError as exc:
+            # The least-privilege runtime account (db/security/roles.sql) may not
+            # delete accounts. The t8_ accounts own no data, so leave them.
+            if "1142" not in str(exc.orig):
+                raise
+            print("Skipped t8_ account cleanup: the database user cannot delete accounts.")
 
     @classmethod
     @contextmanager
