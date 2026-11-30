@@ -1,9 +1,55 @@
 # Cloud SQL import and restore procedure
 
-Use after Isaac provides the GCP project, region, MySQL 8.4 instance connection
-name, setup identity, and approved connection path. These are procedures, not
-evidence of a performed cloud deployment. The local MySQL rehearsal is recorded
-in [the database handoff](db_cloud_sql_plan.md).
+## Verified early handoff (2026-11-28)
+
+The early Cloud SQL setup for #13 and #5 is provisioned. The values below are
+resource identifiers and configuration names; no credential values belong in
+this file.
+
+| Item | Verified value |
+| --- | --- |
+| GCP project | `redb-cloud-sql-demo-20261128` |
+| Region / zone | `us-east4` / `us-east4-b` |
+| Cloud SQL instance | `redb-mysql-demo` |
+| Connection name | `redb-cloud-sql-demo-20261128:us-east4:redb-mysql-demo` |
+| Engine / tier | MySQL `8.4.13-google`, Enterprise, `db-f1-micro`, single-zone |
+| Instance state | `RUNNABLE` |
+| Application database | `rareeart_demo` |
+| Runtime database user | `redb_app` |
+| Runtime password secret | `redb-app-db-password`, version 1 enabled |
+| Setup password secret | `redb-db-admin-password` |
+| Cloud Run service account | `redb-cloud-run@redb-cloud-sql-demo-20261128.iam.gserviceaccount.com` |
+| Runtime IAM | `roles/cloudsql.client` on the project; `roles/secretmanager.secretAccessor` on `redb-app-db-password` only |
+
+The project is billed through the active education billing account. The
+provisioning account did not expose a UVA organization, so the project has no
+organization parent. The instance is left running for the #5–#7 integration
+checks; stop it after those checks if it is no longer needed to limit charges.
+
+When deploying the Cloud Run service, attach the instance above and set:
+
+```text
+DB_NAME=rareeart_demo
+DB_USER=redb_app
+DB_PASSWORD=<Secret Manager: redb-app-db-password>
+DB_SOCKET=/cloudsql/redb-cloud-sql-demo-20261128:us-east4:redb-mysql-demo
+```
+
+The app service account cannot access the separate setup password secret. The
+Cloud Run service and API image are not deployed yet; this is the early database
+handoff. The monthly cost estimate, application deployment, and Cloud SQL
+backup/restore rehearsal remain part of #13.
+
+**Cloud verification:** `scripts/setup_demo.py` imported the synthetic seed,
+`scripts/run_migrations.py` applied migrations 001–009,
+`scripts/backfill_app_lookups.py --apply` completed, and
+`scripts/verify_application_db.py --baseline` passed on MySQL `8.4.13-google`.
+The fixture counts matched `db/demo/synthetic_demo.json`. The pinned PyMySQL
+1.2.4 driver also connected as `redb_app` over the Unix socket. No passwords or
+account tokens are recorded here.
+
+The remaining sections describe repeatable import and restore procedures. The
+local MySQL rehearsal is recorded in [the database handoff](db_cloud_sql_plan.md).
 
 ## Controlled import
 

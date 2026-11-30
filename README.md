@@ -97,13 +97,15 @@ archives, and any external research-data directories. Use the supported
 and the [course-approved supported MySQL version](https://docs.cloud.google.com/sql/docs/mysql/db-versions).
 XAMPP/MariaDB is optional for local development.
 
-The seed has passed an isolated XAMPP MariaDB import/export/restore.
+The seed has passed an isolated XAMPP MariaDB import/export/restore. A Cloud SQL
+MySQL 8.4 instance is now provisioned, and its seed import, migrations,
+backfill, and baseline check passed; see the
+[Cloud SQL handoff](docs/cloud_sql_verify_restore.md).
 The FastAPI backend in `backend/` serves the public read API and the React
 build from one origin. See [the API contract](docs/api_contract.md) and
-[backend setup](backend/README.md). Account/CRUD/review routes, usable account
-provisioning, Cloud SQL connection evidence, and cloud deployment remain
-tracked implementation work.
-No GCP service is claimed to have been provisioned by these documents.
+[backend setup](backend/README.md). Account/CRUD/review routes, Cloud Run
+deployment, API/UI integration, usable account provisioning, and a Cloud SQL
+backup/restore rehearsal remain tracked implementation work.
 
 **Repository layout**
 
@@ -117,6 +119,8 @@ No GCP service is claimed to have been provisioned by these documents.
 - `CHANGELOG.md` — record of changes by branch/issue.
 - `db/demo/` — the sole approved generated dataset, manifest, and guide.
 - `db/mysql/01_schema.sql` — schema definitions only; input to the generator.
+- `db/security/roles.sql`: database roles, GRANT and REVOKE for the app, developers,
+  and read-only users; see [the database security guide](docs/db_security.md).
 - `scripts/build_synthetic_demo.py` — independent deterministic generator.
 - `scripts/check_repository_data.py` — staged/history data policy and hash checks.
 - `tests/` — generator/geometry/integrity and data-policy checks.

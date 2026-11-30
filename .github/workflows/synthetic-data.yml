@@ -56,6 +56,11 @@ jobs:
           REDB_TEST_MYSQL: mysql
           REDB_TEST_MYSQLDUMP: mysqldump
         run: python -B -m unittest discover -s tests -p test_migrations.py -v
+      - name: Database roles grant and deny the right statements
+        env:
+          REDB_TEST_MYSQL: mysql
+          REDB_TEST_DB_SECURITY: '1'
+        run: python -B -m unittest discover -s tests -p test_db_security.py -v
 
   api-mysql-84:
     runs-on: ubuntu-latest
