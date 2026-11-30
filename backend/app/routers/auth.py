@@ -10,7 +10,7 @@ from pydantic import BaseModel, ConfigDict, Field
 from sqlalchemy import text
 from sqlalchemy.exc import IntegrityError
 
-from ..auth import (CurrentUser, check_csrf, clear_session_cookie, create_session,
+from ..auth import (CurrentUser, check_csrf, clear_session_cookie, create_session, csrf_header,
                     optional_user, prune_user_sessions, require_user, revoke_session,
                     session_token_from, set_session_cookie)
 from ..db import get_engine, transaction
@@ -100,7 +100,8 @@ def login(body: Login, request: Request, response: Response):
 
 
 @router.post("/logout", status_code=204)
-def logout(request: Request, user: CurrentUser | None = Depends(optional_user)):
+def logout(request: Request, user: CurrentUser | None = Depends(optional_user),
+           _: str | None = Depends(csrf_header)):
     response = Response(status_code=204)
     if user is not None:
         check_csrf(request, user)

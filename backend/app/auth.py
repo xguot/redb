@@ -14,6 +14,7 @@ database clock, so every Cloud Run instance agrees.
 from dataclasses import dataclass, field
 
 from fastapi import Depends, HTTPException, Request, Response
+from fastapi.security import APIKeyHeader
 from sqlalchemy import text
 
 from .db import get_engine
@@ -23,6 +24,11 @@ ROLES = ("curator", "researcher", "viewer")
 UNSAFE_METHODS = frozenset({"POST", "PUT", "PATCH", "DELETE"})
 CSRF_HEADER = "X-CSRF-Token"
 MAX_TOKEN_LENGTH = 128
+# Declares the CSRF header in the OpenAPI schema, so the /docs page offers an
+# "Authorize" box for it. The check itself is check_csrf below.
+csrf_header = APIKeyHeader(name=CSRF_HEADER, scheme_name="CSRF token", auto_error=False,
+                           description="Paste csrf_token from POST /api/auth/login or "
+                                       "GET /api/auth/me.")
 
 
 @dataclass(frozen=True)
@@ -94,7 +100,8 @@ def check_csrf(request, user):
         raise HTTPException(403, "Missing or invalid CSRF token")
 
 
-def require_writer(request: Request, user: CurrentUser = Depends(require_user)):
+def require_writer(request: Request, user: CurrentUser = Depends(require_user),
+                   _: str | None = Depends(csrf_header)):
     check_csrf(request, user)
     return user
 
@@ -104,7 +111,8 @@ def require_role(*roles):
     if unknown:
         raise ValueError(f"Unknown roles: {sorted(unknown)}")
 
-    def dependency(request: Request, user: CurrentUser = Depends(require_user)):
+    def dependency(request: Request, user: CurrentUser = Depends(require_user),
+                   _: str | None = Depends(csrf_header)):
         if user.role not in roles:
             raise HTTPException(403, f"This action requires the {' or '.join(roles)} role")
         check_csrf(request, user)
