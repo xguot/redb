@@ -2245,6 +2245,45 @@ footer p {
 .account-panel .error-box {
   margin-top: 10px;
 }
+.account-workspace {
+  border-top: 1px solid var(--line);
+  margin-top: 12px;
+  padding-top: 12px;
+  overflow-wrap: anywhere;
+}
+.account-workspace h3 {
+  margin: 12px 0 8px;
+}
+.account-workspace [aria-pressed="true"] {
+  border-color: var(--accent);
+  font-weight: 700;
+}
+.account-workspace .account-workspace-checkbox {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.account-records {
+  list-style: none;
+  padding: 0;
+}
+.account-records > li,
+.account-history {
+  padding: 10px;
+  margin: 8px 0;
+  border: 1px solid var(--line);
+  border-radius: 5px;
+}
+.account-records p {
+  margin: 4px 0;
+}
+.account-history li {
+  margin-block: 8px;
+}
+.account-history pre {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
 .synthetic-banner {
   margin: 1rem auto;
   padding: 1rem;

@@ -88,6 +88,7 @@ function App() {
     [filters, setFilters] = useState(startingFilters),
     [input, setInput] = useState(filters.q),
     [stats, setStats] = useState(null),
+    [catalogRevision, setCatalogRevision] = useState(0),
     [result, setResult] = useState(null),
     [loading, setLoading] = useState(true),
     [error, setError] = useState(""),
@@ -126,10 +127,14 @@ function App() {
     return () => clearTimeout(timer);
   }, [input]);
   useEffect(() => {
-    getJSON("/stats")
+    const abort = new AbortController();
+    getJSON("/stats", abort.signal)
       .then(setStats)
-      .catch((e) => setError(e.message));
-  }, []);
+      .catch((e) => {
+        if (!abort.signal.aborted) setError(e.message);
+      });
+    return () => abort.abort();
+  }, [catalogRevision]);
   useEffect(() => {
     const abort = new AbortController();
     setLoading(true);
@@ -145,7 +150,7 @@ function App() {
         if (!abort.signal.aborted) setLoading(false);
       });
     return () => abort.abort();
-  }, [filters]);
+  }, [filters, catalogRevision]);
   useEffect(() => {
     if (!selected) {
       setDetail(null);
@@ -257,7 +262,7 @@ function App() {
           <strong>Synthetic demonstration data</strong> — Values, structures,
           references, and grades are fictional demo inputs.
         </p>
-        <AccountPanel />
+        <AccountPanel onCatalogChange={() => setCatalogRevision((n) => n + 1)} />
         {tab === "explore" && (
           <DatabaseOverview
             stats={stats}

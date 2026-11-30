@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import AccountWorkspace from "./AccountWorkspace";
 
 async function accountRequest(action, options = {}) {
   const response = await fetch(`/api/auth/${action}`, {
@@ -23,7 +24,7 @@ async function accountRequest(action, options = {}) {
   return body;
 }
 
-export default function AccountPanel() {
+export default function AccountPanel({ onCatalogChange }) {
   const [session, setSession] = useState(null);
   const [mode, setMode] = useState(null);
   const [pending, setPending] = useState(true);
@@ -211,6 +212,13 @@ export default function AccountPanel() {
         <div className="error-box" role="alert">
           {error}
         </div>
+      )}
+      {session && ["researcher", "curator"].includes(session.user.role) && (
+        <AccountWorkspace
+          key={session.user.user_id}
+          session={session}
+          onCatalogChange={onCatalogChange}
+        />
       )}
     </section>
   );
