@@ -435,6 +435,14 @@ This section describes PR #19 (branch `jose/db-roles`, commit `ad9a7c1`). It is 
 
 Application checks are only as good as the code. MySQL accounts and roles add a second line of defense: each connection may do only what its job needs. The API connects as `redb_app`. If the API had an injection bug or a mistake, the database would still refuse anything outside that account's role, such as changing the schema, deleting users, or erasing audit history. This is separate from the website roles (`researcher`, `curator`, `viewer`) stored in the `User` table.
 
+### Developers or end users?
+
+Both, with different mechanisms.
+
+- **Developers** get personal MySQL accounts (`redb_dev_tommy`, `redb_dev_roy`, `redb_dev_jose`, `redb_dev_isaac`) with the `redb_developer` role: data changes and schema evolution in the demo database, but no `DROP`, no `GRANT` and nothing outside that database.
+- **End users** never get MySQL accounts. They act through the API, which connects as `redb_app` with the narrow `redb_app_runtime` role. The application layer (sessions, roles, ownership, described above) decides what each end user may do, and the database role limits what the API itself may do.
+- **Graders and reports** use `redb_reader` with the read-only `redb_readonly` role.
+
 ### Role matrix
 
 Copied from `docs/db_security.md` (PR #19):
@@ -612,18 +620,19 @@ The application checks have unit tests (no database) and live tests (real MySQL,
 
 ## Rubric mapping
 
-The course rubric text is not in the repository, its docs, the open issues or the PR descriptions, so no rubric line is quoted here. Each row names the **closest requirement actually written down** in the repo. Every row is **unconfirmed** against the official rubric wording until someone checks it.
+This mapping follows the course rubric. Each row lists the report and demo lines the item supports.
 
-| Item | Closest named requirement (source) | Confirmed against rubric? |
-| --- | --- | --- |
-| Argon2id password hashing | "Use real Argon2id password hashing" (issue #8) | No |
-| SQL sessions, digests, expiry, revocation | "Persist session token digests, expiry, and revocation in Cloud SQL" (issue #8) | No |
-| `__Host-` HttpOnly, Secure, SameSite cookie | "HttpOnly/SameSite/Secure cookies ... for browser writes" (issue #8) | No |
-| CSRF token and `Origin` check | "CSRF protection for browser writes" (issue #8) | No |
-| Role checks from the database | "reusable current-user/role checks" (issue #8); "Reject anonymous, viewer, and researcher attempts to approve records" (issue #10) | No |
-| Ownership in SQL `WHERE` | "Enforce ownership inside SQL update/delete predicates" (issue #9) | No |
-| Server-built JSON, input validation | "Validate numeric inputs, units, structured JSON, and references" (issue #9) | No |
-| One transaction, audit snapshots | "Save before-change audit snapshots transactionally" (issue #9); "Record the actor, timestamp, review decision, and before-change snapshot atomically" (issue #10) | No |
-| Secret Manager for credentials | "Secret Manager-backed configuration" (issue #8); "scoped runtime DB access and Secret Manager rather than committed secrets" (issue #13) | No |
-| Database roles, GRANT and REVOKE | "database-level security item (GRANT/REVOKE for developers and end users)", the wording used in the PR #19 description, not copied from the rubric itself | No |
-| `SHOW GRANTS` and denied `DELETE` evidence | Same database-level security item (PR #19) | No |
+| Item | Rubric line(s) it supports |
+| --- | --- |
+| Argon2id password hashing | Report: application-level security, discussion and snippets; Demo: application-level security; Demo: returning users' data |
+| SQL sessions, digests, expiry, revocation | Report: application-level security, discussion and snippets; Demo: application-level security; Demo: simultaneous users; Demo: returning users' data |
+| `__Host-` HttpOnly, Secure, SameSite cookie | Report: application-level security, discussion and snippets; Demo: application-level security |
+| CSRF token and `Origin` check | Report: application-level security, discussion and snippets; Demo: application-level security |
+| Role checks from the database | Report: application-level security, discussion and snippets; Demo: application-level security |
+| Ownership in SQL `WHERE` | Report: application-level security, discussion and snippets; Demo: application-level security; Demo: simultaneous users; Demo: returning users' data |
+| Server-built JSON, input validation | Report: application-level security, discussion and snippets; Demo: application-level security |
+| One transaction (with row locks), audit snapshots | Report: application-level security, discussion and snippets; Demo: application-level security; Demo: simultaneous users |
+| Secret Manager for credentials | Report: application-level security, discussion and snippets; Demo: application-level security |
+| Database roles: who gets what (developers and end users) | Report: database-level security, access control (developers and end users); Demo: database-level security |
+| `GRANT` and `REVOKE` statements from `roles.sql` | Report: database-level security, privilege SQL; Demo: database-level security |
+| `SHOW GRANTS` and denied `DELETE` evidence | Report: database-level security, privilege SQL; Demo: database-level security |
