@@ -24,6 +24,7 @@ from .config import load_settings
 from .db import dispose_engine, get_connection, get_engine, init_engine
 from .filters import SearchFilters
 from .routers import auth as auth_routes
+from .routers import submissions as submission_routes
 
 log = logging.getLogger("redb.api")
 EXPORT_COLUMNS = ("dataset", "material_id", "formula", "elements", "crystal_system",
@@ -155,6 +156,7 @@ def create_app(settings=None, connect=True):
     # ---- Accounts, submissions, and review (#8-#10) ----
     # Routers must be included before the /api catch-all below.
     app.include_router(auth_routes.router)
+    app.include_router(submission_routes.router)
 
     @app.api_route("/api/{rest:path}", methods=["GET", "POST", "PUT", "PATCH", "DELETE"],
                    include_in_schema=False)
