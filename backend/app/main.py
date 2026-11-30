@@ -24,6 +24,7 @@ from .config import load_settings
 from .db import dispose_engine, get_connection, get_engine, init_engine
 from .filters import SearchFilters
 from .routers import auth as auth_routes
+from .routers import review as review_routes
 from .routers import submissions as submission_routes
 
 log = logging.getLogger("redb.api")
@@ -157,6 +158,7 @@ def create_app(settings=None, connect=True):
     # Routers must be included before the /api catch-all below.
     app.include_router(auth_routes.router)
     app.include_router(submission_routes.router)
+    app.include_router(review_routes.router)
 
     @app.api_route("/api/{rest:path}", methods=["GET", "POST", "PUT", "PATCH", "DELETE"],
                    include_in_schema=False)

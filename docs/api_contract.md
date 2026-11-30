@@ -259,7 +259,8 @@ trimmed to one structure, two sites and two observations.
 
 Accounts, sessions, CSRF and role checks are documented in
 [auth_contract.md](auth_contract.md). Researcher submissions are in
-[submissions_contract.md](submissions_contract.md).
+[submissions_contract.md](submissions_contract.md), and curator review in
+[review_contract.md](review_contract.md).
 
 - **Writes:** use `app.db.transaction()`. It commits on success and rolls back on error, so a
   data change and its `Audit_Snapshot` row commit together. Measurement triggers increment

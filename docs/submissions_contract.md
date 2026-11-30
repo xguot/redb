@@ -13,6 +13,8 @@ and signed-out users get 401. Sign-in, CSRF and error conventions are in
 | `DELETE /api/submissions/{id}` | Delete my submission. Its audit history is kept. | 204 |
 | `GET /api/submissions/{id}/history` | Audit trail, still available after deletion | 200 |
 
+Curator decisions are documented in [review_contract.md](review_contract.md) (#10).
+
 IDs look like `meas-4658`. Someone else's ID and an unknown ID both return
 `404 Submission not found`, so IDs reveal nothing. Seed examples are reference data and can't
 be edited or deleted through the API.
