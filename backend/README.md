@@ -61,6 +61,8 @@ Never commit credential values.
 | `DB_POOL_TIMEOUT` | `10` s | How long a request waits for a free connection |
 | `STATIC_DIR` | `frontend/dist` | Leave the build out to serve only the API |
 | `STATS_CACHE_SECONDS` | `30` | Maximum age of the stats cache. The cache is also refreshed whenever the dataset revision changes. |
+| `SESSION_HOURS` | `12` | Sign-in session lifetime |
+| `SESSION_COOKIE_SECURE` | `true` | Set `false` only for local HTTP development. Never on Cloud Run. |
 | `PORT` | `8080` in the container | Set by Cloud Run |
 
 ## Tests
@@ -113,9 +115,24 @@ For the readiness check, use `/api/health/ready`. It confirms the database conne
 The container build has not been run yet, because Docker isn't installed on the development
 machine. CI does not build the image either.
 
-## Adding routers (Jose, #8–#10)
+## Accounts and demo logins (#8)
+
+Routes, cookies, CSRF and errors are in [../docs/auth_contract.md](../docs/auth_contract.md).
+Locally, run the API with `SESSION_COOKIE_SECURE=false`. To create a usable curator, run
+from `backend/`:
+
+```sh
+.venv/bin/python -m app.provision --username demo_curator --role curator --generate
+```
+
+The command prints only the generated password to stdout, so on GCP you can pipe it into
+Secret Manager. See the contract for details.
+
+## Adding routers (#8–#10)
 
 1. Create `app/routers/<name>.py` with an `APIRouter`.
 2. Include it in `create_app()` before the `/api/{rest:path}` catch-all.
 3. Use `Depends(get_connection)` for reads and `with transaction() as conn:` for writes.
-4. Raise `HTTPException(status, "message")` for errors.
+4. Protect routes with `require_user`, `require_writer` (adds the CSRF check) or
+   `require_role(...)` from `app/auth.py`.
+5. Raise `HTTPException(status, "message")` for errors.

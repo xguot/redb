@@ -257,6 +257,9 @@ trimmed to one structure, two sites and two observations.
 
 ## Integration points for #8–#12
 
+Accounts, sessions, CSRF and role checks are documented in
+[auth_contract.md](auth_contract.md).
+
 - **Writes:** use `app.db.transaction()`. It commits on success and rolls back on error, so a
   data change and its `Audit_Snapshot` row commit together. Measurement triggers increment
   `Dataset_Version.revision` in the same transaction, which refreshes the statistics cache on

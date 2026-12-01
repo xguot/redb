@@ -9,6 +9,7 @@ import io
 import logging
 from contextlib import asynccontextmanager
 from pathlib import Path
+from urllib.parse import urlsplit
 
 from fastapi import Depends, FastAPI, HTTPException, Path as PathParam, Request
 from fastapi.exceptions import RequestValidationError
@@ -18,9 +19,11 @@ from sqlalchemy.exc import SQLAlchemyError
 from starlette.exceptions import HTTPException as StarletteHTTPException
 
 from . import repository
+from .auth import UNSAFE_METHODS
 from .config import load_settings
 from .db import dispose_engine, get_connection, get_engine, init_engine
 from .filters import SearchFilters
+from .routers import auth as auth_routes
 
 log = logging.getLogger("redb.api")
 EXPORT_COLUMNS = ("dataset", "material_id", "formula", "elements", "crystal_system",
@@ -47,6 +50,20 @@ def create_app(settings=None, connect=True):
         lifespan=lifespan,
     )
     app.state.settings = settings
+
+    # ---- Cross-site write guard (#8) ----
+    # Browsers send Origin on cross-origin writes. Reject any /api write whose
+    # Origin host differs from the Host it was sent to, before routing. This
+    # covers login and registration, which have no session (and so no CSRF
+    # token) yet. Clients without Origin (curl, server-to-server) are not CSRF
+    # vectors and pass through to the normal session and CSRF checks.
+    @app.middleware("http")
+    async def same_origin_writes(request, call_next):
+        if request.method in UNSAFE_METHODS and request.url.path.startswith("/api/"):
+            origin = request.headers.get("origin")
+            if origin is not None and urlsplit(origin).netloc != request.headers.get("host"):
+                return JSONResponse({"detail": "Cross-site request rejected"}, status_code=403)
+        return await call_next(request)
 
     # ---- Errors: every error body is {"detail": "<string>"} ----
     @app.exception_handler(StarletteHTTPException)
@@ -135,9 +152,9 @@ def create_app(settings=None, connect=True):
             raise HTTPException(404, f"Material {material_id} not found")
         return detail
 
-    # Jose's routers (#8-#10) plug in here, e.g.:
-    #   from .routers import auth; app.include_router(auth.router, prefix="/api/auth")
-    # Use app.db.transaction() for writes so audit rows commit atomically.
+    # ---- Accounts, submissions, and review (#8-#10) ----
+    # Routers must be included before the /api catch-all below.
+    app.include_router(auth_routes.router)
 
     @app.api_route("/api/{rest:path}", methods=["GET", "POST", "PUT", "PATCH", "DELETE"],
                    include_in_schema=False)

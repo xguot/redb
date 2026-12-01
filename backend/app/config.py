@@ -20,6 +20,17 @@ def _int(name, default, minimum=1, maximum=None):
     return value
 
 
+def _bool(name, default):
+    raw = os.environ.get(name, "").strip().lower()
+    if raw == "":
+        return default
+    if raw in ("1", "true", "yes"):
+        return True
+    if raw in ("0", "false", "no"):
+        return False
+    raise ValueError(f"{name} must be true or false")
+
+
 @dataclass(frozen=True)
 class Settings:
     db_user: str
@@ -35,6 +46,16 @@ class Settings:
     pool_timeout: int
     static_dir: Path
     cache_seconds: int
+    # Sessions (#8). Cookies are Secure by default; only local HTTP development
+    # sets SESSION_COOKIE_SECURE=false.
+    session_hours: int = 12
+    cookie_secure: bool = True
+
+    @property
+    def session_cookie(self):
+        # The __Host- prefix makes browsers refuse the cookie unless it is Secure,
+        # host-only, and Path=/, so a sibling domain cannot set or read it.
+        return "__Host-redb_session" if self.cookie_secure else "redb_session"
 
     @property
     def database_url(self):
@@ -72,4 +93,6 @@ def load_settings():
         pool_timeout=_int("DB_POOL_TIMEOUT", 10, maximum=120),
         static_dir=Path(os.environ.get("STATIC_DIR", ROOT / "frontend" / "dist")),
         cache_seconds=_int("STATS_CACHE_SECONDS", 30, minimum=0, maximum=3600),
+        session_hours=_int("SESSION_HOURS", 12, maximum=24 * 14),
+        cookie_secure=_bool("SESSION_COOKIE_SECURE", True),
     )
