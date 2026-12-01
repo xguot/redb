@@ -20,6 +20,7 @@ import { getJSON, paramsFor, formatNumber, k1Label } from "./lib/api";
 import ThemeControl from "./components/ThemeControl";
 import DatabaseOverview from "./components/DatabaseOverview";
 import PeriodicSearch from "./components/PeriodicSearch";
+import AccountPanel from "./components/AccountPanel";
 const CrystalViewer = lazy(() => import("./components/CrystalViewer"));
 const INITIAL = {
   q: "",
@@ -87,6 +88,7 @@ function App() {
     [filters, setFilters] = useState(startingFilters),
     [input, setInput] = useState(filters.q),
     [stats, setStats] = useState(null),
+    [catalogRevision, setCatalogRevision] = useState(0),
     [result, setResult] = useState(null),
     [loading, setLoading] = useState(true),
     [error, setError] = useState(""),
@@ -125,10 +127,14 @@ function App() {
     return () => clearTimeout(timer);
   }, [input]);
   useEffect(() => {
-    getJSON("/stats")
+    const abort = new AbortController();
+    getJSON("/stats", abort.signal)
       .then(setStats)
-      .catch((e) => setError(e.message));
-  }, []);
+      .catch((e) => {
+        if (!abort.signal.aborted) setError(e.message);
+      });
+    return () => abort.abort();
+  }, [catalogRevision]);
   useEffect(() => {
     const abort = new AbortController();
     setLoading(true);
@@ -144,7 +150,7 @@ function App() {
         if (!abort.signal.aborted) setLoading(false);
       });
     return () => abort.abort();
-  }, [filters]);
+  }, [filters, catalogRevision]);
   useEffect(() => {
     if (!selected) {
       setDetail(null);
@@ -256,6 +262,9 @@ function App() {
           <strong>Synthetic demonstration data</strong> — Values, structures,
           references, and grades are fictional demo inputs.
         </p>
+        <AccountPanel
+          onCatalogChange={() => setCatalogRevision((n) => n + 1)}
+        />
         {tab === "explore" && (
           <DatabaseOverview
             stats={stats}
@@ -316,7 +325,14 @@ function App() {
                 className="button secondary export-button"
                 href={`/api/materials/export.csv?${paramsFor(filters)}`}
               >
-                <Download size={15} /> Export results
+                <Download size={15} /> Export CSV
+              </a>
+              <a
+                className="button secondary export-button"
+                href={`/api/materials/export.json?${paramsFor(filters)}`}
+                download="redb-synthetic-materials.json"
+              >
+                <Download size={15} /> Export JSON
               </a>
             </div>
             <div className="results-layout">
@@ -365,7 +381,9 @@ function App() {
                     value={filters.source}
                     onChange={(e) => update("source", e.target.value)}
                   >
-                    <option value="SYNTHETIC">Synthetic demonstration data</option>
+                    <option value="SYNTHETIC">
+                      Synthetic demonstration data
+                    </option>
                   </select>
                 </label>
                 <label className="filter-label">
@@ -683,10 +701,7 @@ function App() {
             {comparison ? (
               <Comparison materials={compare} />
             ) : detail ? (
-              <MaterialDetail
-                key={detail._id}
-                material={detail}
-              />
+              <MaterialDetail key={detail._id} material={detail} />
             ) : detailError ? (
               <ErrorBox message={detailError} />
             ) : (
@@ -708,7 +723,9 @@ function MaterialDetail({ material: m }) {
   return (
     <>
       <div className="detail-heading">
-        <div className="eyebrow muted">SYNTHETIC DEMONSTRATION DATA · {m._id}</div>
+        <div className="eyebrow muted">
+          SYNTHETIC DEMONSTRATION DATA · {m._id}
+        </div>
         <h2>
           <Formula value={m.formula} />
         </h2>
@@ -742,9 +759,7 @@ function MaterialDetail({ material: m }) {
                 {m.structures.map((s) => (
                   <option key={s._id} value={s._id}>
                     {s._id} ·{" "}
-                    {s.status === "metadata_only"
-                      ? "METADATA ONLY · "
-                      : ""}{" "}
+                    {s.status === "metadata_only" ? "METADATA ONLY · " : ""}{" "}
                     {s.composition.structural_formula ||
                       s.composition.canonical_formula}
                   </option>
@@ -756,8 +771,8 @@ function MaterialDetail({ material: m }) {
         <div className="structure-info">
           <h3>Crystal structure</h3>
           <p className="detail-note">
-            Synthetic geometry and grades demonstrate the interface. They do
-            not represent experimentally validated structures or properties.
+            Synthetic geometry and grades demonstrate the interface. They do not
+            represent experimentally validated structures or properties.
           </p>
           {structure ? (
             <>
@@ -767,10 +782,7 @@ function MaterialDetail({ material: m }) {
                     "Source",
                     `${structure.database_source} ${structure.database_code}`,
                   ],
-                  [
-                    "Dataset",
-                    "Synthetic demonstration data",
-                  ],
+                  ["Dataset", "Synthetic demonstration data"],
                   ["Record status", structure.status || "Source structure"],
                   [
                     "Structure formula",
