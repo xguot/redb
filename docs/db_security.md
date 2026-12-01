@@ -15,7 +15,7 @@ database would still refuse anything outside the runtime role.
 
 | Account | Role | Who uses it | Can | Cannot |
 | --- | --- | --- | --- | --- |
-| `redb_app` | `redb_app_runtime` | The API on Cloud Run, acting for every end user | `SELECT` everything. Insert/update `User`. Insert/update/delete `Session`, `Measurement`, `Normalized_Property`. **Insert only** on `Audit_Snapshot`. | Change the schema, delete accounts, edit catalog tables (`Structure`, `Publication`, ...), or edit or erase audit history |
+| `redb_app` | `redb_app_runtime` | The API on Cloud Run, acting for every end user | `SELECT` everything. Insert/update `User`. Insert/update/delete `Session`, `Measurement`, `Normalized_Property`. **Insert only** on `Audit_Snapshot`. Insert/update `Contact_Message` (contact form messages). | Change the schema, delete accounts, delete contact messages, edit catalog tables (`Structure`, `Publication`, ...), or edit or erase audit history |
 | `redb_dev_tommy`, `redb_dev_roy`, `redb_dev_jose`, `redb_dev_isaac` | `redb_developer` | Team members | Query and change data. `CREATE`, `ALTER`, indexes, views, triggers and routines in this database | `DROP` tables, `GRANT` access to anyone, touch other databases, the `mysql` schema or server settings |
 | `redb_reader` | `redb_readonly` | Graders, reports, screenshots | `SELECT` and `SHOW VIEW` on everything | Change anything |
 
@@ -92,5 +92,6 @@ accounts, so it only runs when `REDB_TEST_DB_SECURITY=1`. Never set that against
 or a database you care about.
 
 The whole API test suite also passes when the API connects as `redb_app` with only this
-role. The one exception is the account cleanup in the tests, which correctly gets
-`DELETE command denied ... for table 'User'`.
+role. The one exception is the test cleanup, which correctly gets
+`DELETE command denied ... for table 'User'` and `... for table 'Contact_Message'`, so test
+accounts and messages stay until an admin removes them.

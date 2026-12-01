@@ -32,6 +32,8 @@ GRANT INSERT, UPDATE, DELETE ON `Session` TO 'redb_app_runtime';
 GRANT INSERT, UPDATE, DELETE ON `Measurement` TO 'redb_app_runtime';
 GRANT INSERT, UPDATE, DELETE ON `Normalized_Property` TO 'redb_app_runtime';
 GRANT INSERT ON `Audit_Snapshot` TO 'redb_app_runtime';
+-- Contact messages (#22) are sent and marked handled, never deleted.
+GRANT INSERT, UPDATE ON `Contact_Message` TO 'redb_app_runtime';
 -- Dataset_Version.revision is bumped by Measurement triggers, which run with
 -- their definer's privileges, so the runtime needs no direct grant on it.
 

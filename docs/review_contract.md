@@ -7,6 +7,8 @@ review history.
 Only signed-in curators can use these routes. Signed-out users get 401, and researchers and
 viewers get 403. Every write needs the `X-CSRF-Token` header ([auth_contract.md](auth_contract.md)).
 Submissions use the shape documented in [submissions_contract.md](submissions_contract.md).
+Contact form messages sent to curators have their own routes under `/api/review/messages`, in
+[contact_contract.md](contact_contract.md).
 
 | Route | Purpose |
 | --- | --- |

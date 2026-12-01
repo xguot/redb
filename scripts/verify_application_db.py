@@ -34,7 +34,7 @@ def verify(command, baseline=False):
     if baseline:
         assert not check_counts(command, manifest['table_counts']), 'Base counts differ'
         expected = {'Composition': 102, 'Reason_Code': 11, 'Normalized_Property': 17610,
-                    'schema_migrations': 9, 'benchmark_magnetic_properties': 1550,
+                    'schema_migrations': 10, 'benchmark_magnetic_properties': 1550,
                     'usable_magnetic_properties': 3874}
         assert not check_counts(command, expected), 'Application counts differ'
         grades = dict((g, int(n)) for g, n in query_rows(command, 'SELECT grade,COUNT(*) FROM Measurement GROUP BY grade;'))
