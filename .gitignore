@@ -63,3 +63,6 @@ evidence/
 /docs/proposal/
 __pycache__/
 *.pyc
+
+# Backend local virtual environment
+backend/.venv/

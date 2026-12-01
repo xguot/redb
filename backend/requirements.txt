@@ -1,0 +1,7 @@
+# Runtime dependencies for the FastAPI service (pinned; verified with Python 3.12).
+fastapi==0.162.4
+starlette==1.10.0
+pydantic==2.14.3
+uvicorn==0.54.0
+SQLAlchemy==2.1.8
+PyMySQL==1.2.4
