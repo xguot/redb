@@ -2,8 +2,11 @@
 
 Implementation on `db/cloud-sql` builds on the existing migrations and scripts.
 Local target-engine validation uses MySQL 8.4.13 in a disposable container.
-Cloud SQL execution still requires Isaac's instance/connection handoff (#13);
-no Cloud SQL import, backup, or deployment is claimed.
+The early Cloud SQL instance handoff is available in
+[the Cloud SQL verification guide](cloud_sql_verify_restore.md). The synthetic
+seed import, nine migrations, lookup backfill, and baseline verification passed
+on Cloud SQL MySQL 8.4.13-google. No Cloud SQL backup/restore rehearsal or
+application deployment is claimed.
 
 ## Setup and verification
 
@@ -89,9 +92,11 @@ evidence. The committed seed and generated data remain unchanged.
 
 - #2: migrations, handoff contract, and local MySQL verification implemented.
 - #3: repeatable hash-verified setup/import tooling implemented; live Cloud SQL
-  import and count evidence await the assigned instance/access.
+  seed import, migration, backfill, and baseline evidence passed on the #13
+  instance. Cloud SQL backup/restore evidence remains pending.
 - #4: negative-write, rollback, and independent MySQL export/restore tests
-  implemented and exercised locally; repeat against Cloud SQL before closing.
+  implemented and exercised locally; repeat the export/restore rehearsal against
+  Cloud SQL before closing.
 
 See [Cloud SQL import/restore procedure](cloud_sql_verify_restore.md). Do not
 mark the cloud acceptance criteria complete based only on local engine tests.
