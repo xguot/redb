@@ -5,7 +5,8 @@ redb_dev_*), so it runs only when REDB_TEST_DB_SECURITY=1, on a disposable
 server such as the CI MySQL 8.4 service. It imports the seed into a temporary
 *_demo database, applies roles.sql, gives three accounts random passwords, runs
 allowed and forbidden statements as each one, then locks the accounts again
-and drops the database. Admin access comes from the mysql client's usual
+and drops the database. One test also runs the script as a temporary admin
+that, like Cloud SQL's, has no privileges on the system schemas. Admin access comes from the mysql client's usual
 option files, as in test_migrations.py.
 """
 
@@ -81,6 +82,36 @@ class DatabaseRoleTests(unittest.TestCase):
         self.assertNotEqual(result.returncode, 0, f"{account} should be denied: {sql}")
         self.assertTrue(any(code in result.stderr for code in DENIED),
                         f"{account}: expected a privilege error for {sql}\n{result.stderr}")
+
+    def test_script_runs_as_a_cloud_sql_like_admin(self):
+        # Cloud SQL's admin role has no privileges on the protected system
+        # schemas (mysql, sys, performance_schema), so the script must work
+        # with rights on the application database alone. Mimic that admin:
+        # account and role management plus full control of this one database.
+        admin = "redb_test_admin_" + uuid.uuid4().hex[:8]
+        password = secrets.token_hex(16)
+        path = Path(self.option_dir.name) / f"{admin}.cnf"
+        path.write_text(f"[client]\npassword={password}\n")
+        path.chmod(0o600)
+        self.admin(f"""
+            CREATE USER '{admin}'@'%' IDENTIFIED BY '{password}';
+            GRANT CREATE USER, CREATE ROLE, DROP ROLE, ROLE_ADMIN ON *.* TO '{admin}'@'%' WITH GRANT OPTION;
+            GRANT ALL PRIVILEGES ON `{self.database}`.* TO '{admin}'@'%' WITH GRANT OPTION;
+            GRANT INSERT, UPDATE, DELETE ON `{self.database}`.* TO 'redb_reader'@'%';
+        """)
+        try:
+            result = subprocess.run(
+                [MYSQL, f"--defaults-extra-file={path}", f"--user={admin}", "--batch",
+                 f"--database={self.database}"],
+                input=(ROOT / "db/security/roles.sql").read_text(), capture_output=True, text=True)
+            self.assertEqual(result.returncode, 0, result.stderr)
+            # The leftover direct grants are gone: the reader is read-only again.
+            grants = self.admin("SHOW GRANTS FOR 'redb_reader'@'%';").stdout
+            for privilege in ("INSERT", "UPDATE", "DELETE"):
+                self.assertNotIn(privilege, grants)
+            self.assertDenied("redb_reader", "DELETE FROM `Session`;")
+        finally:
+            self.admin(f"DROP USER IF EXISTS '{admin}'@'%';", check=False)
 
     def test_roles_are_active_at_login(self):
         expected = {"redb_app": "redb_app_runtime", "redb_reader": "redb_readonly",

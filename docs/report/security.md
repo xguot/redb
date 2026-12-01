@@ -7,11 +7,11 @@ Draft sections for the RareEarth final report (issue #23, DOC-1). Everything her
 | Section | What it covers | Describes | Code state |
 | --- | --- | --- | --- |
 | Application security | How the website and API protect accounts, sessions and data | [#18](https://github.com/xguot/redb/pull/18) (accounts, sessions, CSRF), [#20](https://github.com/xguot/redb/pull/20) (submissions, audit), [#21](https://github.com/xguot/redb/pull/21) (curator review) | Merged into `main`. Snippets, file paths and line numbers were checked against `main` at `49163a1`. |
-| Database security | What each MySQL account may do, whatever the API code does | [#19](https://github.com/xguot/redb/pull/19) | Merged into `main`. `db/security/roles.sql` and `docs/db_security.md` were checked against `main` at `49163a1`. |
+| Database security | What each MySQL account may do, whatever the API code does | [#19](https://github.com/xguot/redb/pull/19) | Merged into `main`. `db/security/roles.sql` and `docs/db_security.md` were checked against `main` at `32e336c` plus the scoped-revoke change that lets the script run on Cloud SQL. |
 
 All four PRs are merged into `main`. The two layers are meant to be read together: the application decides what a signed-in person may do, and the database then refuses anything outside what the API's own account may do, even if the application code had a bug.
 
-Every snippet and claim was re-checked against the merged code on `main` at `49163a1` on 2026-12-01. Line numbers in the captions refer to that commit and will move if those files change.
+Every snippet and claim was re-checked on 2026-12-01 against `main` at `32e336c` plus the scoped-revoke change to `db/security/roles.sql` that makes the script run on Cloud SQL. Line numbers in the captions refer to that state and will move if those files change.
 
 ## Application security
 
@@ -429,7 +429,7 @@ Other credential hygiene that is in the code: the engine hides SQL parameters (`
 
 ## Database security
 
-This section describes PR #19, now merged into `main`: `db/security/roles.sql` and `docs/db_security.md` as of commit `49163a1`.
+This section describes PR #19, now merged into `main`: `db/security/roles.sql` and `docs/db_security.md` as of `main` at `32e336c`, plus the scoped-revoke change that lets the script run on Cloud SQL.
 
 ### What and why
 
@@ -445,11 +445,11 @@ Both, with different mechanisms.
 
 ### Role matrix
 
-Copied from `docs/db_security.md` on `main`:
+Copied from `docs/db_security.md`:
 
 | Account | Role | Who uses it | Can | Cannot |
 | --- | --- | --- | --- | --- |
-| `redb_app` | `redb_app_runtime` | The API on Cloud Run, acting for every end user | `SELECT` everything. Insert/update `User`. Insert/update/delete `Session`, `Measurement`, `Normalized_Property`. **Insert only** on `Audit_Snapshot`. | Change the schema, delete accounts, edit catalog tables (`Structure`, `Publication`, ...), or edit or erase audit history |
+| `redb_app` | `redb_app_runtime` | The API on Cloud Run, acting for every end user | `SELECT` everything. Insert/update `User`. Insert/update/delete `Session`, `Measurement`, `Normalized_Property`. **Insert only** on `Audit_Snapshot`. Insert/update `Contact_Message` (contact form messages). | Change the schema, delete accounts, delete contact messages, edit catalog tables (`Structure`, `Publication`, ...), or edit or erase audit history |
 | `redb_dev_tommy`, `redb_dev_roy`, `redb_dev_jose`, `redb_dev_isaac` | `redb_developer` | Team members | Query and change data. `CREATE`, `ALTER`, indexes, views, triggers and routines in this database | `DROP` tables, `GRANT` access to anyone, touch other databases, the `mysql` schema or server settings |
 | `redb_reader` | `redb_readonly` | Graders, reports, screenshots | `SELECT` and `SHOW VIEW` on everything | Change anything |
 
@@ -466,7 +466,7 @@ CREATE ROLE 'redb_app_runtime', 'redb_developer', 'redb_readonly';
 
 The runtime role is deliberately narrow. Note that `Audit_Snapshot` gets `INSERT` only:
 
-`db/security/roles.sql`, lines 29-34:
+`db/security/roles.sql`, lines 29-36:
 
 ```sql
 GRANT SELECT ON * TO 'redb_app_runtime';
@@ -475,6 +475,8 @@ GRANT INSERT, UPDATE, DELETE ON `Session` TO 'redb_app_runtime';
 GRANT INSERT, UPDATE, DELETE ON `Measurement` TO 'redb_app_runtime';
 GRANT INSERT, UPDATE, DELETE ON `Normalized_Property` TO 'redb_app_runtime';
 GRANT INSERT ON `Audit_Snapshot` TO 'redb_app_runtime';
+-- Contact messages (#22) are sent and marked handled, never deleted.
+GRANT INSERT, UPDATE ON `Contact_Message` TO 'redb_app_runtime';
 ```
 
 The read-only role and the developer role:
@@ -485,7 +487,7 @@ The read-only role and the developer role:
 GRANT SELECT, SHOW VIEW ON * TO 'redb_readonly';
 ```
 
-`db/security/roles.sql`, lines 41-46:
+`db/security/roles.sql`, lines 43-48:
 
 ```sql
 GRANT SELECT, INSERT, UPDATE, DELETE,
@@ -498,19 +500,22 @@ GRANT SELECT, INSERT, UPDATE, DELETE,
 
 Accounts are created locked, with no password in the file:
 
-`db/security/roles.sql`, lines 51-52:
+`db/security/roles.sql`, lines 53-54:
 
 ```sql
 CREATE USER IF NOT EXISTS 'redb_app'@'%' ACCOUNT LOCK;
 CREATE USER IF NOT EXISTS 'redb_reader'@'%' ACCOUNT LOCK;
 ```
 
-The `REVOKE` step strips anything an account already holds directly, plus Cloud SQL's broad `cloudsqlsuperuser` role, so each account ends up with exactly its role:
+The `REVOKE` step strips anything an account already holds directly on the selected database, plus Cloud SQL's broad `cloudsqlsuperuser` role, so each account ends up with exactly its role. The revokes are scoped to the selected database (`ON *`) instead of using the global `REVOKE ALL PRIVILEGES, GRANT OPTION FROM ...` form. The global form also walks the protected system schemas (`mysql`, `sys`, `performance_schema`), where Cloud SQL's admin role holds no privileges, so the server rejects it there. The scoped form needs only the admin's own rights on the application database:
 
-`db/security/roles.sql`, lines 64-69:
+`db/security/roles.sql`, lines 77-85:
 
 ```sql
-REVOKE IF EXISTS ALL PRIVILEGES, GRANT OPTION
+REVOKE IF EXISTS ALL PRIVILEGES ON *
+  FROM 'redb_app'@'%', 'redb_reader'@'%', 'redb_dev_tommy'@'%', 'redb_dev_roy'@'%',
+       'redb_dev_jose'@'%', 'redb_dev_isaac'@'%';
+REVOKE IF EXISTS GRANT OPTION ON *
   FROM 'redb_app'@'%', 'redb_reader'@'%', 'redb_dev_tommy'@'%', 'redb_dev_roy'@'%',
        'redb_dev_jose'@'%', 'redb_dev_isaac'@'%';
 REVOKE IF EXISTS 'cloudsqlsuperuser'
@@ -520,7 +525,7 @@ REVOKE IF EXISTS 'cloudsqlsuperuser'
 
 Then each account is given its role, and the role is made active at login:
 
-`db/security/roles.sql`, lines 74-80:
+`db/security/roles.sql`, lines 90-96:
 
 ```sql
 GRANT 'redb_app_runtime' TO 'redb_app'@'%';
@@ -536,7 +541,7 @@ SET DEFAULT ROLE ALL
 
 ### Evidence
 
-Captured on 2026-11-30 (UTC) against the **local synthetic demo database** `rareeart_demo` on **MySQL 8.4.13** (Docker container, not Cloud SQL), after `roles.sql` had been applied. `roles.sql` is merged into `main`. Applying it on Cloud SQL needs an administrator account, which has not happened yet.
+Captured on 2026-11-30 (UTC) against the **local synthetic demo database** `rareeart_demo` on **MySQL 8.4.13** (Docker container, not Cloud SQL), after `roles.sql` had been applied. `roles.sql` is merged into `main`. On 2026-12-01 the teammate who administers Cloud SQL applied the scoped grants there and verified that the runtime account cannot delete contact messages. The scoped revoke in this change makes the checked-in script itself run on Cloud SQL, so the team can rerun it there. That rerun has not been done yet.
 
 **`SHOW GRANTS`** (the command from `docs/db_security.md`, plus the account list). MySQL expands each role into table-level grants on `rareeart_demo`:
 
@@ -598,7 +603,7 @@ ERROR 1142 (42000) at line 1: UPDATE command denied to user 'redb_evidence_tmp'@
 
 ## How we tested it
 
-The application checks have unit tests (no database) and live tests (real MySQL, two researchers, a viewer, a curator and an anonymous client). The database matrix has its own test that logs in as each account. On 2026-12-01 I reran the suites on `main` at `49163a1`, against the local Docker MySQL 8.4.13 server (not Cloud SQL), using the suites' own throwaway databases. The backend suite (`backend/tests`, unit and live tests) ran 63 tests and passed both as `root` and as a temporary account holding only the `redb_app_runtime` role. The `redb_app` password was not available, so the temporary account stood in for it and was dropped afterwards. The root `tests/` suite (including `tests/test_migrations.py`) ran 35 tests and passed with `REDB_TEST_DB_SECURITY=1`, with all 4 database-role tests in `tests/test_db_security.py` running and none skipped. These tests connect with the administrator account because they create the databases and accounts they check. `make check` also passed (35 tests, 4 of them skipped because it runs without `REDB_TEST_DB_SECURITY=1`). The live tests need a MySQL server; the role test runs only with `REDB_TEST_DB_SECURITY=1` because it changes server-wide accounts, so never point it at Cloud SQL.
+The application checks have unit tests (no database) and live tests (real MySQL, two researchers, a viewer, a curator and an anonymous client). The database matrix has its own test that logs in as each account. On 2026-12-01 I reran the suites on `main` at `32e336c` plus the scoped-revoke change to `roles.sql`, against the local Docker MySQL 8.4.13 server (not Cloud SQL), using the suites' own throwaway databases. The backend suite (`backend/tests`, unit and live tests) ran 108 tests and passed as `root`. It also passed (108 tests, 1 skipped because the test account cannot delete accounts) as a temporary account holding only the `redb_app_runtime` role. The `redb_app` password was not available, so the temporary account stood in for it and was dropped afterwards. The root `tests/` suite (including `tests/test_migrations.py`) ran 36 tests and passed with `REDB_TEST_DB_SECURITY=1`, with all 5 database-role tests in `tests/test_db_security.py` running and none skipped. One of them runs `roles.sql` as a temporary admin that holds privileges only on the test database plus account and role management, with nothing on the system schemas, as on Cloud SQL. These tests connect with the administrator account because they create the databases and accounts they check, so they cannot run as the runtime role. `make check` also passed (36 tests, 6 of them skipped because it runs without `REDB_TEST_DB_SECURITY=1`). The live tests need a MySQL server; the role test runs only with `REDB_TEST_DB_SECURITY=1` because it changes server-wide accounts, so never point it at Cloud SQL.
 
 | Claim | Test |
 | --- | --- |
