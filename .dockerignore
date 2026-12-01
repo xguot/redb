@@ -1,0 +1,12 @@
+# Allowlist build context: only the backend app and the frontend source.
+# Everything else (Git history, db/ seed, docs, scripts, local data) is excluded.
+*
+!backend/app/**
+!backend/requirements.txt
+!frontend/index.html
+!frontend/package.json
+!frontend/package-lock.json
+!frontend/vite.config.js
+!frontend/src/**
+frontend/src/**/*.test.js
+**/__pycache__

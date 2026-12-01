@@ -1,0 +1,91 @@
+/* Modus Operandi (day) / Modus Vivendi (night), original untinted palettes.
+ * Palette author: Protesilaos Stavrou. Published under CC0:
+ * https://protesilaos.com/emacs/modus-themes-colors
+ * https://github.com/protesilaos/modus-themes
+ * bg/surface = bg-main/bg-dim; text/muted = fg-main/fg-dim;
+ * accent = blue; accent-soft = bg-blue-nuanced; line = border.
+ * Status pairs use green, yellow-warmer, red and their nuanced backgrounds.
+ */
+:root {
+  color-scheme: light;
+  --bg: #ffffff;
+  --surface: #ffffff;
+  --surface-soft: #f2f2f2;
+  --text: #000000;
+  --muted: #595959;
+  --line: #9f9f9f;
+  --accent: #0031a9;
+  --accent-text: #0031a9;
+  --accent-hover: #0000b0;
+  --accent-soft: #ecedff;
+  --on-accent: #ffffff;
+  --info: #005e8b;
+  --info-bg: #e0f2fa;
+  --success: #006800;
+  --success-bg: #e0f6e0;
+  --warning: #884900;
+  --warning-bg: #f8f0d0;
+  --danger: #a60000;
+  --danger-bg: #ffe8e8;
+  --hover: #b2e4dc;
+  --selection-bg: #bdbdbd;
+  --selection-text: #000000;
+  --shadow: 0 24px 90px #00000025;
+  --backdrop: #000000a1;
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #000000;
+  --surface: #1e1e1e;
+  --surface-soft: #303030;
+  --text: #ffffff;
+  --muted: #989898;
+  --line: #646464;
+  --accent: #2fafff;
+  --accent-text: #2fafff;
+  --accent-hover: #00bcff;
+  --accent-soft: #12154a;
+  --on-accent: #000000;
+  --info: #00d3d0;
+  --info-bg: #042837;
+  --success: #44bc44;
+  --success-bg: #092f1f;
+  --warning: #fec43f;
+  --warning-bg: #381d0f;
+  --danger: #ff5f59;
+  --danger-bg: #3a0c14;
+  --hover: #45605e;
+  --selection-bg: #5a5a5a;
+  --selection-text: #ffffff;
+  --shadow: 0 24px 90px #00000077;
+  --backdrop: #000000b3;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --bg: #000000;
+    --surface: #1e1e1e;
+    --surface-soft: #303030;
+    --text: #ffffff;
+    --muted: #989898;
+    --line: #646464;
+    --accent: #2fafff;
+    --accent-text: #2fafff;
+    --accent-hover: #00bcff;
+    --accent-soft: #12154a;
+    --on-accent: #000000;
+    --info: #00d3d0;
+    --info-bg: #042837;
+    --success: #44bc44;
+    --success-bg: #092f1f;
+    --warning: #fec43f;
+    --warning-bg: #381d0f;
+    --danger: #ff5f59;
+    --danger-bg: #3a0c14;
+    --hover: #45605e;
+    --selection-bg: #5a5a5a;
+    --selection-text: #ffffff;
+    --shadow: 0 24px 90px #00000077;
+    --backdrop: #000000b3;
+  }
+}

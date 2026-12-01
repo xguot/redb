@@ -101,11 +101,22 @@ The seed has passed an isolated XAMPP MariaDB import/export/restore. A Cloud SQL
 MySQL 8.4 instance is now provisioned, and its seed import, migrations,
 backfill, and baseline check passed; see the
 [Cloud SQL handoff](docs/cloud_sql_verify_restore.md).
-Cloud Run deployment, API/UI integration, usable account provisioning, and a
-Cloud SQL backup/restore rehearsal remain tracked implementation work.
+The FastAPI backend in `backend/` serves the public read API and the React
+build from one origin. See [the API contract](docs/api_contract.md) and
+[backend setup](backend/README.md). Account/CRUD/review routes, Cloud Run
+deployment, API/UI integration, usable account provisioning, and a Cloud SQL
+backup/restore rehearsal remain tracked implementation work.
 
 **Repository layout**
 
+- `frontend/` — [React source handoff for #11](frontend/README.md), Vite config,
+  dependency lockfile, viewer helpers, and attribution.
+- `backend/` — [FastAPI service](backend/README.md) (#5): SQL repository,
+  search/stats/exports/details routes, health checks, and tests.
+- `Dockerfile`, `.dockerignore` — single Cloud Run image (React build + API)
+  from an allowlisted build context.
+- `docs/api_contract.md` — API routes, IDs, filters, and example responses.
+- `CHANGELOG.md` — record of changes by branch/issue.
 - `db/demo/` — the sole approved generated dataset, manifest, and guide.
 - `db/mysql/01_schema.sql` — schema definitions only; input to the generator.
 - `scripts/build_synthetic_demo.py` — independent deterministic generator.
