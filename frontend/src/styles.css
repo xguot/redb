@@ -2203,6 +2203,87 @@ footer p {
 }
 
 /* The demo provenance stays visible on every main screen. */
+.account-panel {
+  margin: 0 0 16px;
+  padding: 12px 14px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+}
+.account-panel-bar,
+.account-panel-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 14px;
+}
+.account-panel-bar {
+  justify-content: space-between;
+}
+.account-panel-bar strong {
+  margin-inline-end: 8px;
+}
+.account-panel fieldset {
+  display: grid;
+  gap: 8px;
+  max-width: 380px;
+  margin: 12px 0 0;
+  padding: 10px 0 0;
+  border: 0;
+}
+.account-panel label {
+  display: grid;
+  gap: 4px;
+}
+.account-panel input {
+  width: 100%;
+  padding: 8px;
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  background: var(--bg);
+}
+.account-panel .error-box {
+  margin-top: 10px;
+}
+.account-workspace {
+  border-top: 1px solid var(--line);
+  margin-top: 12px;
+  padding-top: 12px;
+  overflow-wrap: anywhere;
+}
+.account-workspace h3 {
+  margin: 12px 0 8px;
+}
+.account-workspace [aria-pressed="true"] {
+  border-color: var(--accent);
+  font-weight: 700;
+}
+.account-workspace .account-workspace-checkbox {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.account-records {
+  list-style: none;
+  padding: 0;
+}
+.account-records > li,
+.account-history {
+  padding: 10px;
+  margin: 8px 0;
+  border: 1px solid var(--line);
+  border-radius: 5px;
+}
+.account-records p {
+  margin: 4px 0;
+}
+.account-history li {
+  margin-block: 8px;
+}
+.account-history pre {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
 .synthetic-banner {
   margin: 1rem auto;
   padding: 1rem;
