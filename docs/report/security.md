@@ -6,12 +6,12 @@ Draft sections for the RareEarth final report (issue #23, DOC-1). Everything her
 
 | Section | What it covers | Describes | Code state |
 | --- | --- | --- | --- |
-| Application security | How the website and API protect accounts, sessions and data | [#18](https://github.com/xguot/redb/pull/18) (accounts, sessions, CSRF), [#20](https://github.com/xguot/redb/pull/20) (submissions, audit), [#21](https://github.com/xguot/redb/pull/21) (curator review) | Snippets are copied from branch `jose/review` at `b7d7499`, which contains all three. Not merged yet. |
-| Database security | What each MySQL account may do, whatever the API code does | [#19](https://github.com/xguot/redb/pull/19) (`jose/db-roles`) | `jose/db-roles` is **not** part of `jose/review`. The database section describes PR #19 at `ad9a7c1`. Not merged yet. |
+| Application security | How the website and API protect accounts, sessions and data | [#18](https://github.com/xguot/redb/pull/18) (accounts, sessions, CSRF), [#20](https://github.com/xguot/redb/pull/20) (submissions, audit), [#21](https://github.com/xguot/redb/pull/21) (curator review) | Merged into `main`. Snippets, file paths and line numbers were checked against `main` at `49163a1`. |
+| Database security | What each MySQL account may do, whatever the API code does | [#19](https://github.com/xguot/redb/pull/19) | Merged into `main`. `db/security/roles.sql` and `docs/db_security.md` were checked against `main` at `49163a1`. |
 
-All four PRs are open. The two layers are meant to be read together: the application decides what a signed-in person may do, and the database then refuses anything outside what the API's own account may do, even if the application code had a bug.
+All four PRs are merged into `main`. The two layers are meant to be read together: the application decides what a signed-in person may do, and the database then refuses anything outside what the API's own account may do, even if the application code had a bug.
 
-Re-check every snippet and claim against the merged code once #15, #18, #19, #20 and #21 are merged. Line numbers in the captions refer to the commits named above and will move.
+Every snippet and claim was re-checked against the merged code on `main` at `49163a1` on 2026-12-01. Line numbers in the captions refer to that commit and will move if those files change.
 
 ## Application security
 
@@ -429,7 +429,7 @@ Other credential hygiene that is in the code: the engine hides SQL parameters (`
 
 ## Database security
 
-This section describes PR #19 (branch `jose/db-roles`, commit `ad9a7c1`). It is not on `jose/review`.
+This section describes PR #19, now merged into `main`: `db/security/roles.sql` and `docs/db_security.md` as of commit `49163a1`.
 
 ### What and why
 
@@ -445,7 +445,7 @@ Both, with different mechanisms.
 
 ### Role matrix
 
-Copied from `docs/db_security.md` (PR #19):
+Copied from `docs/db_security.md` on `main`:
 
 | Account | Role | Who uses it | Can | Cannot |
 | --- | --- | --- | --- | --- |
@@ -457,7 +457,7 @@ Copied from `docs/db_security.md` (PR #19):
 
 Three roles are created, then each gets its privileges (`ON *` means every table in the selected `*_demo` database).
 
-`db/security/roles.sql` (PR #19, branch `jose/db-roles`), lines 18-19:
+`db/security/roles.sql`, lines 18-19:
 
 ```sql
 DROP ROLE IF EXISTS 'redb_app_runtime', 'redb_developer', 'redb_readonly';
@@ -466,7 +466,7 @@ CREATE ROLE 'redb_app_runtime', 'redb_developer', 'redb_readonly';
 
 The runtime role is deliberately narrow. Note that `Audit_Snapshot` gets `INSERT` only:
 
-`db/security/roles.sql` (PR #19, branch `jose/db-roles`), lines 29-34:
+`db/security/roles.sql`, lines 29-34:
 
 ```sql
 GRANT SELECT ON * TO 'redb_app_runtime';
@@ -479,13 +479,13 @@ GRANT INSERT ON `Audit_Snapshot` TO 'redb_app_runtime';
 
 The read-only role and the developer role:
 
-`db/security/roles.sql` (PR #19, branch `jose/db-roles`), line 23:
+`db/security/roles.sql`, line 23:
 
 ```sql
 GRANT SELECT, SHOW VIEW ON * TO 'redb_readonly';
 ```
 
-`db/security/roles.sql` (PR #19, branch `jose/db-roles`), lines 41-46:
+`db/security/roles.sql`, lines 41-46:
 
 ```sql
 GRANT SELECT, INSERT, UPDATE, DELETE,
@@ -498,7 +498,7 @@ GRANT SELECT, INSERT, UPDATE, DELETE,
 
 Accounts are created locked, with no password in the file:
 
-`db/security/roles.sql` (PR #19, branch `jose/db-roles`), lines 51-52:
+`db/security/roles.sql`, lines 51-52:
 
 ```sql
 CREATE USER IF NOT EXISTS 'redb_app'@'%' ACCOUNT LOCK;
@@ -507,7 +507,7 @@ CREATE USER IF NOT EXISTS 'redb_reader'@'%' ACCOUNT LOCK;
 
 The `REVOKE` step strips anything an account already holds directly, plus Cloud SQL's broad `cloudsqlsuperuser` role, so each account ends up with exactly its role:
 
-`db/security/roles.sql` (PR #19, branch `jose/db-roles`), lines 64-69:
+`db/security/roles.sql`, lines 64-69:
 
 ```sql
 REVOKE IF EXISTS ALL PRIVILEGES, GRANT OPTION
@@ -520,7 +520,7 @@ REVOKE IF EXISTS 'cloudsqlsuperuser'
 
 Then each account is given its role, and the role is made active at login:
 
-`db/security/roles.sql` (PR #19, branch `jose/db-roles`), lines 74-80:
+`db/security/roles.sql`, lines 74-80:
 
 ```sql
 GRANT 'redb_app_runtime' TO 'redb_app'@'%';
@@ -536,7 +536,7 @@ SET DEFAULT ROLE ALL
 
 ### Evidence
 
-Captured on 2026-11-30 (UTC) against the **local synthetic demo database** `rareeart_demo` on **MySQL 8.4.13** (Docker container, not Cloud SQL), after `roles.sql` had been applied. The Cloud SQL run is still open in PR #19.
+Captured on 2026-11-30 (UTC) against the **local synthetic demo database** `rareeart_demo` on **MySQL 8.4.13** (Docker container, not Cloud SQL), after `roles.sql` had been applied. `roles.sql` is merged into `main`. Applying it on Cloud SQL needs an administrator account, which has not happened yet.
 
 **`SHOW GRANTS`** (the command from `docs/db_security.md`, plus the account list). MySQL expands each role into table-level grants on `rareeart_demo`:
 
@@ -598,7 +598,7 @@ ERROR 1142 (42000) at line 1: UPDATE command denied to user 'redb_evidence_tmp'@
 
 ## How we tested it
 
-The application checks have unit tests (no database) and live tests (real MySQL, two researchers, a viewer, a curator and an anonymous client). The database matrix has its own test that logs in as each account. I did not rerun the suites while writing this draft. The PR descriptions report: all 59 backend tests passing on MySQL 8.4.13, both as root and as the least-privilege `redb_app` ([#21](https://github.com/xguot/redb/pull/21)), and the 4 database-role tests passing, with a mutation check where adding `DELETE` on `Audit_Snapshot` to the runtime role makes the test fail ([#19](https://github.com/xguot/redb/pull/19)). The live tests need a MySQL server; the role test runs only with `REDB_TEST_DB_SECURITY=1` because it changes server-wide accounts, so never point it at Cloud SQL.
+The application checks have unit tests (no database) and live tests (real MySQL, two researchers, a viewer, a curator and an anonymous client). The database matrix has its own test that logs in as each account. On 2026-12-01 I reran the suites on `main` at `49163a1`, against the local Docker MySQL 8.4.13 server (not Cloud SQL), using the suites' own throwaway databases. The backend suite (`backend/tests`, unit and live tests) ran 63 tests and passed both as `root` and as a temporary account holding only the `redb_app_runtime` role. The `redb_app` password was not available, so the temporary account stood in for it and was dropped afterwards. The root `tests/` suite (including `tests/test_migrations.py`) ran 35 tests and passed with `REDB_TEST_DB_SECURITY=1`, with all 4 database-role tests in `tests/test_db_security.py` running and none skipped. These tests connect with the administrator account because they create the databases and accounts they check. `make check` also passed (35 tests, 4 of them skipped because it runs without `REDB_TEST_DB_SECURITY=1`). The live tests need a MySQL server; the role test runs only with `REDB_TEST_DB_SECURITY=1` because it changes server-wide accounts, so never point it at Cloud SQL.
 
 | Claim | Test |
 | --- | --- |
@@ -616,7 +616,7 @@ The application checks have unit tests (no database) and live tests (real MySQL,
 | Validation: unknown fields, bad units, ranges and references are 422 and change nothing | `backend/tests/test_submissions_live.py::LiveSubmissionTests::test_invalid_writes_change_nothing`, `backend/tests/test_submissions_unit.py::ModelTests::test_review_fields_are_not_accepted`, `::test_k1_bounds`, `backend/tests/test_review_unit.py::DecisionTests::test_invalid_decisions`, `backend/tests/test_review_live.py::LiveReviewTests::test_grades_and_reason_codes` |
 | One transaction with audit: create is audited; delete keeps history; failed reviews leave the row and audit count unchanged | `backend/tests/test_submissions_live.py::LiveSubmissionTests::test_create_is_pending_private_normalized_and_audited`, `::test_delete_removes_data_but_keeps_history`, `backend/tests/test_review_live.py::LiveReviewTests::test_only_other_curators_can_review`, `::test_transitions_and_resubmission` |
 | Secret Manager | **No automated test.** It is documentation and configuration only for now. |
-| Database roles are active at login; runtime can do exactly what the API needs and is denied `DELETE`/`UPDATE` on `Audit_Snapshot`, `DELETE` on `User`, schema changes and `mysql.user`; reader is read-only; developer can evolve schema but not `DROP` or `GRANT` | `tests/test_db_security.py::DatabaseRoleTests::test_roles_are_active_at_login`, `::test_runtime_can_do_exactly_what_the_api_needs`, `::test_reader_is_read_only`, `::test_developer_can_evolve_schema_but_not_drop_or_grant` (on `jose/db-roles`) |
+| Database roles are active at login; runtime can do exactly what the API needs and is denied `DELETE`/`UPDATE` on `Audit_Snapshot`, `DELETE` on `User`, schema changes and `mysql.user`; reader is read-only; developer can evolve schema but not `DROP` or `GRANT` | `tests/test_db_security.py::DatabaseRoleTests::test_roles_are_active_at_login`, `::test_runtime_can_do_exactly_what_the_api_needs`, `::test_reader_is_read_only`, `::test_developer_can_evolve_schema_but_not_drop_or_grant` |
 
 ## Rubric mapping
 
