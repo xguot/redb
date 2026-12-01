@@ -28,9 +28,15 @@ secret.
 1. `CREATE ROLE`, then `GRANT <privileges> ON ... TO <role>` for each role. Table-level grants
    keep the runtime role narrow. For example, `GRANT INSERT ON Audit_Snapshot` without
    `UPDATE` or `DELETE` makes the audit trail append-only.
-2. `REVOKE ALL PRIVILEGES, GRANT OPTION FROM <accounts>` strips anything an account was given
-   directly. Cloud SQL also grants the broad `cloudsqlsuperuser` role to users created with
-   `gcloud` or the console, so `REVOKE 'cloudsqlsuperuser' FROM <accounts>` removes that too.
+2. `REVOKE ALL PRIVILEGES ON *` and `REVOKE GRANT OPTION ON *` (both `FROM <accounts>`) strip
+   anything an account was given directly on the selected database. They are scoped to that
+   database on purpose: the global `REVOKE ALL PRIVILEGES, GRANT OPTION FROM <accounts>` also
+   walks the protected system schemas (`mysql`, `sys`, `performance_schema`), where Cloud
+   SQL's admin role has no privileges, so Cloud SQL refuses it. Cloud SQL also grants the broad
+   `cloudsqlsuperuser` role to users created with `gcloud` or the console, so
+   `REVOKE 'cloudsqlsuperuser' FROM <accounts>` removes that too. The script grants these
+   accounts nothing globally, so it has no global revoke. Direct grants on other databases or
+   on single tables are not touched.
 3. `GRANT <role> TO <account>` and `SET DEFAULT ROLE ALL`, so the role is active at login.
 
 The `Measurement` triggers that bump `Dataset_Version.revision` run with their definer's
@@ -51,7 +57,9 @@ In another terminal, from the repository root:
 mysql --host 127.0.0.1 --port 3307 --user <setup user> -p rareeart_demo < db/security/roles.sql
 ```
 
-`roles.sql` never sets a password. `CREATE USER IF NOT EXISTS` leaves an existing account
+The script needs only account and role management plus full rights on the target database,
+which a Cloud SQL admin has, so it is meant to run there as checked in. `roles.sql` never
+sets a password. `CREATE USER IF NOT EXISTS` leaves an existing account
 alone, so `redb_app` keeps its Secret Manager password and stays unlocked. A new account
 starts locked. To give a developer a login, store a generated password in Secret Manager and
 unlock the account. `printf` is a shell builtin, so the password never shows up in the
@@ -87,7 +95,8 @@ ERROR 1142 (42000): DELETE command denied to user 'redb_app'@'...' for table 'Au
 `tests/test_db_security.py` checks the whole matrix above on a disposable MySQL 8.4 server.
 It imports the seed into a temporary database, applies `roles.sql`, logs in as the runtime,
 reader and a developer account, and confirms each allowed statement runs and each forbidden
-one fails with a privilege error. CI runs it in the `mysql-84` job. It changes server-wide
+one fails with a privilege error. It also runs the script as a temporary admin with no
+privileges on the system schemas, like Cloud SQL's. CI runs it in the `mysql-84` job. It changes server-wide
 accounts, so it only runs when `REDB_TEST_DB_SECURITY=1`. Never set that against Cloud SQL
 or a database you care about.
 

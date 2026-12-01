@@ -58,12 +58,26 @@ CREATE USER IF NOT EXISTS 'redb_dev_jose'@'%' ACCOUNT LOCK;
 CREATE USER IF NOT EXISTS 'redb_dev_isaac'@'%' ACCOUNT LOCK;
 
 -- ---------------------------------------------------------------------------
--- 3. REVOKE everything these accounts hold directly, so each one ends up with
---    exactly its role. Cloud SQL gives accounts created with gcloud or the
---    console the broad cloudsqlsuperuser role, so that is revoked too
---    (a warning, not an error, where the role does not exist).
+-- 3. REVOKE everything these accounts hold directly on the selected database,
+--    so each one ends up with exactly its role. Cloud SQL gives accounts
+--    created with gcloud or the console the broad cloudsqlsuperuser role, so
+--    that is revoked too (a warning, not an error, where the role does not
+--    exist).
+--
+--    The revokes are scoped to the selected database on purpose. The global
+--    form, REVOKE ALL PRIVILEGES, GRANT OPTION FROM <accounts>, also walks
+--    every schema, and on Cloud SQL the admin role (cloudsqlsuperuser) has no
+--    privileges on the protected system schemas (mysql, sys,
+--    performance_schema), so the server refuses it (for example ERROR 3879
+--    with partial revokes enabled). These statements need only the admin's
+--    own rights on this database. No global revoke is needed: this script
+--    grants these accounts nothing globally, and the global privileges Cloud
+--    SQL adds come through cloudsqlsuperuser, which is revoked below.
 -- ---------------------------------------------------------------------------
-REVOKE IF EXISTS ALL PRIVILEGES, GRANT OPTION
+REVOKE IF EXISTS ALL PRIVILEGES ON *
+  FROM 'redb_app'@'%', 'redb_reader'@'%', 'redb_dev_tommy'@'%', 'redb_dev_roy'@'%',
+       'redb_dev_jose'@'%', 'redb_dev_isaac'@'%';
+REVOKE IF EXISTS GRANT OPTION ON *
   FROM 'redb_app'@'%', 'redb_reader'@'%', 'redb_dev_tommy'@'%', 'redb_dev_roy'@'%',
        'redb_dev_jose'@'%', 'redb_dev_isaac'@'%';
 REVOKE IF EXISTS 'cloudsqlsuperuser'
