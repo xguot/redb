@@ -1,5 +1,7 @@
 # Accounts and sessions API (#8, used by #9, #10, #12)
 
+See also: [researcher submissions](submissions_contract.md) (#9).
+
 These routes sit next to the [public catalog API](api_contract.md) on the same origin. Errors
 use the same `{"detail": "<string>"}` body. Every response from these routes has
 `Cache-Control: no-store`.
