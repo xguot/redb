@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { isStaleSession, readSession } from "../lib/session";
 
 const PAGE_SIZE = 10;
 const REVIEW_NOTICE =
@@ -9,7 +10,10 @@ const REASONS = Array.from({ length: 11 }, (_, i) =>
   String(i + 1).padStart(2, "0"),
 );
 
-async function request(path, { method = "GET", body, csrf, signal } = {}) {
+async function request(
+  path,
+  { method = "GET", body, csrf, signal, onSessionChange } = {},
+) {
   const headers = {};
   if (csrf) headers["X-CSRF-Token"] = csrf;
   if (body !== undefined) headers["Content-Type"] = "application/json";
@@ -22,9 +26,18 @@ async function request(path, { method = "GET", body, csrf, signal } = {}) {
   });
   if (response.status === 204) return null;
   const payload = await response.json().catch(() => null);
-  if (response.status === 401) {
+  if (isStaleSession(response.status, payload?.detail)) {
+    // Another tab may have signed in, out, or as someone else. Re-read the
+    // session cookie and let the account panel replace what this tab shows.
+    const current = await readSession(signal);
+    if (!signal?.aborted) {
+      if (current !== undefined) onSessionChange?.(current);
+      else if (response.status === 401) onSessionChange?.(null);
+    }
     throw new Error(
-      "Your session has ended. Reload the page and sign in again.",
+      response.status === 401
+        ? "Your session has ended. Sign in again."
+        : "Your session changed in another tab. Try again.",
     );
   }
   if (!response.ok || payload === null) {
@@ -252,13 +265,14 @@ function ReviewForm({ item, own, busy, onDecide }) {
   );
 }
 
-function AuditHistory({ id, reviewing, notice }) {
+function AuditHistory({ id, reviewing, notice, onSessionChange }) {
   const [result, setResult] = useState(null);
   const [error, setError] = useState("");
   useEffect(() => {
     const controller = new AbortController();
     request(`/submissions/${encodeURIComponent(id)}/history`, {
       signal: controller.signal,
+      onSessionChange,
     })
       .then((payload) => {
         if (!controller.signal.aborted) setResult(payload);
@@ -267,7 +281,7 @@ function AuditHistory({ id, reviewing, notice }) {
         if (!controller.signal.aborted) setError(e.message);
       });
     return () => controller.abort();
-  }, [id]);
+  }, [id, onSessionChange]);
 
   return (
     <section className="account-history" aria-label={`Audit history for ${id}`}>
@@ -308,7 +322,11 @@ function AuditHistory({ id, reviewing, notice }) {
   );
 }
 
-export default function AccountWorkspace({ session, onCatalogChange }) {
+export default function AccountWorkspace({
+  session,
+  onCatalogChange,
+  onSessionChange,
+}) {
   const [view, setView] = useState("mine");
   const [status, setStatus] = useState("pending");
   const [page, setPage] = useState(1);
@@ -332,7 +350,7 @@ export default function AccountWorkspace({ session, onCatalogChange }) {
     const controller = new AbortController();
     setPageData(null);
     setListError("");
-    request(url, { signal: controller.signal })
+    request(url, { signal: controller.signal, onSessionChange })
       .then((payload) => {
         if (controller.signal.aborted) return;
         if (!payload.items.length && page > 1) setPage(page - 1);
@@ -342,12 +360,13 @@ export default function AccountWorkspace({ session, onCatalogChange }) {
         if (!controller.signal.aborted) setListError(e.message);
       });
     return () => controller.abort();
-  }, [url, revision, page]);
+  }, [url, revision, page, onSessionChange]);
 
   function navigate(nextView, nextStatus, nextPage = 1) {
     setView(nextView);
     setStatus(nextStatus);
     setPage(nextPage);
+    setRevision((value) => value + 1);
     setForm(null);
     setHistoryId(null);
     setReviewId(null);
@@ -364,6 +383,7 @@ export default function AccountWorkspace({ session, onCatalogChange }) {
         method,
         body,
         csrf: session.csrf_token,
+        onSessionChange,
       });
       setMessage(success(result));
       setForm(null);
@@ -445,7 +465,16 @@ export default function AccountWorkspace({ session, onCatalogChange }) {
           </button>
         )}
       </div>
-      <h3>{reviewing ? "Curator review queue" : "My submissions"}</h3>
+      <div className="account-workspace-heading">
+        <h3>{reviewing ? "Curator review queue" : "My submissions"}</h3>
+        <button
+          className="button secondary"
+          disabled={busy}
+          onClick={() => setRevision((value) => value + 1)}
+        >
+          Refresh
+        </button>
+      </div>
       {reviewing ? (
         <>
           <p className="synthetic-banner">{notice}</p>
@@ -620,6 +649,7 @@ export default function AccountWorkspace({ session, onCatalogChange }) {
           id={historyId}
           reviewing={reviewing}
           notice={notice}
+          onSessionChange={onSessionChange}
         />
       )}
     </section>

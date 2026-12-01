@@ -262,7 +262,9 @@ function App() {
           <strong>Synthetic demonstration data</strong> — Values, structures,
           references, and grades are fictional demo inputs.
         </p>
-        <AccountPanel onCatalogChange={() => setCatalogRevision((n) => n + 1)} />
+        <AccountPanel
+          onCatalogChange={() => setCatalogRevision((n) => n + 1)}
+        />
         {tab === "explore" && (
           <DatabaseOverview
             stats={stats}
@@ -379,7 +381,9 @@ function App() {
                     value={filters.source}
                     onChange={(e) => update("source", e.target.value)}
                   >
-                    <option value="SYNTHETIC">Synthetic demonstration data</option>
+                    <option value="SYNTHETIC">
+                      Synthetic demonstration data
+                    </option>
                   </select>
                 </label>
                 <label className="filter-label">
@@ -697,10 +701,7 @@ function App() {
             {comparison ? (
               <Comparison materials={compare} />
             ) : detail ? (
-              <MaterialDetail
-                key={detail._id}
-                material={detail}
-              />
+              <MaterialDetail key={detail._id} material={detail} />
             ) : detailError ? (
               <ErrorBox message={detailError} />
             ) : (
@@ -722,7 +723,9 @@ function MaterialDetail({ material: m }) {
   return (
     <>
       <div className="detail-heading">
-        <div className="eyebrow muted">SYNTHETIC DEMONSTRATION DATA · {m._id}</div>
+        <div className="eyebrow muted">
+          SYNTHETIC DEMONSTRATION DATA · {m._id}
+        </div>
         <h2>
           <Formula value={m.formula} />
         </h2>
@@ -756,9 +759,7 @@ function MaterialDetail({ material: m }) {
                 {m.structures.map((s) => (
                   <option key={s._id} value={s._id}>
                     {s._id} ·{" "}
-                    {s.status === "metadata_only"
-                      ? "METADATA ONLY · "
-                      : ""}{" "}
+                    {s.status === "metadata_only" ? "METADATA ONLY · " : ""}{" "}
                     {s.composition.structural_formula ||
                       s.composition.canonical_formula}
                   </option>
@@ -770,8 +771,8 @@ function MaterialDetail({ material: m }) {
         <div className="structure-info">
           <h3>Crystal structure</h3>
           <p className="detail-note">
-            Synthetic geometry and grades demonstrate the interface. They do
-            not represent experimentally validated structures or properties.
+            Synthetic geometry and grades demonstrate the interface. They do not
+            represent experimentally validated structures or properties.
           </p>
           {structure ? (
             <>
@@ -781,10 +782,7 @@ function MaterialDetail({ material: m }) {
                     "Source",
                     `${structure.database_source} ${structure.database_code}`,
                   ],
-                  [
-                    "Dataset",
-                    "Synthetic demonstration data",
-                  ],
+                  ["Dataset", "Synthetic demonstration data"],
                   ["Record status", structure.status || "Source structure"],
                   [
                     "Structure formula",

@@ -1,4 +1,5 @@
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
+import { readSession, sameSession, sessionNotice } from "../lib/session";
 import AccountWorkspace from "./AccountWorkspace";
 
 async function accountRequest(action, options = {}) {
@@ -29,6 +30,37 @@ export default function AccountPanel({ onCatalogChange }) {
   const [mode, setMode] = useState(null);
   const [pending, setPending] = useState(true);
   const [error, setError] = useState("");
+  const [notice, setNotice] = useState("");
+  const sessionRef = useRef(null);
+  const pendingRef = useRef(true);
+  pendingRef.current = pending;
+
+  const commit = useCallback((next) => {
+    sessionRef.current = next;
+    setSession(next);
+  }, []);
+
+  // The session cookie is shared by every tab, so this tab's copy can go
+  // stale. Adopt what the server reports and say so when the account changed.
+  const adopt = useCallback(
+    (next) => {
+      const previous = sessionRef.current;
+      if (sameSession(previous, next)) return;
+      commit(next);
+      setNotice(sessionNotice(previous, next));
+    },
+    [commit],
+  );
+
+  useEffect(() => {
+    async function recheck() {
+      if (pendingRef.current) return;
+      const current = await readSession();
+      if (current !== undefined && !pendingRef.current) adopt(current);
+    }
+    window.addEventListener("focus", recheck);
+    return () => window.removeEventListener("focus", recheck);
+  }, [adopt]);
 
   useEffect(() => {
     const controller = new AbortController();
@@ -37,7 +69,7 @@ export default function AccountPanel({ onCatalogChange }) {
         const current = await accountRequest("me", {
           signal: controller.signal,
         });
-        if (!controller.signal.aborted) setSession(current);
+        if (!controller.signal.aborted) commit(current);
       } catch {
         if (!controller.signal.aborted) {
           setError("Could not check whether you are signed in. Try reloading.");
@@ -53,6 +85,7 @@ export default function AccountPanel({ onCatalogChange }) {
   function choose(next) {
     setMode(next);
     setError("");
+    setNotice("");
   }
 
   async function submit(event) {
@@ -66,6 +99,7 @@ export default function AccountPanel({ onCatalogChange }) {
     if (mode === "register") body.email = fields.get("email").trim();
     form.elements.namedItem("password").value = "";
     setError("");
+    setNotice("");
     setPending(true);
     try {
       const current = await accountRequest(mode, {
@@ -73,7 +107,7 @@ export default function AccountPanel({ onCatalogChange }) {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(body),
       });
-      setSession(current);
+      commit(current);
       setMode(null);
     } catch (e) {
       setError(e.message);
@@ -84,6 +118,7 @@ export default function AccountPanel({ onCatalogChange }) {
 
   async function signOut() {
     setError("");
+    setNotice("");
     setPending(true);
     try {
       // Another tab may have replaced the cookie since this page was opened.
@@ -94,7 +129,7 @@ export default function AccountPanel({ onCatalogChange }) {
           headers: { "X-CSRF-Token": current.csrf_token },
         });
       }
-      setSession(null);
+      commit(null);
     } catch (e) {
       setError(e.message);
     } finally {
@@ -208,16 +243,25 @@ export default function AccountPanel({ onCatalogChange }) {
           </form>
         )}
       </div>
+      {notice && (
+        <div className="account-notice" role="status">
+          {notice}
+        </div>
+      )}
       {error && (
         <div className="error-box" role="alert">
           {error}
         </div>
+      )}
+      {session?.user.role === "viewer" && (
+        <p>Viewer accounts can browse the catalog only.</p>
       )}
       {session && ["researcher", "curator"].includes(session.user.role) && (
         <AccountWorkspace
           key={session.user.user_id}
           session={session}
           onCatalogChange={onCatalogChange}
+          onSessionChange={adopt}
         />
       )}
     </section>

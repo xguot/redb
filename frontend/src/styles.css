@@ -2202,7 +2202,6 @@ footer p {
   }
 }
 
-/* The demo provenance stays visible on every main screen. */
 .account-panel {
   margin: 0 0 16px;
   padding: 12px 14px;
@@ -2242,6 +2241,10 @@ footer p {
   border-radius: 5px;
   background: var(--bg);
 }
+.account-panel input[type="checkbox"] {
+  width: auto;
+  padding: 0;
+}
 .account-panel .error-box {
   margin-top: 10px;
 }
@@ -2250,6 +2253,26 @@ footer p {
   margin-top: 12px;
   padding-top: 12px;
   overflow-wrap: anywhere;
+}
+.account-workspace > label {
+  max-width: 380px;
+}
+.account-workspace-heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 14px;
+}
+.account-workspace-heading h3 {
+  margin: 12px 0 8px;
+}
+.account-notice {
+  margin-top: 10px;
+  padding: 8px 10px;
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  background: var(--surface-soft);
 }
 .account-workspace h3 {
   margin: 12px 0 8px;
@@ -2284,6 +2307,7 @@ footer p {
   white-space: pre-wrap;
   overflow-wrap: anywhere;
 }
+/* The demo provenance stays visible on every main screen. */
 .synthetic-banner {
   margin: 1rem auto;
   padding: 1rem;
