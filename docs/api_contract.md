@@ -113,9 +113,12 @@ parameter that is empty or `false`.
 | `elements` | Comma-separated symbols, up to 10 | — | Material contains every listed element |
 | `element_mode` | `contains`, `exact` | `contains` | `exact`: the composition has only the listed elements |
 | `crystal_system` | Cubic, Hexagonal, Tetragonal, Trigonal, Orthorhombic, Monoclinic, Triclinic | — | Crystal system of the representative structure |
+| `space_group` | 1 to 230 | — | International Tables space-group number of the representative structure (the one whose `space_group` symbol is shown) |
 | `grade` | `A`, `B`, `C`, `Not usable` | — | Material has at least one approved observation with this grade |
 | `record_kind` | `measured`, `structure_only`, `parameters_only` | — | `measured`: has approved observations. `structure_only`: has structures but no observations (26 at baseline). `parameters_only`: no observations but has crystal-field records (0 in this seed). |
 | `source` | `SYNTHETIC` | `SYNTHETIC` | Any other value returns 422 |
+| `k1_min` | Number, J/m³ | — | Representative K₁ is at least this value. Materials with no representative K₁ are excluded. |
+| `k1_max` | Number, J/m³ | — | Representative K₁ is at most this value. Same exclusion. `k1_min` greater than `k1_max` returns 422. |
 | `usable` | `true` | — | Has at least one approved A, B or C observation |
 | `has_structure` | `true` | — | Has at least one linked structure |
 | `sort` | `relevance`, `formula`, `measurements`, `k1_desc` | `relevance` | `relevance`: most usable observations, then most observations. `k1_desc`: rows with no K₁ go last. Every sort ends with a tie-break on formula, then ID, so pages are stable. |
