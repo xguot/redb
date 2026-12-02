@@ -239,6 +239,7 @@ function App() {
           {[
             ["explore", "Explore materials"],
             ["about", "About the data"],
+            ["contact", "Contact"],
           ].map(([id, label]) => (
             <button
               key={id}
@@ -263,6 +264,7 @@ function App() {
           references, and grades are fictional demo inputs.
         </p>
         <AccountPanel
+          showContact={tab === "contact"}
           onCatalogChange={() => setCatalogRevision((n) => n + 1)}
         />
         {tab === "explore" && (

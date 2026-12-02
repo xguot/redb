@@ -2317,3 +2317,53 @@ footer p {
   border: 1px solid var(--line);
   border-radius: 8px;
 }
+
+.contact-page {
+  display: grid;
+  gap: 16px;
+}
+.contact-card {
+  width: min(100%, 760px);
+  padding: clamp(14px, 3vw, 28px);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  overflow-wrap: anywhere;
+}
+.contact-card h2 {
+  margin: 0 0 8px;
+}
+.contact-card fieldset {
+  display: grid;
+  min-width: 0;
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+.contact-card label {
+  display: grid;
+  gap: 4px;
+}
+.contact-card input,
+.contact-card textarea,
+.contact-card select {
+  width: 100%;
+  padding: 8px 10px;
+  color: var(--text);
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  font: inherit;
+}
+.contact-card textarea {
+  resize: vertical;
+}
+.contact-filter {
+  max-width: 240px;
+  margin-block: 12px;
+}
+.contact-card .contact-message {
+  white-space: pre-wrap;
+  margin-block: 12px;
+}
