@@ -3,6 +3,22 @@
 Notable changes by branch and issue. Newest first. Each entry says what changed, why, and
 how it was verified.
 
+## 2026-12-01 — `api/search-k1-spacegroup`, PR #32 (#6)
+
+### Added
+- **Search filters `space_group`, `k1_min` and `k1_max`** on `/api/materials` and both exports.
+  They complete the filter list in #6. `space_group` is an International Tables number
+  (1–230); the K₁ thresholds are in J/m³. Both apply to the representative structure and
+  observation already shown in results, so search, sorting and exports stay consistent.
+  Materials with no representative K₁ never match a threshold. Invalid, non-finite or
+  inverted ranges return 422.
+
+### Verified
+- Offline unit tests cover parsing, rejection and bound parameters.
+- Live MySQL tests in CI (`api-mysql-84`) check threshold results against the
+  representative K₁ values, the space-group filter against each material's structure, and
+  search/export agreement under the new filters.
+
 ## 2026-11-10 — `api/backend-contract`, PR #15 (#5; partial #6 and #7)
 
 Branched from `feat/react-ui-handoff`, so it includes the frontend handoff for #11.
