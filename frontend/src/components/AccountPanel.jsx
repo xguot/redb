@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { readSession, sameSession, sessionNotice } from "../lib/session";
 import AccountWorkspace from "./AccountWorkspace";
+import ContactPage from "./ContactPage";
 
 async function accountRequest(action, options = {}) {
   const response = await fetch(`/api/auth/${action}`, {
@@ -25,7 +26,7 @@ async function accountRequest(action, options = {}) {
   return body;
 }
 
-export default function AccountPanel({ onCatalogChange }) {
+export default function AccountPanel({ onCatalogChange, showContact }) {
   const [session, setSession] = useState(null);
   const [mode, setMode] = useState(null);
   const [pending, setPending] = useState(true);
@@ -138,7 +139,7 @@ export default function AccountPanel({ onCatalogChange }) {
   }
 
   const registering = mode === "register";
-  return (
+  const accountPanel = (
     <section className="account-panel" aria-label="Demo account">
       <div className="account-panel-bar">
         <div role="status">
@@ -254,16 +255,24 @@ export default function AccountPanel({ onCatalogChange }) {
         </div>
       )}
       {session?.user.role === "viewer" && (
-        <p>Viewer accounts can browse the catalog only.</p>
+        <p>Viewer accounts can browse the catalog and contact the curators.</p>
       )}
-      {session && ["researcher", "curator"].includes(session.user.role) && (
-        <AccountWorkspace
-          key={session.user.user_id}
-          session={session}
-          onCatalogChange={onCatalogChange}
-          onSessionChange={adopt}
-        />
-      )}
+      {!showContact &&
+        session &&
+        ["researcher", "curator"].includes(session.user.role) && (
+          <AccountWorkspace
+            key={session.user.user_id}
+            session={session}
+            onCatalogChange={onCatalogChange}
+            onSessionChange={adopt}
+          />
+        )}
     </section>
+  );
+  return (
+    <>
+      {accountPanel}
+      {showContact && <ContactPage session={session} onSessionChange={adopt} />}
+    </>
   );
 }
