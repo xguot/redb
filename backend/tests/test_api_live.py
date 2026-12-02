@@ -87,7 +87,8 @@ class LiveApiTests(unittest.TestCase):
 
     def test_export_matches_search_under_same_filters(self):
         for query in ("elements=Sm", "grade=A&usable=true", "crystal_system=Cubic&sort=k1_desc",
-                      "record_kind=structure_only", "q=Fe"):
+                      "record_kind=structure_only", "q=Fe", "k1_min=0&sort=k1_desc",
+                      "space_group=194", "k1_max=0&usable=true"):
             search = self.get(f"/api/materials?{query}&page_size=100")
             response = self.client.get(f"/api/materials/export.csv?{query}")
             rows = list(csv.DictReader(io.StringIO(response.text)))
@@ -98,6 +99,46 @@ class LiveApiTests(unittest.TestCase):
             exported = self.get(f"/api/materials/export.json?{query}")
             self.assertTrue(exported["synthetic"])
             self.assertEqual(exported["total"], search["total"])
+
+    def all_items(self, query=""):
+        items, page = [], 1
+        while True:
+            batch = self.get(f"/api/materials?{query}&page_size=100&page={page}")["items"]
+            items += batch
+            if len(batch) < 100:
+                return items
+            page += 1
+
+    def test_k1_thresholds_use_the_representative_value(self):
+        known = sorted(item["k1"] for item in self.all_items() if item["k1"] is not None)
+        self.assertTrue(known, "seed has no normalized K1 values")
+        middle = known[len(known) // 2]
+        above = self.all_items(f"k1_min={middle}")
+        below = self.all_items(f"k1_max={middle}")
+        # Materials without a representative K1 never satisfy a threshold.
+        self.assertEqual(sorted(item["k1"] for item in above), [v for v in known if v >= middle])
+        self.assertEqual(sorted(item["k1"] for item in below), [v for v in known if v <= middle])
+        exact = self.get(f"/api/materials?k1_min={middle}&k1_max={middle}")
+        self.assertEqual(exact["total"], known.count(middle))
+        self.assertEqual(self.get(f"/api/materials?k1_min={abs(known[-1]) * 2 + 1}")["total"], 0)
+
+    def test_space_group_filter_matches_representative_structure(self):
+        from app.db import get_engine
+        with get_engine().connect() as connection:
+            groups = dict(connection.execute(text(
+                "SELECT space_group_it_number, space_group_hm FROM Space_Groups")).all())
+        items = self.all_items()
+        expected = {}
+        for item in items:
+            expected.setdefault(item["space_group"], set()).add(item["_id"])
+        checked = 0
+        for number, name in groups.items():
+            if name not in expected:
+                continue
+            found = {item["_id"] for item in self.all_items(f"space_group={number}")}
+            self.assertEqual(found, expected[name], number)
+            checked += 1
+        self.assertGreater(checked, 0)
 
     def test_representative_k1_and_temperature_come_from_one_observation(self):
         for item in self.get("/api/materials?sort=k1_desc&page_size=10")["items"]:

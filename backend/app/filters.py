@@ -2,7 +2,7 @@
 
 from typing import Literal
 
-from pydantic import BaseModel, Field, field_validator
+from pydantic import BaseModel, Field, field_validator, model_validator
 
 from .crystal import CRYSTAL_SYSTEMS
 
@@ -28,7 +28,12 @@ class SearchFilters(BaseModel):
     elements: list[str] = Field(default_factory=list, max_length=10)
     element_mode: Literal["contains", "exact"] = "contains"
     crystal_system: Literal[CRYSTAL_SYSTEMS] | None = None
+    space_group: int | None = Field(None, ge=1, le=230)
     grade: Literal[GRADES] | None = None
+    # K1 thresholds in J/m^3, compared with the representative observation's
+    # normalized K1 (the same value shown in search results and used by k1_desc).
+    k1_min: float | None = Field(None, allow_inf_nan=False)
+    k1_max: float | None = Field(None, allow_inf_nan=False)
     record_kind: Literal["measured", "structure_only", "parameters_only"] | None = None
     source: Literal["SYNTHETIC"] = "SYNTHETIC"
     usable: bool = False
@@ -60,10 +65,17 @@ class SearchFilters(BaseModel):
     def strip_query(cls, value):
         return (value or "").strip()
 
-    @field_validator("crystal_system", "grade", "record_kind", mode="before")
+    @field_validator("crystal_system", "space_group", "grade", "record_kind", "k1_min", "k1_max",
+                     mode="before")
     @classmethod
     def blank_is_none(cls, value):
         return None if value == "" else value
+
+    @model_validator(mode="after")
+    def k1_range_is_ordered(self):
+        if self.k1_min is not None and self.k1_max is not None and self.k1_min > self.k1_max:
+            raise ValueError("k1_min must not be greater than k1_max")
+        return self
 
 
 def escape_like(value):
@@ -98,6 +110,16 @@ def where_clause(filters):
     if filters.crystal_system:
         clauses.append("crystal_system = :crystal_system")
         params["crystal_system"] = filters.crystal_system
+    if filters.space_group is not None:
+        clauses.append("space_group_number = :space_group")
+        params["space_group"] = filters.space_group
+    # Materials with no representative K1 never match a threshold.
+    if filters.k1_min is not None:
+        clauses.append("k1 >= :k1_min")
+        params["k1_min"] = filters.k1_min
+    if filters.k1_max is not None:
+        clauses.append("k1 <= :k1_max")
+        params["k1_max"] = filters.k1_max
     if filters.grade:
         clauses.append(
             "composition_id IN (SELECT s.composition_id FROM Measurement m "

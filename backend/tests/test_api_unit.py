@@ -63,9 +63,25 @@ class FilterTests(unittest.TestCase):
         self.assertTrue(f.usable)
         self.assertEqual(f.page, 2)
 
+    def test_space_group_and_k1_thresholds_parse(self):
+        f = SearchFilters(space_group="194", k1_min="-1e6", k1_max="5e6")
+        self.assertEqual((f.space_group, f.k1_min, f.k1_max), (194, -1e6, 5e6))
+        blank = SearchFilters(space_group="", k1_min="", k1_max="")
+        self.assertEqual((blank.space_group, blank.k1_min, blank.k1_max), (None, None, None))
+        sql, params = where_clause(f)
+        self.assertIn("space_group_number = :space_group", sql)
+        self.assertIn("k1 >= :k1_min", sql)
+        self.assertIn("k1 <= :k1_max", sql)
+        self.assertEqual((params["space_group"], params["k1_min"], params["k1_max"]),
+                         (194, -1e6, 5e6))
+        self.assertNotIn("k1", where_clause(SearchFilters())[0])
+
     def test_invalid_values_are_rejected(self):
         for bad in ({"elements": "Xx"}, {"page_size": 101}, {"page": 0}, {"sort": "price"},
-                    {"source": "ICSD"}, {"grade": "D"}, {"crystal_system": "Rhombic"}):
+                    {"source": "ICSD"}, {"grade": "D"}, {"crystal_system": "Rhombic"},
+                    {"space_group": 0}, {"space_group": 231}, {"space_group": "P1"},
+                    {"k1_min": "abc"}, {"k1_min": "nan"}, {"k1_max": "inf"},
+                    {"k1_min": 2, "k1_max": 1}):
             with self.assertRaises(ValidationError, msg=bad):
                 SearchFilters(**bad)
 
@@ -89,6 +105,9 @@ class AppTests(unittest.TestCase):
         self.assertEqual(response.status_code, 422)
         self.assertIsInstance(response.json()["detail"], str)
         self.assertIn("Xx", response.json()["detail"])
+        response = c.get("/api/materials?k1_min=5&k1_max=1")
+        self.assertEqual(response.status_code, 422)
+        self.assertIn("k1_min must not be greater than k1_max", response.json()["detail"])
         response = c.get("/api/unknown")
         self.assertEqual((response.status_code, response.json()), (404, {"detail": "Not found"}))
 
