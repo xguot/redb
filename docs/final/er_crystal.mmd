@@ -1,0 +1,74 @@
+%% Final deployed schema, migrations 001-010. Key attributes shown.
+erDiagram
+  cif_metadata {
+    int id PK
+    int database_code_PCD
+  }
+  Space_Groups {
+    int space_group_it_number PK
+    varchar space_group_hm
+  }
+  atom_site_data {
+    int id PK
+    int cif_id FK
+  }
+  author_data {
+    int id PK
+    int cif_id FK
+  }
+  cell_parameters {
+    int id PK
+    int cif_id FK
+  }
+  experimental_details {
+    int id PK
+    int cif_id FK
+  }
+  publication_data {
+    int id PK
+    int cif_id FK
+  }
+  point_group_symmetry {
+    int id PK
+    int cif_id FK
+  }
+  refinement_details {
+    int id PK
+    int cif_id FK
+  }
+  symmetry_data {
+    int id PK
+    int cif_id FK
+    int space_group_it_number FK
+  }
+  symmetry_positions {
+    int id PK
+    int cif_id FK
+  }
+  symmetry_data_combined {
+    int id PK
+    int cif_id FK
+  }
+  Symmetry_Combined_A_terms {
+    int sdc_id PK
+    varchar term_label PK
+    double value
+  }
+  Symmetry_Combined_B_terms {
+    int sdc_id PK
+    varchar term_label PK
+    double value
+  }
+  symmetry_data_combined ||--o{ Symmetry_Combined_A_terms : "sdc_id"
+  symmetry_data_combined ||--o{ Symmetry_Combined_B_terms : "sdc_id"
+  cif_metadata ||--o{ atom_site_data : "cif_id"
+  cif_metadata ||--o{ author_data : "cif_id"
+  cif_metadata ||--o| cell_parameters : "cif_id"
+  cif_metadata ||--o| experimental_details : "cif_id"
+  cif_metadata ||--o| point_group_symmetry : "cif_id"
+  cif_metadata ||--o| publication_data : "cif_id"
+  cif_metadata ||--o| refinement_details : "cif_id"
+  cif_metadata ||--o| symmetry_data : "cif_id"
+  Space_Groups ||--o{ symmetry_data : "space_group_it_number"
+  cif_metadata ||--o{ symmetry_data_combined : "cif_id"
+  cif_metadata ||--o{ symmetry_positions : "cif_id"

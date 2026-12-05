@@ -1,0 +1,51 @@
+%% Final deployed schema, migrations 001-010. Key attributes shown.
+erDiagram
+  User {
+    int user_id PK
+    varchar username
+    varchar email
+    varchar role
+  }
+  Session {
+    int session_id PK
+    char token_hash
+    int user_id FK
+    datetime expires_at
+  }
+  Contact_Message {
+    int message_id PK
+    varchar email
+    int user_id FK
+    varchar status
+    int handled_by FK
+  }
+  Audit_Snapshot {
+    int snapshot_id PK
+    varchar table_name
+    int changed_by FK
+  }
+  Dataset_Version {
+    int version_id PK
+    bigint revision
+  }
+  schema_migrations {
+    int version PK
+    char checksum
+  }
+  Measurement {
+    int measurement_id PK
+    int structure_id FK
+    int publication_id FK
+    int submitted_by FK
+    varchar grade
+    varchar review_status
+    int reviewed_by FK
+    int match_index_4648
+    varchar not_usable_reason_code FK
+  }
+  User |o--o{ Audit_Snapshot : "changed_by"
+  User |o--o{ Contact_Message : "handled_by"
+  User |o--o{ Contact_Message : "user_id"
+  User ||--o{ Measurement : "submitted_by"
+  User |o--o{ Measurement : "reviewed_by"
+  User ||--o{ Session : "user_id"

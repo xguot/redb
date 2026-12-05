@@ -1,0 +1,215 @@
+RareEarth Database - run and deployment guide
+CS 4750 final project, December 5, 2026
+
+Source: https://github.com/xguot/redb
+Hosted app: https://redb-1076341018920.us-east4.run.app
+API documentation: append /docs to the hosted URL.
+
+All scientific records are synthetic demonstration data. The repository includes
+the complete seed, geometry, configuration, migrations, and dependency lockfiles.
+No external CSV, CIF download, research dataset, or MongoDB server is required.
+
+1. LOCAL INSTALLATION
+
+Prerequisites: Python 3.12, Node.js 22 with npm, and MySQL 8.4 server and client.
+Use a Unix shell on macOS/Linux, or WSL on Windows. Start MySQL before setup.
+The commands below run from the repository root unless stated otherwise.
+
+  git clone https://github.com/xguot/redb.git
+  cd redb
+  git config core.hooksPath .githooks
+  python3.12 -m venv backend/.venv
+  backend/.venv/bin/pip install -r backend/requirements-dev.txt
+  npm --prefix frontend ci --ignore-scripts
+
+The setup account must be allowed to create databases and tables. Configure the
+mysql client with a protected ~/.my.cnf (chmod 600) containing your own host,
+port, user, and password. Do not put passwords in the Git repository. Example
+structure, replacing the words in angle brackets with your local credentials:
+
+  [client]
+  host=127.0.0.1
+  port=3306
+  user=<setup-account>
+  password=<local-password>
+
+Create the populated synthetic database and verify it:
+
+  python3 -B scripts/setup_demo.py --database rareeart_demo
+  python3 -B scripts/run_migrations.py --database rareeart_demo --check
+  python3 -B scripts/verify_application_db.py --database rareeart_demo --baseline
+  mysql rareeart_demo < db/security/roles.sql
+
+Use setup_demo.py, rather than db/mysql/01_schema.sql or final_schema.sql, to
+install the application. The setup command imports the seed, applies all ten
+migrations, and backfills compositions and normalized properties. Re-running
+it preserves existing user changes. It refuses unknown, nonempty databases.
+
+roles.sql creates absent accounts locked and never supplies a password. To
+activate the runtime account, open mysql as the setup account and run:
+
+  ALTER USER 'redb_app'@'%' IDENTIFIED BY '<choose-a-strong-local-password>'
+    ACCOUNT UNLOCK;
+  SHOW GRANTS FOR 'redb_app'@'%' USING 'redb_app_runtime';
+
+Set the following in the terminal that starts the API. Enter the same runtime
+password when prompted, without echoing it to the screen:
+
+  export DB_USER=redb_app DB_NAME=rareeart_demo DB_HOST=127.0.0.1 DB_PORT=3306
+  read -r -s -p 'Runtime database password: ' DB_PASSWORD
+  export DB_PASSWORD
+  export SESSION_COOKIE_SECURE=false
+  npm --prefix frontend run build
+  cd backend
+  .venv/bin/uvicorn app.main:app --host 127.0.0.1 --port 8000
+
+The read command above uses bash syntax. In zsh, use:
+  read -r -s 'DB_PASSWORD?Runtime database password: '
+  export DB_PASSWORD
+
+Open http://127.0.0.1:8000. The frontend build and /api share that address.
+For frontend development, instead run npm --prefix frontend run dev in a
+second terminal and open http://127.0.0.1:5173. Vite forwards /api to :8000.
+SESSION_COOKIE_SECURE=false is only for local HTTP. Cloud Run keeps the
+default true setting.
+
+2. ACCOUNTS AND FEATURE DEMO
+
+Visitors can search, open structures, compare materials, export CSV/JSON, and
+use the contact page. Create account provisions a researcher. Seed accounts
+have disabled passwords. For a local curator, use the same DB_* environment
+and run from backend/ in a second terminal:
+
+  .venv/bin/python -m app.provision --username demo_curator --role curator --generate
+
+Save its generated password privately. This command deliberately creates or
+resets that account. Do not run it against a shared account during a demo.
+
+Suggested walkthrough:
+  a. Explain the synthetic banner and catalog counts.
+  b. Select Nd in the periodic table. Switch contains/exact matching.
+  c. Open a result and rotate its crystal model. Read observation units/grades.
+  d. Select two materials with the table checkboxes and choose Compare materials.
+  e. Export the same filtered catalog to CSV or JSON.
+  f. Sign in as a researcher. Create a synthetic submission, edit it, view
+     its history, and delete it if desired.
+  g. In a different session, sign in as a curator. Approve another user's
+     submission with a grade. Confirm it becomes public. Editing it again
+     returns it to pending. A curator cannot review their own submission.
+  h. Open Contact. Curators can use the message inbox and mark items handled.
+
+3. CONTAINER BUILD
+
+From the repository root:
+
+  docker build -t redb-app .
+  docker run --rm -p 8080:8080 \
+    -e DB_USER -e DB_PASSWORD -e DB_NAME \
+    -e DB_HOST=host.docker.internal -e DB_PORT=3306 \
+    -e SESSION_COOKIE_SECURE=false redb-app
+
+On Linux add --add-host=host.docker.internal:host-gateway. MySQL must accept
+the container's connection. On Docker Desktop host.docker.internal is built in.
+Open http://127.0.0.1:8080. The image runs as a non-root user, serves React and
+FastAPI on one port, and does not import or migrate the database on startup.
+
+4. GOOGLE CLOUD DEPLOYMENT
+
+The existing deployment is in project redb-cloud-sql-demo-20261128, region
+us-east4. Cloud SQL instance: redb-mysql-demo. Database: rareeart_demo.
+Cloud Run service: redb. Runtime service account: redb-cloud-run. Existing
+resource names below describe that deployment. A grader deploying in another
+project sets PROJECT to their own billed project and creates the resources.
+Use an operator account with the needed IAM setup, Cloud Build, Artifact
+Registry, Cloud SQL, Cloud Run, Secret Manager, and service-account permissions.
+
+  gcloud auth login
+  export PROJECT=<your-billed-gcp-project-id>
+  export REGION=us-east4
+  export INSTANCE=redb-mysql-demo
+  export CONNECTION="$PROJECT:$REGION:$INSTANCE"
+  export RUNTIME_SA="redb-cloud-run@$PROJECT.iam.gserviceaccount.com"
+  gcloud config set project "$PROJECT"
+  gcloud services enable run.googleapis.com sqladmin.googleapis.com \
+    secretmanager.googleapis.com artifactregistry.googleapis.com \
+    cloudbuild.googleapis.com iam.googleapis.com
+  gcloud sql instances create "$INSTANCE" --database-version=MYSQL_8_4 \
+    --tier=db-f1-micro --region="$REGION"
+  gcloud iam service-accounts create redb-cloud-run
+  gcloud projects add-iam-policy-binding "$PROJECT" \
+    --member="serviceAccount:$RUNTIME_SA" --role=roles/cloudsql.client
+
+Set a strong setup password through Cloud SQL's Users console. Launch Cloud
+SQL Auth Proxy v2 in a second terminal using your authenticated operator:
+
+  cloud-sql-proxy "$CONNECTION" --port=3307
+
+Configure the protected mysql defaults file for host 127.0.0.1, port 3307,
+user root, and that setup password. Run the three setup/verification commands
+from section 1, then roles.sql against rareeart_demo. Activate redb_app with a
+new strong password as in section 1. Create a local, chmod-600 file containing
+only that runtime password (no trailing newline), outside the repository.
+
+  gcloud secrets create redb-app-db-password \
+    --replication-policy=automatic --data-file=<protected-password-file>
+  gcloud secrets add-iam-policy-binding redb-app-db-password \
+    --member="serviceAccount:$RUNTIME_SA" --role=roles/secretmanager.secretAccessor
+
+The runtime service account receives access to this secret only. It does not
+receive access to the setup password secret. Remove the local password file
+after configuring the secret. On an existing secret, add a version instead
+of trying to create the secret again.
+
+Build the image with the allowlisted Docker context, then deploy:
+
+  gcloud artifacts repositories create redb-app --repository-format=docker \
+    --location="$REGION"
+  export IMAGE="$REGION-docker.pkg.dev/$PROJECT/redb-app/redb:final"
+  gcloud builds submit --tag "$IMAGE" .
+  gcloud run deploy redb --image "$IMAGE" --region "$REGION" \
+    --service-account "$RUNTIME_SA" --allow-unauthenticated \
+    --add-cloudsql-instances "$CONNECTION" \
+    --set-env-vars "DB_NAME=rareeart_demo,DB_USER=redb_app,DB_SOCKET=/cloudsql/$CONNECTION" \
+    --set-secrets DB_PASSWORD=redb-app-db-password:latest \
+    --memory 512Mi --cpu 1 --concurrency 20 --max-instances 2
+  gcloud run services describe redb --region "$REGION" --format='value(status.url)'
+
+Cloud Build's service account needs repository upload permissions, and the
+deployer needs permission to act as the runtime service account. Grant these
+to the actual build/deploy identities in your project if the organization
+does not supply them. Never make the database or secrets public.
+
+Use the returned HTTPS URL. GET /api/health/live should report live, GET
+/api/health/ready should report ready, and /api/stats should match the seed
+counts on a fresh install. Verify search, material details, exports, and login
+over HTTPS. For curator provisioning through the proxy, set DB_HOST=127.0.0.1,
+DB_PORT=3307, DB_USER=redb_app, DB_NAME=rareeart_demo, and DB_PASSWORD privately
+in the local terminal, unset DB_SOCKET, then use app.provision from section 2.
+
+5. CHECKS AND RECOVERY
+
+  make check
+  npm --prefix frontend test
+  npm --prefix frontend run build
+  cd backend
+  .venv/bin/python -B -m unittest discover -s tests -t . -v
+
+The default test runs skip live database suites. For a disposable, populated
+test database only, set REDB_API_TEST_DB=rareeart_demo and provide DB_* values
+for a setup account before running the backend tests. Tests create users and
+records and require cleanup privileges that redb_app intentionally lacks.
+Never enable REDB_TEST_DB_SECURITY against the shared cloud database: that
+suite modifies server-wide test accounts and belongs on an isolated MySQL.
+
+Use docs/cloud_sql_verify_restore.md for logical export/restore. The existing
+cloud instance has automated backups disabled as observed on December 5.
+A separate restored demo database exists, but this report does not claim a
+new managed-backup restore test. Rehearse backup recovery before production.
+
+6. SUBMISSION
+
+Submit the single report PDF to Gradescope and add all four group members.
+The public GitHub link in the report is the primary source submission.
+The source ZIP is a convenience copy, not a replacement for the required
+accessible GitHub/Drive link. Each member separately completes the reflection
+and peer evaluation at https://forms.office.com/r/8XCV8P7utY.

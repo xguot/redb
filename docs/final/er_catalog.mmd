@@ -1,0 +1,71 @@
+%% Final deployed schema, migrations 001-010. Key attributes shown.
+erDiagram
+  Composition {
+    int composition_id PK
+    varchar canonical_formula
+  }
+  Composition_Element {
+    int composition_id PK
+    varchar element_symbol PK
+    int atomic_count
+  }
+  cif_metadata {
+    int id PK
+    int database_code_PCD
+  }
+  Space_Groups {
+    int space_group_it_number PK
+    varchar space_group_hm
+  }
+  Structure {
+    int structure_id PK
+    int cif_id FK
+    varchar source_database
+    int space_group_it_number FK
+    int composition_id FK
+  }
+  Publication {
+    int publication_id PK
+    varchar doi
+  }
+  Publication_Authors {
+    int publication_id PK
+    varchar author_name PK
+  }
+  User {
+    int user_id PK
+    varchar username
+    varchar email
+    varchar role
+  }
+  Measurement {
+    int measurement_id PK
+    int structure_id FK
+    int publication_id FK
+    int submitted_by FK
+    varchar grade
+    varchar review_status
+    int reviewed_by FK
+    int match_index_4648
+    varchar not_usable_reason_code FK
+  }
+  Reason_Code {
+    varchar code PK
+  }
+  Normalized_Property {
+    int normalized_property_id PK
+    int measurement_id FK
+    double value
+    varchar unit
+  }
+  Composition ||--o{ Composition_Element : "composition_id"
+  User ||--o{ Measurement : "submitted_by"
+  Publication ||--o{ Measurement : "publication_id"
+  Reason_Code |o--o{ Measurement : "not_usable_reason_code"
+  User |o--o{ Measurement : "reviewed_by"
+  Structure ||--o{ Measurement : "structure_id"
+  Measurement ||--o{ Normalized_Property : "measurement_id"
+  Publication ||--o{ Publication_Authors : "publication_id"
+  Composition |o--o{ Structure : "composition_id"
+  cif_metadata ||--o| Structure : "cif_id"
+  Space_Groups |o--o{ Structure : "space_group_it_number"

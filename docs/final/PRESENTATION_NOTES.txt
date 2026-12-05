@@ -1,0 +1,35 @@
+SLIDE 1: RareEarth Database
+We built RareEarth Database for our final project. The website lets visitors explore materials and their crystal structures, then compare synthetic magnetic observations. We will briefly explain rare-earth elements, describe our fake dataset, and walk through the site.
+
+SLIDE 2: What are rare-earth elements?
+Rare-earth elements are a group of 17: the 15 lanthanides plus scandium and yttrium. Their properties make them useful in products such as permanent magnets and display materials. That gives our database a concrete subject: connecting what a material contains with its structure and reported properties. Sources: https://www.usgs.gov/centers/national-minerals-information-center/rare-earths-statistics-and-information ; https://natural-resources.canada.ca/minerals-mining/mining-data-statistics-analysis/minerals-metals-facts/rare-earth-elements-facts
+
+SLIDE 3: We used fake data
+All of our project data is synthetic. We generated it independently using a fixed seed, so another person can recreate the same database. We kept the relationships realistic enough to test joins and application behavior. The observations are not research findings, and the references are fictional. The synthetic label appears on the website and exports.
+
+SLIDE 4: The website starts with the catalog
+The landing page summarizes the catalog. These counts come from SQL, rather than hard-coded frontend values. The element and crystal-system summaries also act as filters. We show the synthetic-data notice prominently.
+
+SLIDE 5: Search by composition
+The periodic table is the main search control. Select Nd, for example, to find compositions containing neodymium. Contains matching allows other selected or unselected elements. Exact matching requires precisely the chosen element set. Formula search, crystal system, grade, and evidence filters can narrow the result table.
+
+SLIDE 6: Open a material and inspect its structure
+Opening a material displays its synthetic crystal structure. We can rotate the model and toggle bonds or labels. A composition can have multiple phases, so the linked-structure menu changes the associated details. Each observation keeps its value, unit, temperature, grade, and fictional reference together. The displayed K1 and temperature come from one representative observation.
+
+SLIDE 7: Compare materials and export results
+Visitors can select up to three table rows for comparison. This places the representative properties side by side. The CSV and JSON export buttons use the same filter builder as the search endpoint, so exporting preserves the chosen subset. We keep units and the synthetic dataset label in the export.
+
+SLIDE 8: Researchers submit. Curators review.
+Signing up creates a researcher. Researchers can create and manage their own synthetic measurements. New records start pending and stay outside the public catalog. A curator reviews another user's submission and chooses a grade when approving it. Editing a reviewed record sends it back to pending. Every change keeps a before-and-after audit snapshot.
+
+SLIDE 9: The relational design behind the site
+The central relationship is composition to structure to measurement. That lets one composition have several phases and several observations without repeating metadata. We use separate tables for element membership and normalized numeric properties. The final database has 28 base tables, including account, contact, audit, and migration tables. The report contains the final diagrams and all table definitions.
+
+SLIDE 10: SQL drives the behavior
+The SQL is part of the application behavior. A CTE and ROW_NUMBER choose the best usable approved observation for each composition. Grouped membership queries implement contains and exact element filters. Transactions prevent a partially updated submission, and revision triggers tell all Cloud Run instances when cached statistics are stale. The quality views exist in the schema, while public API queries currently apply equivalent explicit predicates.
+
+SLIDE 11: Security at two levels
+We apply security in MySQL and in the application. The runtime account can only write specific tables and can only insert audit snapshots. Individual developer accounts receive a separate role. In the API, passwords use Argon2id, session tokens are stored as digests, and cookies are HttpOnly and Secure. Bound SQL parameters and server-side ownership checks restrict writes. Curators cannot approve their own records.
+
+SLIDE 12: Live on Google Cloud
+The app is deployed on Cloud Run and the database is on Cloud SQL for MySQL 8.4. React and the API share one HTTPS origin. Secret Manager supplies the runtime database password. The report includes captured GCP evidence and complete run instructions. The repository is public for the graders. The project demonstrates a working materials database workflow using synthetic data.

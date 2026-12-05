@@ -3,6 +3,15 @@
 CS4750 course project (UVA): a synthetic materials database targeting Google
 Cloud Platform (GCP), with React/FastAPI on Cloud Run and MySQL on Cloud SQL.
 
+**Final project handoff (December 5, 2026)**
+
+The deployed application is available at
+<https://redb-1076341018920.us-east4.run.app>. The complete local and GCP
+deployment instructions are in [the final run guide](docs/final/RUN_PROJECT.txt).
+[The final schema](docs/final/final_schema.sql) records all 28 deployed base
+tables after migrations 001-010. Use `scripts/setup_demo.py` to install the
+populated demo. Earlier planning documents describe the work at their dates.
+
 **This repository contains only independently generated demonstration records.**
 The sole initial dataset is [db/demo/synthetic_demo.sql](db/demo/synthetic_demo.sql).
 It supplies all 19 base tables, 3,311 artificial structures, 4,648 synthetic
@@ -97,15 +106,11 @@ archives, and any external research-data directories. Use the supported
 and the [course-approved supported MySQL version](https://docs.cloud.google.com/sql/docs/mysql/db-versions).
 XAMPP/MariaDB is optional for local development.
 
-The seed has passed an isolated XAMPP MariaDB import/export/restore. A Cloud SQL
-MySQL 8.4 instance is now provisioned, and its seed import, migrations,
-backfill, and baseline check passed; see the
-[Cloud SQL handoff](docs/cloud_sql_verify_restore.md).
-The FastAPI backend in `backend/` serves the public read API and the React
-build from one origin. See [the API contract](docs/api_contract.md) and
-[backend setup](backend/README.md). Account/CRUD/review routes, Cloud Run
-deployment, API/UI integration, usable account provisioning, and a Cloud SQL
-backup/restore rehearsal remain tracked implementation work.
+The seed has passed an isolated XAMPP MariaDB import/export/restore. The
+deployed app uses Cloud SQL MySQL 8.4 and serves the React frontend and FastAPI
+from Cloud Run. On December 5, live readiness, seed counts, ten migrations,
+and the runtime grants were checked. Automated backups were disabled on the
+observed instance. See the final run guide for deployment and recovery limits.
 
 **Repository layout**
 
