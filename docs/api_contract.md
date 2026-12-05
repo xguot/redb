@@ -274,3 +274,18 @@ Accounts, sessions, CSRF and role checks are documented in
   e.g. `app.include_router(auth.router, prefix="/api/auth")`.
 - **Errors:** raise `HTTPException(status, "message")`; the body is always
   `{"detail": "message"}`.
+
+## Synthetic structure metadata
+
+Material-detail structures include `synthetic_metadata`, keyed to that structure's
+`cif_id`. It contains `synthetic: true`, `cell`, `symmetry`, `experiment`,
+`refinement`, `citation`, and fictional `authors` with `name` and `affiliation`.
+Optional absent values remain null. The public fields are explicitly selected
+in `app/provenance.py`; source file paths and account information are excluded.
+Material observation references also include an `authors` list from
+`Publication_Authors`. All reference IDs and author records are fictional.
+
+The Synthetic metadata tab follows the selected linked structure. Metadata and
+authors are queried in batches for the composition rather than per structure or
+observation. See `final/TABLE_USAGE.txt` for all 28 tables' application uses and
+`final/VERIFICATION.txt` for the deployed test and synthetic-data audit results.

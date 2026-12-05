@@ -22,8 +22,8 @@ Visitors can select up to three table rows for comparison. This places the repre
 SLIDE 8: Researchers submit. Curators review.
 Signing up creates a researcher. Researchers can create and manage their own synthetic measurements. New records start pending and stay outside the public catalog. A curator reviews another user's submission and chooses a grade when approving it. Editing a reviewed record sends it back to pending. Every change keeps a before-and-after audit snapshot.
 
-SLIDE 9: The relational design behind the site
-The central relationship is composition to structure to measurement. That lets one composition have several phases and several observations without repeating metadata. We use separate tables for element membership and normalized numeric properties. The final database has 28 base tables, including account, contact, audit, and migration tables. The report contains the final diagrams and all table definitions.
+SLIDE 9: Crystal metadata stays with each phase
+The Synthetic metadata tab shows the source cell dimensions, recorded space group, and fictional structure authors and reference. The experiment and refinement labels explicitly say no experiment or refinement was performed. Changing the linked structure changes these values. Observation references also show fictional publication authors. These features give every table from our earlier database design a clear application use. The report maps all 28 final tables to their features.
 
 SLIDE 10: SQL drives the behavior
 The SQL is part of the application behavior. A CTE and ROW_NUMBER choose the best usable approved observation for each composition. Grouped membership queries implement contains and exact element filters. Transactions prevent a partially updated submission, and revision triggers tell all Cloud Run instances when cached statistics are stale. The quality views exist in the schema, while public API queries currently apply equivalent explicit predicates.

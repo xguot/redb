@@ -1,0 +1,44 @@
+Final deployment verification - December 5, 2026
+
+App: https://redb-1076341018920.us-east4.run.app
+Application commit: fba05be43acb5ac3b6a2de518e529e2f1686c60c
+Ready Cloud Run revision: redb-00004-wx2
+Image digest: sha256:a8acaa4ba7b88019c4d8ad539a0c95220231a7ab3f7e56b23014dd8e9347ccc9
+Cloud Build: dc1f0b51-dced-40cc-b1a1-79b4e488d766, successful.
+MySQL/API CI: https://github.com/xguot/redb/actions/runs/47559806085
+Frontend CI: https://github.com/xguot/redb/actions/runs/47559806052
+
+Passed checks:
+- All 112 API unit and MySQL integration tests passed on Python 3.12 / MySQL 8.4.
+- Migration, export/restore and role grant/deny CI jobs passed.
+- All 10 frontend tests passed and the production container built successfully.
+- All 19 original tables now have runtime queries and a visible application use.
+- Two isolated browser contexts registered fictional researcher accounts and
+  created and edited invented pending observations concurrently.
+- Each user was denied reads, edits and deletion of the other user's record.
+- Sign-out/sign-in restored each user's own saved work.
+- Both test observations were deleted through the UI. Their create/update/delete
+  audit histories remained available to their owners.
+- The metadata tab showed the selected phase's generated metadata. Switching
+  phases changed the metadata. Fictional publication authors appeared in observations.
+- Filtered CSV and JSON exports retained the synthetic label.
+- The deployed app reported ready and used the shared Cloud SQL database.
+
+Scientific-data verification:
+A read-only comparison matched primary-key sets, populated fields and counts
+against build_dataset(3311, 4648, 1232, 4750) in the deterministic generator.
+The comparison covered all 18 seeded scientific tables (the 19th seed table,
+User, holds operational accounts). Floating-point comparisons allowed relative
+error up to 1e-12, accounting for MySQL JSON serialization at the last digit.
+The audit also checked normally unused scientific columns remain NULL, source
+vendor codes and CIF paths remain NULL, and every observation has its synthetic
+marker. Metadata identities were checked across 102 materials and 3,311 structures.
+
+The 4,648 initial observations, 3,311 structures, 1,232 fictional references and
+all auxiliary scientific metadata came from the independent synthetic generator.
+The seed SQL and manifest remain unchanged. No research CSV, source CIF, real-data
+dump or external research artifact is included. The source package includes only
+disabled seed account fixtures, not live accounts, password hashes or sessions.
+
+See TABLE_USAGE.txt for the complete table-to-feature mapping and RUN_PROJECT.txt
+for local and GCP deployment. The shared cloud database was not reset or reseeded.

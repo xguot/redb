@@ -12,6 +12,12 @@ deployment instructions are in [the final run guide](docs/final/RUN_PROJECT.txt)
 tables after migrations 001-010. Use `scripts/setup_demo.py` to install the
 populated demo. Earlier planning documents describe the work at their dates.
 
+All 19 tables from the earlier design now support the application, including
+the Synthetic metadata tab and fictional reference authors. See the
+[table usage map](docs/final/TABLE_USAGE.txt) and
+[final verification](docs/final/VERIFICATION.txt) for the hosted two-user
+rehearsal and read-only comparison against the fake-data generator.
+
 **This repository contains only independently generated demonstration records.**
 The sole initial dataset is [db/demo/synthetic_demo.sql](db/demo/synthetic_demo.sql).
 It supplies all 19 base tables, 3,311 artificial structures, 4,648 synthetic
