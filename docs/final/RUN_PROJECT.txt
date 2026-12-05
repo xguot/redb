@@ -64,6 +64,7 @@ password when prompted, without echoing it to the screen:
   .venv/bin/uvicorn app.main:app --host 127.0.0.1 --port 8000
 
 The read command above uses bash syntax. In zsh, use:
+
   read -r -s 'DB_PASSWORD?Runtime database password: '
   export DB_PASSWORD
 
@@ -205,11 +206,3 @@ Use docs/cloud_sql_verify_restore.md for logical export/restore. The existing
 cloud instance has automated backups disabled as observed on December 5.
 A separate restored demo database exists, but this report does not claim a
 new managed-backup restore test. Rehearse backup recovery before production.
-
-6. SUBMISSION
-
-Submit the single report PDF to Gradescope and add all four group members.
-The public GitHub link in the report is the primary source submission.
-The source ZIP is a convenience copy, not a replacement for the required
-accessible GitHub/Drive link. Each member separately completes the reflection
-and peer evaluation at https://forms.office.com/r/8XCV8P7utY.

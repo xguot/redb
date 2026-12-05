@@ -1472,10 +1472,12 @@ footer p {
   font-size: 10px;
   color: var(--accent-text);
 }
-.reported-properties dl {
+.reported-properties dl,
+.synthetic-metadata dl {
   margin: 15px 0 0;
 }
-.reported-properties dl > div {
+.reported-properties dl > div,
+.synthetic-metadata dl > div {
   display: grid;
   grid-template-columns: 160px 1fr;
   padding: 8px 0;
@@ -1486,11 +1488,13 @@ footer p {
 .reported-properties dl > div:last-child {
   border: 0;
 }
-.reported-properties dt {
+.reported-properties dt,
+.synthetic-metadata dt {
   color: var(--muted);
   text-transform: capitalize;
 }
-.reported-properties dd {
+.reported-properties dd,
+.synthetic-metadata dd {
   margin: 0;
   overflow-wrap: anywhere;
 }
@@ -2158,7 +2162,8 @@ footer p {
     gap: 10px;
     font-size: 10px;
   }
-  .reported-properties dl > div {
+  .reported-properties dl > div,
+  .synthetic-metadata dl > div {
     grid-template-columns: 110px 1fr;
   }
   .canvas-wrap {

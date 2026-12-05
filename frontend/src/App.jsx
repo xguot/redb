@@ -21,6 +21,7 @@ import ThemeControl from "./components/ThemeControl";
 import DatabaseOverview from "./components/DatabaseOverview";
 import PeriodicSearch from "./components/PeriodicSearch";
 import AccountPanel from "./components/AccountPanel";
+import SyntheticMetadata from "./components/SyntheticMetadata";
 const CrystalViewer = lazy(() => import("./components/CrystalViewer"));
 const INITIAL = {
   q: "",
@@ -857,8 +858,16 @@ function MaterialDetail({ material: m }) {
         >
           Atomic sites
         </button>
+        <button
+          className={section === "metadata" ? "active" : ""}
+          onClick={() => setSection("metadata")}
+        >
+          Synthetic metadata
+        </button>
       </div>
-      {section === "crystal_fields" ? (
+      {section === "metadata" ? (
+        <SyntheticMetadata structure={structure} />
+      ) : section === "crystal_fields" ? (
         <CrystalFieldRecords records={m.crystal_field_parameters || []} />
       ) : section === "observations" ? (
         <div className="observation-list">
@@ -941,7 +950,12 @@ function MaterialDetail({ material: m }) {
                 </dl>
               </details>
               {x.publication?.doi && (
-                <span>Fictional reference ID: {x.publication.doi}</span>
+                <div>
+                  <span>Fictional reference ID: {x.publication.doi}</span>
+                  {x.publication.authors?.length > 0 && (
+                    <p>Fictional authors: {x.publication.authors.join(", ")}</p>
+                  )}
+                </div>
               )}
             </article>
           ))}

@@ -20,6 +20,7 @@ from sqlalchemy import bindparam, text
 from .crystal import RARE_EARTHS, cell_volume, crystal_system, crystal_system_sql, expand_sites
 from .db import dataset_revision
 from .filters import SORTS, where_clause
+from .provenance import publication_authors, structure_metadata
 
 DATASET_LABEL = "SYNTHETIC DEMONSTRATION DATA"
 MATERIAL_ID = re.compile(r"^comp-([1-9][0-9]{0,9})$")
@@ -247,6 +248,7 @@ def material_detail(connection, material_id):
         WHERE s.composition_id = :cid ORDER BY s.structure_id
     """), {"cid": composition_id}).all()
     cif_ids = [r._mapping["cif_id"] for r in structures]
+    metadata_by_cif = structure_metadata(connection, cif_ids)
     sites_by_cif, ops_by_cif = {}, {}
     if cif_ids:
         for r in connection.execute(text("""
@@ -282,6 +284,7 @@ def material_detail(connection, material_id):
             "database_source": m["source_database"],
             "database_code": m["source_code"],
             "synthetic": True,
+            "synthetic_metadata": metadata_by_cif.get(m["cif_id"]),
             "composition": {"canonical_formula": m["canonical_formula"],
                             "structural_formula": m["chemical_formula_structural"]},
             "phase": {"crystal_system": crystal_system(m["space_group_it_number"]),
@@ -312,6 +315,8 @@ def material_detail(connection, material_id):
     """), {"cid": composition_id}).all()
     measurement_payload = []
     publications = set()
+    authors_by_publication = publication_authors(
+        connection, [r._mapping["publication_id"] for r in measurements])
     for r in measurements:
         m = r._mapping
         raw = json.loads(m["raw_properties"]) if isinstance(m["raw_properties"], str) \
@@ -334,7 +339,9 @@ def material_detail(connection, material_id):
                                       "k1_temperature_k": _float(m["k1_temperature_k"]),
                                       "status": None if normalized else "not_normalized"},
             # Fictional reference ID (synthetic:publication:NNNNNN). Never a DOI link.
-            "publication": {"doi": m["doi"], "fictional": True} if m["doi"] else None,
+            "publication": {"doi": m["doi"], "fictional": True,
+                            "authors": authors_by_publication.get(m["publication_id"], [])}
+            if m["doi"] else None,
         })
 
     parameter_rows = connection.execute(text("""

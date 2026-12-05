@@ -188,6 +188,30 @@ class LiveApiTests(unittest.TestCase):
         for forbidden in ("cif_path", "/Users/", "doi.org", "password"):
             self.assertNotIn(forbidden, body)
 
+    def test_metadata_belongs_to_its_structure_and_references(self):
+        detail = self.get("/api/materials/comp-1")
+        for structure in detail["structures"]:
+            metadata = structure["synthetic_metadata"]
+            self.assertTrue(metadata["synthetic"])
+            for key in ("a", "b", "c", "alpha", "beta", "gamma"):
+                self.assertEqual(metadata["cell"][key], structure["lattice"][key])
+            self.assertEqual(metadata["symmetry"]["number"], structure["phase"]["space_group_number"])
+            self.assertEqual(metadata["symmetry"]["name"], structure["phase"]["space_group_hm"])
+            self.assertIn("no experiment", metadata["experiment"]["device"])
+            self.assertIn("no refinement", metadata["refinement"]["refinement"])
+            self.assertEqual(len(metadata["authors"]), 2)
+            # The fictional reference in the generator cycles by structure ID.
+            number = int(structure["_id"].split("-")[1])
+            reference = 1 + (number - 1) % self.manifest["table_counts"]["Publication"]
+            self.assertIn(f"{reference:06d}", metadata["citation"]["title"])
+            self.assertTrue(all(f"Synthetic Author {reference:06d}" in a["name"]
+                                for a in metadata["authors"]))
+        for measurement in detail["measurements"]:
+            reference = int(measurement["publication"]["doi"].split(":")[-1])
+            authors = measurement["publication"]["authors"]
+            self.assertEqual(authors, [f"Synthetic Author {reference:06d} A",
+                                       f"Synthetic Author {reference:06d} B"])
+
     def test_pending_submissions_stay_private(self):
         from app import repository
         from app.db import get_engine
