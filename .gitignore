@@ -19,6 +19,7 @@ auto/
 
 # Milestone 2 regenerable artifacts (rebuild with bash db/mysql/load.sh)
 evidence/
+/output/
 
 # Only independently generated, reviewed demo data belongs in this repository.
 /data/
