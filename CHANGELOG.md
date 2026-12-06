@@ -3,6 +3,19 @@
 Notable changes by branch and issue. Newest first. Each entry says what changed, why, and
 how it was verified.
 
+## 2026-12-06 — Repository cleanup
+
+- Removed superseded planning/handoff documents, the draft security report,
+  and the old milestone E-R source. The final schema and Mermaid diagrams remain
+  in `docs/final/`.
+- Updated the project, frontend, backend, dataset, and Cloud SQL guides to describe
+  the deployed application. Removed the obsolete LaTeX Makefile target.
+- Removed local ZIP packages and their packaging notes/checksums. Source code
+  remains directly available through the public GitHub repository.
+- Preserved the synthetic seed, generator input schema, migrations, tests,
+  dependency lockfile, attribution, security configuration, and final deliverables.
+- Verified local documentation links and ran the repository data/integrity checks.
+
 ## 2026-12-01 — `api/search-k1-spacegroup`, PR #32 (#6)
 
 ### Added

@@ -1,147 +1,125 @@
 # RareEarth Database
 
-CS4750 course project (UVA): a synthetic materials database targeting Google
-Cloud Platform (GCP), with React/FastAPI on Cloud Run and MySQL on Cloud SQL.
+CS 4750 course project at UVA. A React/FastAPI materials explorer backed by
+MySQL 8.4, with persistent accounts, researcher submissions, and curator review.
 
-**Final project handoff (December 5, 2026)**
+- Website: <https://redb-1076341018920.us-east4.run.app>
+- Source: <https://github.com/xguot/redb>
+- [Complete local and GCP run instructions](docs/final/RUN_PROJECT.txt)
+- [Table-to-feature mapping](docs/final/TABLE_USAGE.txt)
+- [Deployment and synthetic-data verification](docs/final/VERIFICATION.txt)
 
-The deployed application is available at
-<https://redb-1076341018920.us-east4.run.app>. The complete local and GCP
-deployment instructions are in [the final run guide](docs/final/RUN_PROJECT.txt).
-[The final schema](docs/final/final_schema.sql) records all 28 deployed base
-tables after migrations 001-010. Use `scripts/setup_demo.py` to install the
-populated demo. Earlier planning documents describe the work at their dates.
+## Synthetic data
 
-All 19 tables from the earlier design now support the application, including
-the Synthetic metadata tab and fictional reference authors. See the
-[table usage map](docs/final/TABLE_USAGE.txt) and
-[final verification](docs/final/VERIFICATION.txt) for the hosted two-user
-rehearsal and read-only comparison against the fake-data generator.
+All scientific records are independently generated demonstration data. The
+initial dataset contains 102 compositions, 3,311 artificial structures, 4,648
+observations, and 1,232 fictional references. Geometry, properties, author names,
+and grades are fictional and do not represent experimental results.
 
-**This repository contains only independently generated demonstration records.**
-The sole initial dataset is [db/demo/synthetic_demo.sql](db/demo/synthetic_demo.sql).
-It supplies all 19 base tables, 3,311 artificial structures, 4,648 synthetic
-observations, 1,232 fictional references, atom coordinates, symmetry operations,
-and disabled account fixtures. Exact file size, counts, and hashes are in
-[the manifest](db/demo/synthetic_demo.json).
+The only initial scientific dataset is
+[db/demo/synthetic_demo.sql](db/demo/synthetic_demo.sql). Its
+[manifest](db/demo/synthetic_demo.json) records counts and SHA-256 hashes.
+The generator uses seed 4750 and reads only the repository's schema definitions.
+No research CSV, source CIF, real-data dump, or external geometry file is required.
+Fictional reference IDs must not become DOI hyperlinks.
 
-Every generated record is synthetic. No Pearson/ICSD dataset, original research
-CSV, real-data dump, source-data screenshot, or experimental report is included.
-The generated seed is suitable for the GCP demo. Pages and exports must clearly
-say “Synthetic demonstration data”; fictional reference IDs are not real DOIs.
+The five seed account fixtures have disabled passwords. Website registration
+creates researchers; the operator provisioning command creates usable curators
+and viewers. Live accounts, sessions, and contact records are not part of the seed.
 
-**Fresh clone required after history cleanup**
+## Run the project
 
-The previous Git history was replaced to remove restricted research data and
-its derived artifacts. Existing clones must not be pulled, merged, or pushed
-back into this repository. Save unrelated code work separately and clone fresh:
+Use Python 3.12, Node.js 22, and MySQL 8.4. Follow the
+[run guide](docs/final/RUN_PROJECT.txt) to configure credentials, install
+dependencies, initialize the database, and start the app.
 
-```sh
-git clone https://github.com/xguot/redb.git redb-clean
-cd redb-clean
-git config core.hooksPath .githooks
-```
-
-The hooks reject source-data artifacts in staged files and outgoing history.
-GitHub's [history-cleanup guidance](https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/removing-sensitive-data-from-a-repository)
-also explains why old clones and retained pull-request/cache references need
-separate cleanup. Do not restore old branches or snapshots.
-
-**Data policy**
-
-The only approved scientific data artifacts are the generated SQL seed and its
-manifest in `db/demo/`. Source CIFs/CSVs, historical dumps/seeds, scientific
-record JSON, reports/screenshots, archives, and unreviewed binary artifacts
-are rejected by the repository checks. Keep any original research data outside
-this repository. Additional generated fixtures/assets require an explicit
-policy review and allowlist update.
+Initialize an empty demo database with a setup account configured in a protected
+MySQL client defaults file:
 
 ```sh
-make check
+python3 -B scripts/setup_demo.py --database rareeart_demo
+python3 -B scripts/run_migrations.py --database rareeart_demo --check
+python3 -B scripts/verify_application_db.py --database rareeart_demo --baseline
 ```
 
-This checks staged content, reachable branch history, reproducibility, geometry,
-provenance, and the data-policy tests. GitHub Actions runs the same checks.
-Do not bypass the hooks or use force-add to introduce ignored source files.
+Setup verifies the synthetic seed, imports it once, applies migrations 001-010,
+and backfills composition membership and normalized properties. Later runs
+preserve user changes. The app does not seed or migrate at web startup.
 
-**Demo usage**
+Apply [database roles](db/security/roles.sql) and provision the runtime password
+as described in the run guide. Keep credentials out of Git. The
+[final schema](docs/final/final_schema.sql) records all 28 deployed base tables;
+use `setup_demo.py`, rather than the schema-only files, for a populated install.
 
-For the migrated application, use the controlled `scripts/setup_demo.py`
-command and [database handoff](docs/db_cloud_sql_plan.md). It imports the seed,
-applies versioned migrations, backfills lookups, and safely skips reseeding on
-later runs. [Cloud SQL verification/restore](docs/cloud_sql_verify_restore.md)
-documents the remaining instance-specific execution.
+## Website features
 
-Import into a fresh demo database with a setup account:
+Visitors can search by formula or elements, filter and sort the catalog, inspect
+synthetic crystal models, compare materials, and export filtered CSV or JSON.
+The Synthetic metadata tab follows the selected crystal phase and displays
+generated cell parameters, symmetry, fictional references, and fictional authors.
+All 19 tables from the earlier design have an application use.
 
-```sh
-mysql -u root -p < db/demo/synthetic_demo.sql
-```
+Researchers can create, edit, delete, and view the history of their own synthetic
+observations. New and edited submissions stay pending until another curator
+approves them. Curators also have a contact-message inbox. Sessions and audit
+history persist in the shared MySQL database.
 
-Configure the application for `rareeart_demo`. The seed intentionally stops if
-its tables already exist; it does not drop data or disable foreign-key checks.
-No external CIF/CSV files are required, including for viewer geometry. The
-five fixture accounts have disabled passwords; provision usable accounts
-through the planned application setup flow.
+## Hosting and security
 
-```sh
-python3 scripts/build_synthetic_demo.py --check
-python3 -B -m unittest discover -s tests -p 'test_*.py'
-# Regenerate only after intentional generator/schema changes:
-python3 scripts/build_synthetic_demo.py
-```
-
-See [the demo guide](db/demo/README.md), [the GCP team plan](docs/sql_gcp_team_plan.md),
-and [the 12 assigned implementation issues](docs/sql_gcp_issues.md).
-The generator reads table definitions only. Do not hand-edit generated rows.
-
-**Deployment plan**
-
-| Component | Planned service |
+| Component | Deployment |
 | --- | --- |
-| React and FastAPI on one HTTPS origin | Cloud Run |
-| `rareeart_demo` | Cloud SQL for MySQL; planned target 8.4 |
-| Reviewed application image | Artifact Registry |
-| Runtime credentials | Secret Manager |
-| Optional single-seed import staging | Restricted Cloud Storage |
+| React frontend and FastAPI | One HTTPS origin on Cloud Run |
+| `rareeart_demo` | Cloud SQL for MySQL 8.4 |
+| Application image | Artifact Registry |
+| Runtime database password | Secret Manager |
 
-Build from an allowlisted application directory. Upload only reviewed code and
-the synthetic seed as needed; exclude Git metadata/history, credentials, local
-archives, and any external research-data directories. Use the supported
-[Cloud Run/Cloud SQL connection](https://docs.cloud.google.com/sql/docs/mysql/connect-run)
-and the [course-approved supported MySQL version](https://docs.cloud.google.com/sql/docs/mysql/db-versions).
-XAMPP/MariaDB is optional for local development.
+The Dockerfile builds the frontend and API into a non-root container. The build
+context excludes database records, credentials, reports, and Git history. The
+runtime uses a Cloud SQL Unix socket and a restricted database role. See the
+[database security guide](docs/db_security.md) and
+[authentication contract](docs/auth_contract.md).
 
-The seed has passed an isolated XAMPP MariaDB import/export/restore. The
-deployed app uses Cloud SQL MySQL 8.4 and serves the React frontend and FastAPI
-from Cloud Run. On December 5, live readiness, seed counts, ten migrations,
-and the runtime grants were checked. Automated backups were disabled on the
-observed instance. See the final run guide for deployment and recovery limits.
+The final verification records passing MySQL/API and frontend CI, a hosted
+two-user CRUD rehearsal, and a read-only comparison of the scientific records
+against the fake-data generator. Recovery procedures and their limits are in
+[the Cloud SQL guide](docs/cloud_sql_verify_restore.md).
 
-**Repository layout**
+## Checks
 
-- `frontend/` — [React source handoff for #11](frontend/README.md), Vite config,
-  dependency lockfile, viewer helpers, and attribution.
-- `backend/` — [FastAPI service](backend/README.md) (#5): SQL repository,
-  search/stats/exports/details routes, health checks, and tests.
-- `Dockerfile`, `.dockerignore` — single Cloud Run image (React build + API)
-  from an allowlisted build context.
-- `docs/api_contract.md` — API routes, IDs, filters, and example responses.
-- `CHANGELOG.md` — record of changes by branch/issue.
-- `db/demo/` — the sole approved generated dataset, manifest, and guide.
-- `db/mysql/01_schema.sql` — schema definitions only; input to the generator.
-- `db/security/roles.sql`: database roles, GRANT and REVOKE for the app, developers,
-  and read-only users; see [the database security guide](docs/db_security.md).
-- `scripts/build_synthetic_demo.py` — independent deterministic generator.
-- `scripts/check_repository_data.py` — staged/history data policy and hash checks.
-- `tests/` — generator/geometry/integrity and data-policy checks.
-- `docs/sql_gcp_*.md` — team plan and GitHub issue assignments.
-- `docs/er_diagram/er_diagram.tex` — schema-only diagram source.
-- `.githooks/` and `.github/workflows/` — local and CI prevention checks.
+```sh
+git config core.hooksPath .githooks
+make check
+npm --prefix frontend test
+npm --prefix frontend run build
+make api-test
+```
 
-**Conventions**
+`make check` verifies the data policy, reachable history, deterministic seed,
+geometry, and integrity tests. Install the backend test environment first with
+`make api-venv`. Live suites require a disposable test database; follow the run
+guide before enabling them. Never run privilege tests against the shared cloud instance.
 
-- Keep scientific demo data synthetic and prominently labeled.
-- Regenerate SQL/manifest from the generator; preserve referential integrity.
-- Never commit source datasets, generated reports, credentials, or local state.
-- Use imperative commit summaries up to 50 characters, with bodies wrapped at 72.
+## Repository layout
+
+| Path | Contents |
+| --- | --- |
+| `backend/` | FastAPI service, SQL queries, auth/CRUD/review routes, and tests |
+| `frontend/` | React UI, crystal viewer, dependency lockfile, and attribution |
+| `db/demo/` | Generated synthetic seed, manifest, and dataset guide |
+| `db/mysql/01_schema.sql` | Base definitions used by the generator |
+| `db/migrations/` | Immutable versioned application migrations |
+| `db/security/` | MySQL roles and privilege commands |
+| `scripts/` | Seed generation, setup, migration, and verification tools |
+| `docs/final/` | Run guide, final schema, current Mermaid E-R sources, and verification |
+| `docs/*_contract.md` | API and application workflow contracts |
+| `.github/workflows/`, `.githooks/` | CI and source-data prevention checks |
+
+## Data policy
+
+Only the reviewed synthetic SQL seed and manifest may contain initial scientific
+records. Do not commit research datasets, exports, credentials, generated reports,
+or archives. The hooks and CI enforce this policy.
+
+Repository history was previously cleaned to remove restricted research data.
+If a checkout predates that cleanup, clone fresh rather than merging old history
+or restoring old snapshots. Current checkouts can pull normally.

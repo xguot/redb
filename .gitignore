@@ -1,4 +1,4 @@
-# LaTeX build artifacts (rebuild with `make proposal`)
+# Generated document and editor artifacts
 *.aux
 *.log
 *.out
@@ -17,7 +17,7 @@ auto/
 # macOS
 .DS_Store
 
-# Milestone 2 regenerable artifacts (rebuild with bash db/mysql/load.sh)
+# Local evidence and deliverables; never commit scientific data exports
 evidence/
 /output/
 

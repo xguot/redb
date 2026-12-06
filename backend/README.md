@@ -1,4 +1,4 @@
-# Backend API (#5)
+# Backend API
 
 A FastAPI service that reads the synthetic MySQL demo database and serves `/api` and the
 built React app (`frontend/dist`) from one address, which is the Cloud Run layout. The API
@@ -16,13 +16,15 @@ backend, MongoDB, FireWorks, CIF files or any data directory. Everything comes f
 | `app/db.py` | Bounded connection pool, `get_connection` dependency, `transaction()` helper for writes |
 | `app/filters.py` | `SearchFilters` model, validation, and the parameterized WHERE builder |
 | `app/repository.py` | SQL for stats, search, exports, details and readiness |
+| `app/provenance.py` | Selected-phase synthetic metadata and fictional reference authors |
 | `app/crystal.py` | Crystal-system lookup, cell volume, symmetry-operation parser, site expansion |
 | `tests/test_api_unit.py` | Tests that need no database |
 | `tests/test_api_live.py` | Tests against a migrated demo database. Skipped unless `REDB_API_TEST_DB` is set. |
 
 ## Run locally
 
-You need Python 3.12 and a MySQL 8.4 server. MariaDB in XAMPP also works for local use.
+Use Python 3.12 and MySQL 8.4. The complete setup, runtime credentials, and
+account-provisioning steps are in [the run guide](../docs/final/RUN_PROJECT.txt).
 
 1. **Install and start MySQL** (macOS with Homebrew):
    ```sh
@@ -112,8 +114,10 @@ On Cloud Run, attach the Cloud SQL instance and set:
 For the readiness check, use `/api/health/ready`. It confirms the database connection, that
 10 migrations are applied, and that the `synthetic-demo` dataset marker is present.
 
-The container build has not been run yet, because Docker isn't installed on the development
-machine. CI does not build the image either.
+The final container was built with Cloud Build and deployed to Cloud Run.
+The MySQL/API and frontend CI jobs passed, and the hosted app passed a two-user
+CRUD rehearsal. See [final verification](../docs/final/VERIFICATION.txt) for
+the application revision, image digest, and checks performed.
 
 ## Accounts and demo logins (#8)
 

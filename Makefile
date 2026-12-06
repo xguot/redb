@@ -1,7 +1,7 @@
-# Synthetic-only checks and optional schema-diagram rendering.
+# Synthetic-only checks and database/application development commands.
 # Migration targets drive the mysql client; configure MYSQL and DB as needed.
 # Credentials come from the client environment (for example MYSQL_PWD).
-.PHONY: check hooks er migrate verify-db backfill setup-demo verify-app api-venv api-dev api-test
+.PHONY: check hooks migrate verify-db backfill setup-demo verify-app api-venv api-dev api-test
 
 MYSQL ?= mysql
 DB ?= rareeart_demo
@@ -44,8 +44,3 @@ api-test:
 
 hooks:
 	git config core.hooksPath .githooks
-
-# Render locally; generated PDFs are intentionally ignored/rejected by policy.
-er:
-	cd docs/er_diagram && pdflatex -interaction=nonstopmode -halt-on-error er_diagram.tex
-	cd docs/er_diagram && pdflatex -interaction=nonstopmode -halt-on-error er_diagram.tex
